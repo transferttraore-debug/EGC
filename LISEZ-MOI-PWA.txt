@@ -1,4 +1,4 @@
-GESTION RH & PAIE — V34 PWA INSTALLABLE
+GESTION RH & PAIE — V48 PWA INSTALLABLE
 ========================================
 
 Cette version reprend la V34 avec le bulletin de paie Premium et ajoute les éléments PWA :
@@ -109,3 +109,11 @@ VERSION V45 — LOGO EGC COULEURS RÉTABLIES
 
 
 VERSION V47 PREMIUM MOBILE : nouvelle interface smartphone (navigation basse, cartes épurées, boutons tactiles, palette EGC bleu/jaune/blanc). Les fonctions et la configuration Firebase de la V45 sont conservées.
+
+
+VERSION V48 — INTERFACE SIMPLIFIEE
+- Onglets sans photos distantes (icones), barre de navigation fixe en bas sur mobile.
+- En-tete compact, bandeau Retour masque, titres de panneaux neutres.
+- Tableau de bord : bouton Afficher plus de details (fiche, paie, graphiques, outils).
+- Personnel : champs optionnels et filtres avances repliables.
+- Tous les identifiants HTML et le JavaScript metier sont conserves.
