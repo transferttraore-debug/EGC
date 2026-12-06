@@ -1,0 +1,111 @@
+GESTION RH & PAIE — V34 PWA INSTALLABLE
+========================================
+
+Cette version reprend la V34 avec le bulletin de paie Premium et ajoute les éléments PWA :
+- manifeste web (manifest.webmanifest)
+- icônes PNG 192, 512, Apple Touch et maskable
+- service worker pour mettre en cache l’interface, les icônes, les modules Firebase déjà chargés et les photos déjà consultées
+- bouton d’installation dans l’application
+- configuration Firebase Hosting prête pour le projet egc-guinea
+
+TEST LOCAL SUR WINDOWS
+----------------------
+1. Décompressez le ZIP dans un dossier.
+2. Double-cliquez sur DEMARRER-LOCAL.bat.
+3. Le navigateur s’ouvre sur http://localhost:8000.
+4. Dans Chrome ou Edge, actualisez une fois la page après son premier chargement, puis utilisez le bouton « Installer l’application » ou l’icône d’installation dans la barre d’adresse.
+
+Le fichier HTML ouvert directement par double-clic (file://) ne peut pas enregistrer de service worker et ne permet pas l’installation PWA. Utilisez localhost pour le test local.
+
+DÉPLOIEMENT FIREBASE HOSTING
+----------------------------
+Dans ce dossier, ouvrez un terminal et exécutez :
+  npm install -g firebase-tools
+  firebase login
+  firebase use egc-guinea
+  firebase deploy --only hosting
+
+Le domaine Firebase Hosting sera généralement https://egc-guinea.web.app (ou le domaine Hosting déjà configuré sur votre projet).
+L’installation PWA exige HTTPS en production.
+
+UTILISATION HORS CONNEXION
+-------------------------
+Le service worker met en cache l’interface et les ressources statiques pour rouvrir l’application après une première visite en ligne. Les photographies déjà consultées et les modules Firebase déjà chargés peuvent aussi être disponibles depuis le cache.
+La synchronisation Firestore, les connexions, les invitations et les autres opérations cloud nécessitent Internet. Les écritures Firestore ne sont pas interceptées par le service worker. Cette version utilise le cache Firestore mémoire existant : elle ne promet donc pas la synchronisation différée des modifications cloud faites hors connexion.
+
+INSTALLATION SUR TÉLÉPHONE
+-------------------------
+Android (Chrome) : ouvrez l’adresse HTTPS, puis appuyez sur « Installer l’application » ou Menu > Installer l’application.
+iPhone/iPad (Safari) : ouvrez l’adresse HTTPS, Partager > Sur l’écran d’accueil.
+Ordinateur (Chrome/Edge) : ouvrez l’adresse HTTPS, puis Installer dans la barre d’adresse ou via le bouton de l’application.
+
+DONNÉES ET SÉCURITÉ
+-------------------
+Le PWA ne change pas les comptes, les rôles ni les données de l’application V34. Avant d’utiliser en production, vérifiez que les règles Firestore publiées dans la console correspondent bien aux rôles et aux collections réellement utilisées par votre application. Ne partagez pas de mot de passe ou de clé privée. Les paramètres Firebase Web intégrés dans le HTML sont destinés à identifier le projet ; les règles Firestore restent la protection des données.
+
+BASE DE L’APPLICATION
+---------------------
+GESTION RH & PAIE V34 — Bulletin de paie Premium.
+
+
+IDENTITE VISUELLE EGC GUINEA
+- Le logo fourni a été optimisé en WebP (assets/egc-logo.webp).
+- Il est utilisé par défaut dans l'en-tête, le profil entreprise et les bulletins.
+- Les icônes PWA 180, 192 et 512 px ont été régénérées à partir du logo EGC.
+- Un logo personnalisé enregistré dans le profil entreprise reste prioritaire.
+
+
+VERSION V38 — Optimisation de la fluidité : chargement différé des images non prioritaires, décodage asynchrone, transitions légères, défilement tactile et respect de la préférence de réduction des animations.
+
+
+VERSION V39 — ZONE LOGO AGRANDIE
+Logo d'en-tête : 124 x 124 px sur grand écran, 78 x 78 px sur mobile.
+Aperçu logo entreprise : jusqu'à 260 x 205 px. Logo du bulletin : 108 x 108 px.
+
+
+VERSION V40 — ZONE DU LOGO AGRANDIE POUR LA LECTURE
+En-tête : jusqu'à 248 x 248 px sur grand écran.
+Profil entreprise : zone jusqu'à 430 x 360 px.
+Bulletin : logo jusqu'à 154 x 154 px à l'écran.
+Le logo est conservé en entier (object-fit: contain), sans recadrage ni déformation.
+
+
+VERSION V41 — LOGO EGC MIS À JOUR
+Nouveau logo fourni intégré et optimisé en WebP. Images configurées pour décodage asynchrone et chargement différé lorsque possible. Les calculs, données et modules métier n'ont pas été volontairement modifiés.
+
+
+VERSION V42 — SÉCURITÉ ET SYNCHRONISATION
+- Les règles Firestore sont maintenant référencées dans firebase.json pour être publiées avec la commande Firebase CLI.
+- L'index users/{uid}/companies/{companyId} ne permet plus à l'utilisateur de modifier lui-même son rôle.
+- La synchronisation de collections effectue des ajouts/mises à jour ciblés et ne supprime plus automatiquement les documents distants absents d'un état local. Cette protection évite les suppressions massives dues à un appareil périmé.
+- IMPORTANT : les suppressions d'enregistrements métier doivent encore être traitées par une opération de suppression explicite synchronisée; jusqu'à cette évolution, vérifier les suppressions sur tous les appareils et ne pas compter sur une suppression locale pour retirer le document distant.
+- Avant déploiement : sauvegarder les données, puis exécuter `firebase deploy --only firestore:rules,hosting` depuis ce dossier et tester les rôles dans Firebase Emulator / Rules Playground.
+- Ce kit n'a pas été connecté ni déployé sur le projet Firebase réel depuis cet environnement.
+
+
+VERSION V43 — AFFICHAGE SMARTPHONE
+- Interface mobile dédiée pour petits et grands téléphones.
+- En-tête EGC compact, navigation horizontale tactile et cartes en deux colonnes.
+- Formulaires adaptés à la saisie tactile, boutons agrandis et tableaux avec défilement horizontal.
+- Bulletin de paie ajusté à la largeur du smartphone; impression A4 conservée.
+- Le design clair et les couleurs EGC sont conservés.
+
+
+VERSION V44 — COMPATIBILITÉ IPHONE / SAFARI
+- viewport-fit=cover et icône Apple Touch Icon 180x180.
+- Zones de sécurité iPhone (encoche / Dynamic Island / barre d'accueil).
+- Suppression du sticky de navigation sur petits écrans pour limiter les sauts de scroll Safari.
+- Correctifs de hauteur svh/dvh, défilement tactile, tableaux et modales.
+- Taille de police des champs à 16px pour éviter le zoom automatique au focus.
+- Mise à jour du service worker sans utiliser le cache HTTP du navigateur et vérification de mise à jour au lancement.
+- Test réel sur iPhone non effectué dans cet environnement. Après déploiement, supprimer l'ancienne icône PWA de l'écran d'accueil puis réinstaller V44 si Safari conserve l'ancien cache.
+
+
+VERSION V45 — LOGO EGC COULEURS RÉTABLIES
+- Remplacement de l'image WebP du logo qui était visuellement corrompue.
+- Réintégration du logo officiel EGC GUINEA en bleu, jaune et blanc.
+- Ajout d'une copie du logo dans assets/egc-guinea-logo.webp.
+- Correctifs iPhone/Safari de V44 conservés.
+
+
+VERSION V47 PREMIUM MOBILE : nouvelle interface smartphone (navigation basse, cartes épurées, boutons tactiles, palette EGC bleu/jaune/blanc). Les fonctions et la configuration Firebase de la V45 sont conservées.

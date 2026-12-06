@@ -1,0 +1,99 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function memberPath(companyId) {
+      return /databases/$(database)/documents/companies/$(companyId)/members/$(request.auth.uid);
+    }
+    function isMember(companyId) {
+      return signedIn() && exists(memberPath(companyId)) &&
+        get(memberPath(companyId)).data.status == 'active';
+    }
+    function hasRole(companyId, roles) {
+      return isMember(companyId) && get(memberPath(companyId)).data.role in roles;
+    }
+    function isAdmin(companyId) { return hasRole(companyId, ['owner', 'admin']); }
+    function invitePath(companyId, inviteId) {
+      return /databases/$(database)/documents/companies/$(companyId)/invites/$(inviteId);
+    }
+
+    match /{path=**}/invites/{inviteId} {
+      allow read: if signedIn() && resource.data.email == request.auth.token.email;
+    }
+
+    match /users/{uid}/companies/{companyId} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create: if signedIn() && request.auth.uid == uid &&
+        getAfter(/databases/$(database)/documents/companies/$(companyId)/members/$(uid)).data.uid == uid;
+      // Role authority is stored in companies/{companyId}/members/{uid}, not this index.
+      allow update: if false;
+      allow delete: if signedIn() && (request.auth.uid == uid || isAdmin(companyId));
+    }
+
+    match /companies/{companyId} {
+      allow read: if isMember(companyId);
+      allow create: if signedIn() && request.resource.data.ownerUid == request.auth.uid;
+      allow update: if isAdmin(companyId) && request.resource.data.ownerUid == resource.data.ownerUid;
+      allow delete: if false;
+
+      match /members/{memberUid} {
+        allow read: if isAdmin(companyId) || (signedIn() && request.auth.uid == memberUid);
+        allow create: if signedIn() && request.auth.uid == memberUid &&
+          request.resource.data.uid == request.auth.uid &&
+          request.resource.data.email == request.auth.token.email &&
+          request.resource.data.status == 'active' &&
+          (
+            (request.resource.data.role == 'owner' &&
+              getAfter(/databases/$(database)/documents/companies/$(companyId)).data.ownerUid == request.auth.uid) ||
+            (request.resource.data.role in ['admin', 'hr', 'payroll', 'attendance', 'viewer'] &&
+              request.resource.data.inviteId is string &&
+              exists(invitePath(companyId, request.resource.data.inviteId)) &&
+              get(invitePath(companyId, request.resource.data.inviteId)).data.email == request.auth.token.email &&
+              get(invitePath(companyId, request.resource.data.inviteId)).data.status == 'pending' &&
+              get(invitePath(companyId, request.resource.data.inviteId)).data.role == request.resource.data.role)
+          );
+        allow update: if isAdmin(companyId) && resource.data.role != 'owner' &&
+          request.resource.data.role in ['admin', 'hr', 'payroll', 'attendance', 'viewer'] &&
+          request.resource.data.uid == resource.data.uid &&
+          request.resource.data.email == resource.data.email &&
+          request.resource.data.status == resource.data.status;
+        allow delete: if isAdmin(companyId) && resource.data.role != 'owner' && memberUid != request.auth.uid;
+      }
+
+      match /invites/{inviteId} {
+        allow read: if isAdmin(companyId) ||
+          (signedIn() && resource.data.email == request.auth.token.email);
+        allow create: if isAdmin(companyId) &&
+          request.resource.data.email is string &&
+          request.resource.data.role in ['admin', 'hr', 'payroll', 'attendance', 'viewer'] &&
+          request.resource.data.status == 'pending';
+        allow update: if isAdmin(companyId) ||
+          (signedIn() && resource.data.email == request.auth.token.email &&
+            resource.data.status == 'pending' && request.resource.data.status == 'accepted' &&
+            request.resource.data.email == resource.data.email && request.resource.data.role == resource.data.role &&
+            request.resource.data.acceptedUid == request.auth.uid && request.resource.data.acceptedAt == request.time);
+        allow delete: if isAdmin(companyId);
+      }
+
+      match /profile/{profileId} {
+        allow read: if isMember(companyId);
+        allow create, update, delete: if hasRole(companyId, ['owner', 'admin', 'hr']);
+      }
+      match /employees/{employeeId} {
+        allow read: if hasRole(companyId, ['owner', 'admin', 'hr', 'payroll', 'attendance', 'viewer']);
+        allow create, update, delete: if hasRole(companyId, ['owner', 'admin', 'hr', 'payroll']);
+      }
+      match /payroll/{employeeId} {
+        allow read, write: if hasRole(companyId, ['owner', 'admin', 'payroll']);
+      }
+      match /attendance/{attendanceId} {
+        allow read: if hasRole(companyId, ['owner', 'admin', 'hr', 'attendance', 'viewer']);
+        allow create, update, delete: if hasRole(companyId, ['owner', 'admin', 'hr', 'attendance']);
+      }
+      match /leaves/{leaveId} {
+        allow read: if hasRole(companyId, ['owner', 'admin', 'hr', 'viewer']);
+        allow create, update, delete: if hasRole(companyId, ['owner', 'admin', 'hr']);
+      }
+    }
+  }
+}
