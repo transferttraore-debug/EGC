@@ -117,3 +117,8 @@ VERSION V48 — INTERFACE SIMPLIFIEE
 - Tableau de bord : bouton Afficher plus de details (fiche, paie, graphiques, outils).
 - Personnel : champs optionnels et filtres avances repliables.
 - Tous les identifiants HTML et le JavaScript metier sont conserves.
+
+VERSION V49 — CAISSE ET BANQUE
+- Nouvel onglet Caisse & Banque : comptes (caisse, banques), entrees, sorties, transferts, journal filtrable avec solde courant, pointage et rapprochement bancaire, export CSV.
+- Donnees enregistrees sur l appareil, par entreprise (cle egc_treasury_v1_<id>). Pas encore synchronisees avec Firebase.
+- En mode cloud, onglet reserve aux roles owner/admin.

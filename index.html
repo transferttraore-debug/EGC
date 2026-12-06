@@ -6,7 +6,7 @@
 try { document.documentElement.classList.remove('firebase-boot-locked'); } catch(e) {}
 </script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
-<meta name="theme-color" content="#1769FF"><meta name="description" content="Gestion RH et paie EGC GUINEA — interface fluide et responsive"><title>GESTION RH &amp; PAIE — V48 Interface simplifiée</title>
+<meta name="theme-color" content="#1769FF"><meta name="description" content="Gestion RH et paie EGC GUINEA — interface fluide et responsive"><title>GESTION RH &amp; PAIE — V49 Caisse et banque</title>
 <style id="egc-consolidated-styles">
 /* Feuille de styles consolidée — section 1 */
 :root{--ink:#292724;--paper:#fffdf8;--line:#aaa49c;--aqua:#b8dddd;--pink:#e9b2c4;--peach:#f3c5b2;--yellow:#eee6b9;--green:#bfe0c5;--lilac:#d9c9e8}
@@ -4072,6 +4072,27 @@ body.menu-open .tabs{transform:none;box-shadow:6px 0 24px rgba(0,0,0,.25)!import
 /* V48 — Centrage fiable de la carte de connexion */
 #firebaseOverlay.firebase-overlay{position:fixed!important;top:0!important;left:0!important;right:0!important;bottom:auto!important;width:100%!important;height:100vh!important;height:100dvh!important;min-height:0!important;max-height:100dvh!important;box-sizing:border-box!important;overflow-y:auto!important}
 #firebaseOverlay .firebase-card{max-height:calc(100dvh - 16px)!important}
+
+/* V49 — Caisse & banque */
+.tr-h{margin:16px 0 8px;font-size:14px;color:#35474c}
+.tr-accounts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.tr-acc{border:1px solid #cfdad8;border-radius:12px;padding:10px;background:#fbfdfc}
+.tr-acc b{display:block}.tr-acc .bal{font-size:18px;font-weight:800;margin:4px 0}
+.tr-acc small{display:block;color:#60748c}
+.tr-acc input{width:100%;margin-top:4px}
+.tr-addacc{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.tr-addacc input{flex:1 1 160px}
+.tr-in{color:#1b7a3d;font-weight:700}.tr-out{color:#b3261e;font-weight:700}
+.tr-neg{color:#b3261e}
+body[data-firebase-role="hr"] .tab[data-view="treasury"],body[data-firebase-role="payroll"] .tab[data-view="treasury"],body[data-firebase-role="attendance"] .tab[data-view="treasury"],body[data-firebase-role="viewer"] .tab[data-view="treasury"]{display:none!important}
+
+/* V49 — Logo centré */
+header.top .brand-banner{justify-content:center!important;padding-left:12px!important;padding-right:12px!important;text-align:center}
+header.top .brand-banner .brand-mark{margin-left:auto!important;margin-right:auto!important}
+header.top .brand-banner .brand-copy{align-items:center}
+header.top .brand-banner:before,header.top .brand-banner:after{display:none!important}
+
+header.top .brand-banner{flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:10px!important}
+header.top .brand-banner .brand-copy{text-align:center;align-items:center}
 </style>
 
 
@@ -4273,12 +4294,34 @@ body.menu-open .tabs{transform:none;box-shadow:6px 0 24px rgba(0,0,0,.25)!import
   </div></section>
 </main>
 
+<main id="treasury" class="view"><section class="panel"><div class="pt">CAISSE &amp; BANQUE — GNF</div><div class="pad">
+<div class="cards"><div class="stat"><small>CAISSE</small><strong id="trCash">0</strong></div><div class="stat"><small>BANQUE(S)</small><strong id="trBank">0</strong></div><div class="stat"><small>TRÉSORERIE TOTALE</small><strong id="trTotal">0</strong></div><div class="stat"><small>ENTRÉES / SORTIES DU MOIS</small><strong id="trMonth">0 / 0</strong></div></div>
+<h3 class="tr-h">Comptes</h3><div id="trAccounts" class="tr-accounts"></div>
+<div class="tr-addacc"><input id="trAccName" placeholder="Nouveau compte bancaire (ex. Ecobank)"><input id="trAccOpen" type="number" placeholder="Solde initial (GNF)"><button type="button" onclick="trAddAccount()">Ajouter le compte</button></div>
+<h3 class="tr-h" id="trFormTitle">Nouvelle opération</h3>
+<div class="fieldgrid tr-form">
+<label>Date<input type="date" id="trDate"></label>
+<label>Type<select id="trKind" onchange="trKindChange()"><option value="in">Entrée (encaissement)</option><option value="out">Sortie (décaissement)</option><option value="transfer">Transfert entre comptes</option></select></label>
+<label id="trAccLbl">Compte<select id="trAccount"></select></label>
+<label id="trToLbl" hidden>Vers le compte<select id="trTo"></select></label>
+<label>Montant (GNF)<input type="number" min="0" id="trAmount" placeholder="0"></label>
+<label id="trCatLbl">Catégorie<input id="trCategory" list="trCats" placeholder="Salaires, carburant…"><datalist id="trCats"><option>Salaires</option><option>Avance sur salaire</option><option>Carburant</option><option>Fournitures</option><option>Maintenance</option><option>Transport</option><option>Client / recette</option><option>Frais bancaires</option><option>Autres</option></datalist></label>
+<label>Libellé / référence<input id="trLabel" placeholder="Pièce, chèque, motif…"></label>
+<label id="trEmpLbl">Employé concerné (facultatif)<select id="trEmp"></select></label>
+</div>
+<div class="actions"><button class="primary" type="button" onclick="trSave()">Enregistrer</button><button type="button" onclick="trReset()">Annuler</button></div>
+<h3 class="tr-h">Journal</h3>
+<div class="fieldgrid tr-filters"><label>Compte<select id="trFAcc" onchange="renderTreasury()"></select></label><label>Mois<input type="month" id="trFMonth" onchange="renderTreasury()"></label><label>Type<select id="trFKind" onchange="renderTreasury()"><option value="">Tous</option><option value="in">Entrées</option><option value="out">Sorties</option></select></label><label>Recherche<input id="trFText" oninput="renderTreasury()" placeholder="Libellé, catégorie…"></label></div>
+<div class="tablewrap"><table><thead><tr><th>DATE</th><th>COMPTE</th><th>LIBELLÉ</th><th>CATÉGORIE</th><th>ENTRÉE</th><th>SORTIE</th><th>SOLDE</th><th>POINTÉ</th><th>ACTION</th></tr></thead><tbody id="trRows"></tbody></table></div>
+<div class="actions"><button type="button" onclick="trExportCSV()">Exporter CSV</button></div>
+<p class="hint">Les données de caisse et banque sont enregistrées sur cet appareil, par entreprise. Elles ne sont pas encore synchronisées avec Firebase. Pensez à exporter régulièrement. Accès réservé aux administrateurs en mode cloud.</p>
+</div></section></main>
 <main id="reports" class="view"><div class="view-backbar no-print"><button type="button" class="view-back" onclick="goBack()"><span aria-hidden="true">←</span> Retour</button><span class="view-back-caption">PAGE PRÉCÉDENTE</span></div><section class="panel"><div class="pt lilac">RAPPORTS RH & EXPORTS</div><div class="pad"><div class="cards">
 <div class="stat"><small>EMPLOYÉS</small><strong id="rStaff">0</strong></div><div class="stat"><small>ACTIFS</small><strong id="rActive">0</strong></div><div class="stat"><small>POINTAGES DU MOIS</small><strong id="rAttendance">0</strong></div><div class="stat"><small>CONGÉS EN ATTENTE</small><strong id="rLeave">0</strong></div></div>
 <div class="actions"><button class="primary" onclick="exportCSV()">Personnel + paie CSV</button><button onclick="exportAttendance()">Présences CSV</button><button onclick="exportLeaves()">Congés CSV</button><button onclick="backupAll()">Sauvegarde JSON</button><label>Restaurer JSON <input type="file" accept=".json,application/json" onchange="restoreAll(event)"></label></div></div></section></main>
 <main id="slip" class="view"><div class="view-backbar no-print"><button type="button" class="view-back" onclick="goBack()"><span aria-hidden="true">←</span> Retour</button><span class="view-back-caption">PAGE PRÉCÉDENTE</span></div><section class="panel"><div class="pt aqua">BULLETIN DE PAIE — APERÇU</div><div class="pad" id="slipContent">Sélectionnez un bulletin depuis le module Paie.</div><div class="pad no-print"><button class="primary" onclick="window.print()">Imprimer / Enregistrer en PDF</button><button onclick="show('payroll')">Retour à la paie</button></div></section></main>
 
-<nav class="tabs" id="mainNav"><button class="tab active" data-view="dashboard"><span class="tab-ico" aria-hidden="true">🏠</span><span>TABLEAU DE BORD</span></button><button class="tab" data-view="employees"><span class="tab-ico" aria-hidden="true">👥</span><span>PERSONNEL</span></button><button class="tab" data-view="payroll"><span class="tab-ico" aria-hidden="true">💰</span><span>PAIE</span></button><button class="tab" data-view="attendance"><span class="tab-ico" aria-hidden="true">🕒</span><span>PRÉSENCES</span></button><button class="tab" data-view="leave"><span class="tab-ico" aria-hidden="true">🌴</span><span>CONGÉS</span></button><button class="tab" data-view="reports"><span class="tab-ico" aria-hidden="true">📊</span><span>RAPPORTS</span></button><button class="tab" data-view="company"><span class="tab-ico" aria-hidden="true">🏢</span><span>ENTREPRISE</span></button><button class="tab" data-view="users"><span class="tab-ico" aria-hidden="true">🔑</span><span>UTILISATEURS</span></button></nav><p class="hint v6-footnote">Version multi-entreprises • Connexion Firebase facultative • Synchronisation cloud après configuration et connexion.</p>
+<nav class="tabs" id="mainNav"><button class="tab active" data-view="dashboard"><span class="tab-ico" aria-hidden="true">🏠</span><span>TABLEAU DE BORD</span></button><button class="tab" data-view="employees"><span class="tab-ico" aria-hidden="true">👥</span><span>PERSONNEL</span></button><button class="tab" data-view="payroll"><span class="tab-ico" aria-hidden="true">💰</span><span>PAIE</span></button><button class="tab" data-view="attendance"><span class="tab-ico" aria-hidden="true">🕒</span><span>PRÉSENCES</span></button><button class="tab" data-view="leave"><span class="tab-ico" aria-hidden="true">🌴</span><span>CONGÉS</span></button><button class="tab" data-view="reports"><span class="tab-ico" aria-hidden="true">📊</span><span>RAPPORTS</span></button><button class="tab" data-view="treasury"><span class="tab-ico" aria-hidden="true">🏦</span><span>CAISSE &amp; BANQUE</span></button><button class="tab" data-view="company"><span class="tab-ico" aria-hidden="true">🏢</span><span>ENTREPRISE</span></button><button class="tab" data-view="users"><span class="tab-ico" aria-hidden="true">🔑</span><span>UTILISATEURS</span></button></nav><p class="hint v6-footnote">Version multi-entreprises • Connexion Firebase facultative • Synchronisation cloud après configuration et connexion.</p>
 <p class="hint">Version locale de démonstration : les données sont conservées dans le navigateur de cet appareil. Elles ne sont pas synchronisées entre appareils et ne sont pas encore protégées par une authentification serveur. Faites régulièrement un export CSV.</p>
 </div>
 <script>
@@ -4871,4 +4914,57 @@ try{const config=stored?JSON.parse(stored):DEFAULT_FIREBASE_CONFIG;byId('firebas
 })();
 </script>
 
-<script>function toggleBody(c,b){var o=document.body.classList.toggle(c);b.textContent=b.textContent.replace(/[▾▴]/,o?'▴':'▾').replace(/^Afficher plus/,o?'Afficher moins':'Afficher plus').replace(/^Afficher moins/,o?'Afficher moins':'Afficher plus');}</script><script>(function(){var b=document.getElementById('burgerBtn'),sc=document.getElementById('menuScrim'),nav=document.getElementById('mainNav');if(!b||!nav)return;function set(o){document.body.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o)}b.addEventListener('click',function(){set(!document.body.classList.contains('menu-open'))});sc.addEventListener('click',function(){set(false)});nav.addEventListener('click',function(e){if(e.target.closest('.tab'))set(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});var f=document.getElementById('firebaseOverlay');if(f&&window.MutationObserver){new MutationObserver(function(){b.style.display=f.hidden?'':'none'}).observe(f,{attributes:true,attributeFilter:['hidden']});b.style.display=f.hidden?'':'none'}})();</script></body></html>
+<script>function toggleBody(c,b){var o=document.body.classList.toggle(c);b.textContent=b.textContent.replace(/[▾▴]/,o?'▴':'▾').replace(/^Afficher plus/,o?'Afficher moins':'Afficher plus').replace(/^Afficher moins/,o?'Afficher moins':'Afficher plus');}</script><script>(function(){var b=document.getElementById('burgerBtn'),sc=document.getElementById('menuScrim'),nav=document.getElementById('mainNav');if(!b||!nav)return;function set(o){document.body.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o)}b.addEventListener('click',function(){set(!document.body.classList.contains('menu-open'))});sc.addEventListener('click',function(){set(false)});nav.addEventListener('click',function(e){if(e.target.closest('.tab'))set(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});var f=document.getElementById('firebaseOverlay');if(f&&window.MutationObserver){new MutationObserver(function(){b.style.display=f.hidden?'':'none'}).observe(f,{attributes:true,attributeFilter:['hidden']});b.style.display=f.hidden?'':'none'}})();</script><script>
+(function(){
+const fm=n=>(Number(n)||0).toLocaleString('fr-FR')+' GNF';
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const key=()=>'egc_treasury_v1_'+(typeof activeCompanyId!=='undefined'?activeCompanyId:'local');
+let D=null,K=null,editing=null;
+function load(){const k=key();if(D&&K===k)return D;K=k;try{D=JSON.parse(localStorage.getItem(k)||'null')}catch(_){D=null}
+ if(!D||!Array.isArray(D.accounts)||!Array.isArray(D.ops))D={accounts:[{id:'CAISSE',name:'Caisse',type:'cash',opening:0},{id:'BANQUE-1',name:'Banque principale',type:'bank',opening:0,statement:''}],ops:[]};return D}
+function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(_){alert('Enregistrement impossible : stockage de l’appareil plein ou bloqué.')}}
+const $=id=>document.getElementById(id);
+const accName=id=>(D.accounts.find(a=>a.id===id)||{name:'?'}).name;
+function balances(){const b={};D.accounts.forEach(a=>b[a.id]=Number(a.opening)||0);D.ops.forEach(o=>{if(b[o.account]!==undefined)b[o.account]+=(o.kind==='in'?1:-1)*o.amount});return b}
+window.trAddAccount=function(){load();const n=$('trAccName').value.trim();if(!n){alert('Saisissez le nom du compte.');return}
+ D.accounts.push({id:'BQ-'+Date.now().toString(36).toUpperCase(),name:n,type:'bank',opening:Number($('trAccOpen').value)||0,statement:''});$('trAccName').value='';$('trAccOpen').value='';save();renderTreasury()};
+window.trDelAccount=function(id){load();if(D.ops.some(o=>o.account===id)){alert('Ce compte contient des opérations. Supprimez-les d’abord.');return}
+ if(D.accounts.length<=1||!confirm('Supprimer ce compte ?'))return;D.accounts=D.accounts.filter(a=>a.id!==id);save();renderTreasury()};
+window.trStatement=function(id,v){load();const a=D.accounts.find(x=>x.id===id);if(a){a.statement=v;save();renderTreasury(true)}};
+window.trKindChange=function(){const t=$('trKind').value==='transfer';$('trToLbl').hidden=!t;$('trCatLbl').hidden=t;$('trEmpLbl').hidden=t;$('trAccLbl').firstChild.textContent=t?'Du compte':'Compte'};
+window.trReset=function(){editing=null;$('trFormTitle').textContent='Nouvelle opération';['trAmount','trCategory','trLabel'].forEach(i=>$(i).value='');$('trDate').value=today();$('trKind').value='in';$('trEmp').value='';trKindChange()};
+window.trSave=function(){load();const kind=$('trKind').value,amount=Math.round(Number($('trAmount').value)||0),date=$('trDate').value,acc=$('trAccount').value;
+ if(!date||!(amount>0)||!acc){alert('Date, compte et montant (supérieur à 0) sont obligatoires.');return}
+ const label=$('trLabel').value.trim();
+ if(editing){const o=D.ops.find(x=>x.id===editing);if(o&&!o.transfer){o.date=date;o.account=acc;o.kind=kind==='out'?'out':'in';o.amount=amount;o.category=$('trCategory').value.trim();o.label=label;o.empId=$('trEmp').value}}
+ else if(kind==='transfer'){const to=$('trTo').value;if(to===acc){alert('Choisissez deux comptes différents.');return}
+  const t='T'+Date.now().toString(36);D.ops.push({id:t+'a',date,account:acc,kind:'out',amount,category:'Transfert interne',label:label||('Vers '+accName(to)),transfer:t},{id:t+'b',date,account:to,kind:'in',amount,category:'Transfert interne',label:label||('Depuis '+accName(acc)),transfer:t})}
+ else D.ops.push({id:'O'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),date,account:acc,kind,amount,category:$('trCategory').value.trim(),label,empId:$('trEmp').value});
+ save();trReset();renderTreasury()};
+window.trEdit=function(id){load();const o=D.ops.find(x=>x.id===id);if(!o||o.transfer)return;editing=id;$('trFormTitle').textContent='Modifier l’opération';$('trDate').value=o.date;$('trKind').value=o.kind;trKindChange();$('trAccount').value=o.account;$('trAmount').value=o.amount;$('trCategory').value=o.category||'';$('trLabel').value=o.label||'';$('trEmp').value=o.empId||'';$('trFormTitle').scrollIntoView({behavior:'smooth'})};
+window.trDel=function(id){load();const o=D.ops.find(x=>x.id===id);if(!o||!confirm('Supprimer cette opération'+(o.transfer?' (les deux écritures du transfert)':'')+' ?'))return;D.ops=D.ops.filter(x=>o.transfer?x.transfer!==o.transfer:x.id!==id);save();renderTreasury()};
+window.trClear=function(id,v){load();const o=D.ops.find(x=>x.id===id);if(o){o.cleared=!!v;save();renderTreasury(true)}};
+window.trExportCSV=function(){load();const rows=[['Date','Compte','Libellé','Catégorie','Entrée GNF','Sortie GNF','Employé','Pointé'],...D.ops.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(o=>{const e=(typeof staff!=='undefined'?staff.find(x=>x.id===o.empId):null);return [o.date,accName(o.account),o.label||'',o.category||'',o.kind==='in'?o.amount:'',o.kind==='out'?o.amount:'',e?e.name:'',o.cleared?'oui':'']})];
+ const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='caisse_banque.csv';a.click();URL.revokeObjectURL(a.href)};
+function fillSelects(){const opts=D.accounts.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('');
+ [['trAccount',opts],['trTo',opts]].forEach(([i,h])=>{const e=$(i),v=e.value;e.innerHTML=h;if(v&&D.accounts.some(a=>a.id===v))e.value=v});
+ if($('trTo').value===$('trAccount').value&&D.accounts[1])$('trTo').value=D.accounts[1].id;
+ const f=$('trFAcc'),fv=f.value;f.innerHTML='<option value="">Tous les comptes</option>'+opts;f.value=fv;
+ const e=$('trEmp'),ev=e.value;e.innerHTML='<option value="">—</option>'+(typeof staff!=='undefined'?staff.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join(''):'');e.value=ev}
+window.renderTreasury=function(soft){load();if(!soft){fillSelects();if(!$('trDate').value)$('trDate').value=today();if(!$('trFMonth').value)$('trFMonth').value=today().slice(0,7)}
+ const b=balances();let cash=0,bank=0;D.accounts.forEach(a=>{if(a.type==='cash')cash+=b[a.id];else bank+=b[a.id]});
+ $('trCash').textContent=fm(cash);$('trBank').textContent=fm(bank);$('trTotal').textContent=fm(cash+bank);
+ const m=today().slice(0,7);let mi=0,mo=0;D.ops.forEach(o=>{if(o.date.startsWith(m)&&!o.transfer){if(o.kind==='in')mi+=o.amount;else mo+=o.amount}});$('trMonth').textContent=fm(mi)+' / '+fm(mo);
+ if(!(soft&&document.activeElement&&document.activeElement.classList.contains('tr-stmt')))
+ $('trAccounts').innerHTML=D.accounts.map(a=>{let h=`<div class="tr-acc"><b>${a.type==='cash'?'💵':'🏦'} ${esc(a.name)}</b><div class="bal ${b[a.id]<0?'tr-neg':''}">${fm(b[a.id])}</div><small>Solde initial : ${fm(a.opening)}</small>`;
+  if(a.type==='bank'){const cl=(Number(a.opening)||0)+D.ops.filter(o=>o.account===a.id&&o.cleared).reduce((s,o)=>s+(o.kind==='in'?1:-1)*o.amount,0);const st=a.statement===''||a.statement==null?null:Number(a.statement);
+   h+=`<small>Solde pointé : ${fm(cl)}</small><input class="tr-stmt" type="number" placeholder="Solde du relevé bancaire" value="${st==null?'':st}" onchange="trStatement('${esc(a.id)}',this.value)">`+(st==null?'':`<small class="${st-cl===0?'tr-in':'tr-out'}">Écart de rapprochement : ${fm(st-cl)}</small>`)+`<button type="button" style="margin-top:6px" onclick="trDelAccount('${esc(a.id)}')">Supprimer</button>`}
+  return h+'</div>'}).join('');
+ const fa=$('trFAcc').value,fmn=$('trFMonth').value,fk=$('trFKind').value,ft=$('trFText').value.trim().toLowerCase();
+ const run={};D.accounts.forEach(a=>run[a.id]=Number(a.opening)||0);
+ const all=D.ops.slice().sort((x,y)=>x.date.localeCompare(y.date)||x.id.localeCompare(y.id)).map(o=>{run[o.account]+=(o.kind==='in'?1:-1)*o.amount;return {o,bal:run[o.account]}});
+ const rows=all.filter(({o})=>(!fa||o.account===fa)&&(!fmn||o.date.startsWith(fmn))&&(!fk||o.kind===fk)&&(!ft||((o.label||'')+' '+(o.category||'')).toLowerCase().includes(ft))).reverse();
+ $('trRows').innerHTML=rows.length?rows.map(({o,bal})=>{const bank=(D.accounts.find(a=>a.id===o.account)||{}).type==='bank';return `<tr><td>${esc(o.date)}</td><td>${esc(accName(o.account))}</td><td>${esc(o.label||'')}</td><td>${esc(o.category||'')}</td><td class="tr-in">${o.kind==='in'?fm(o.amount):''}</td><td class="tr-out">${o.kind==='out'?fm(o.amount):''}</td><td>${fm(bal)}</td><td>${bank?`<input type="checkbox" ${o.cleared?'checked':''} onchange="trClear('${esc(o.id)}',this.checked)">`:''}</td><td>${o.transfer?'':`<button type="button" onclick="trEdit('${esc(o.id)}')">Modifier</button> `}<button type="button" onclick="trDel('${esc(o.id)}')">Supprimer</button></td></tr>`}).join(''):'<tr><td colspan="9">Aucune opération pour ce filtre.</td></tr>'};
+const _show=show;show=function(id,h){_show(id,h);if(id==='treasury')renderTreasury()};
+})();
+</script></body></html>
