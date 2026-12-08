@@ -6,7 +6,7 @@
 try { document.documentElement.classList.remove('firebase-boot-locked'); } catch(e) {}
 </script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
-<meta name="theme-color" content="#1769FF"><meta name="description" content="Gestion RH et paie EGC GUINEA — application responsive et installable sur appareils compatibles"><title>GESTION RH &amp; PAIE — V58.4 Correctif défilement</title>
+<meta name="theme-color" content="#1769FF"><meta name="description" content="Gestion RH et paie EGC GUINEA — application responsive et installable sur appareils compatibles"><title>GESTION RH &amp; PAIE — V58.5 Barres de défilement & contact HABATECH</title>
 <style id="egc-consolidated-styles">
 /* Feuille de styles consolidée — section 1 */
 :root{--ink:#292724;--paper:#fffdf8;--line:#aaa49c;--aqua:#b8dddd;--pink:#e9b2c4;--peach:#f3c5b2;--yellow:#eee6b9;--green:#bfe0c5;--lilac:#d9c9e8}
@@ -5370,4 +5370,54 @@ window.renderTreasury=function(soft){load();if(!soft){fillSelects();if(!$('trDat
  $('trRows').innerHTML=rows.length?rows.map(({o,bal})=>{const bank=(D.accounts.find(a=>a.id===o.account)||{}).type==='bank';return `<tr><td>${esc(o.date)}</td><td>${esc(accName(o.account))}</td><td>${esc(o.label||'')}</td><td>${esc(o.category||'')}</td><td class="tr-in">${o.kind==='in'?fm(o.amount):''}</td><td class="tr-out">${o.kind==='out'?fm(o.amount):''}</td><td>${fm(bal)}</td><td>${bank?`<input type="checkbox" ${o.cleared?'checked':''} onchange="trClear('${jsArg(o.id)}',this.checked)">`:''}</td><td>${o.transfer?'':`<button type="button" onclick="trEdit('${jsArg(o.id)}')">Modifier</button> `}<button type="button" onclick="trDel('${jsArg(o.id)}')">Supprimer</button></td></tr>`}).join(''):'<tr><td colspan="9">Aucune opération pour ce filtre.</td></tr>'};
 const _show=show;show=function(id,h){_show(id,h);if(id==='treasury')renderTreasury()};
 })();
-</script></body></html>
+</script>
+<style id="egc-v58-5-scrollbar-ticker">
+/* V58.5 — Défilement visible et bandeau de contact HABATECH */
+:root{scrollbar-color:#1769ff #e8eff9;scrollbar-width:thin}
+html{min-height:100%;overflow-y:auto!important;scrollbar-gutter:stable}
+body{min-height:100vh;overflow-x:hidden!important;overflow-y:auto!important}
+.app{min-height:100vh;overflow:visible!important}
+/* Barres de défilement visibles sur les navigateurs qui les prennent en charge */
+*{scrollbar-width:thin;scrollbar-color:#397bd0 #eaf0f8}
+*::-webkit-scrollbar{width:11px;height:11px}
+*::-webkit-scrollbar-track{background:#eaf0f8;border-radius:10px}
+*::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#3985e8,#124b9d);border:2px solid #eaf0f8;border-radius:10px;min-height:28px}
+*::-webkit-scrollbar-thumb:hover{background:#0b3d85}
+.tablewrap,.view .tablewrap{overflow-x:auto!important;overflow-y:auto!important;max-width:100%;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#1769ff #eaf0f8}
+.tablewrap::-webkit-scrollbar,.view .tablewrap::-webkit-scrollbar{height:12px;width:10px}
+nav#mainNav.tabs{scrollbar-width:thin!important;scrollbar-color:#8db9f2 #082b65!important}
+nav#mainNav.tabs::-webkit-scrollbar{width:9px;height:9px}
+nav#mainNav.tabs::-webkit-scrollbar-thumb{background:#8db9f2;border:2px solid #082b65;border-radius:9px}
+.firebase-card{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+/* Bandeau défilant : pause au survol, au focus et si l'utilisateur réduit les animations */
+#habatechTicker{position:relative;display:flex;align-items:center;gap:12px;max-width:100%;margin:0 0 14px;padding:10px 12px;overflow:hidden;border:1px solid #b7d0f3;border-left:5px solid #f2c52e;border-radius:13px;background:linear-gradient(100deg,#082d70,#0757b8 55%,#087ca7);color:#fff;box-shadow:0 6px 18px rgba(7,44,105,.12)}
+#habatechTicker .ticker-label{flex:0 0 auto;padding:5px 9px;border-radius:8px;background:#f2c52e;color:#102e61;font-size:11px;font-weight:900;letter-spacing:.5px}
+#habatechTicker .ticker-window{min-width:0;flex:1;overflow:hidden;white-space:nowrap}
+#habatechTicker .ticker-track{display:inline-flex;align-items:center;gap:34px;min-width:max-content;animation:egcTickerMove 28s linear infinite;font-size:13px;font-weight:700;letter-spacing:.15px}
+#habatechTicker:hover .ticker-track,#habatechTicker:focus-within .ticker-track{animation-play-state:paused}
+#habatechTicker a{color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:900}
+#habatechTicker .ticker-dot{color:#ffd84d}
+@keyframes egcTickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:760px){#habatechTicker{margin:0 0 10px;padding:9px 10px;border-radius:11px}#habatechTicker .ticker-label{font-size:10px;padding:5px 7px}#habatechTicker .ticker-track{font-size:12px;animation-duration:24s}*::-webkit-scrollbar{width:8px;height:9px}}
+@media(prefers-reduced-motion:reduce){#habatechTicker .ticker-track{animation:none!important;transform:none!important;white-space:normal;min-width:0;flex-wrap:wrap}#habatechTicker .ticker-window{overflow:visible;white-space:normal}}
+</style>
+<script id="egc-v58-5-habatech-ticker">
+(function(){
+  function addHabatechTicker(){
+    if(document.getElementById('habatechTicker')) return;
+    var app=document.querySelector('.app');
+    if(!app) return;
+    var ticker=document.createElement('section');
+    ticker.id='habatechTicker';
+    ticker.setAttribute('aria-label','Contact HABATECH');
+    ticker.innerHTML='<span class="ticker-label">INFO & CONTACT</span><div class="ticker-window"><div class="ticker-track"><span>Besoin d’assistance ou d’accompagnement ? Contactez HABATECH</span><span class="ticker-dot">◆</span><span>HABATECH — Solutions informatiques & support</span><span class="ticker-dot">◆</span><span>Téléphone : <a href="tel:+224627541925">+224 627 54 19 25</a></span><span class="ticker-dot">◆</span><span>Besoin d’assistance ou d’accompagnement ? Contactez HABATECH</span><span class="ticker-dot">◆</span><span>HABATECH — Solutions informatiques & support</span><span class="ticker-dot">◆</span><span>Téléphone : <a href="tel:+224627541925">+224 627 54 19 25</a></span></div></div>';
+    var top=app.querySelector('.top');
+    if(top && top.parentNode) top.insertAdjacentElement('afterend',ticker);
+    else app.prepend(ticker);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',addHabatechTicker,{once:true});
+  else addHabatechTicker();
+})();
+</script>
+
+</body></html>
