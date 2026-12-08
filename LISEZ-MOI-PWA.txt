@@ -203,3 +203,25 @@ IMPORTANT : une PWA ne peut pas être installée sur absolument tous les modèle
 
 
 V58.4 — Correctif de défilement : restauration du scroll vertical natif, défilement tactile, séparation du scroll horizontal des tableaux et invalidation du cache PWA.
+
+V58.5 — Barres de défilement visibles et bandeau de contact HABATECH.
+V58.6 — Barre de défilement principale placée à gauche (html en direction rtl, contenu conservé en ltr).
+V58.7 — Nettoyage : bloc CSS V58.6 dupliqué supprimé, titre et version alignés, cache du service worker renouvelé (v58-7).
+
+V58.8 — Clôture de période, prêts et avances, CNSS et RTS.
+- Clôture : fige salaires, absences, prêts, CNSS et RTS de la période pour tous les employés ; primes et retenues verrouillées jusqu'à la réouverture.
+- Prêts / avances : mensualités automatiques à partir du mois choisi (une avance = 1 mensualité), reste dû affiché, synchronisés avec le cloud (documents de paie).
+- CNSS : taux salarié et patronal, plancher et plafond, désactivée par défaut. RTS : barème progressif saisi par vous (une tranche par ligne « plafond;taux »), désactivée par défaut. Aucun taux légal n'est présumé : à vérifier avant usage officiel.
+- Bulletin, tableau de bord et export CSV intègrent ces nouveaux éléments.
+
+V58.9 — Soldes de congé annuel.
+- Page Congés : suivi activable, jours acquis par mois à saisir (aucune valeur présumée), option pour ne pas compter les dimanches, solde initial / report par employé.
+- Acquis = mois complets depuis la date d'embauche × jours par mois ; pris = congés annuels approuvés ; solde en rouge s'il est négatif.
+- Avertissement avant d'approuver un congé annuel qui dépasse le solde ; export CSV des soldes.
+
+V58.10 — Récapitulatif de paie imprimable.
+- Page Paie : bouton « Récapitulatif imprimable / PDF » (tableau de tous les employés actifs de la période, totaux, part patronale CNSS, lignes de signature). Utiliser « Enregistrer au format PDF » dans la fenêtre d'impression.
+
+V58.11 — Alertes RH : fins de contrat et de période d'essai.
+- Fiche employé : nouveaux champs « Fin de contrat » et « Fin de période d'essai » (synchronisés avec le cloud).
+- Tableau de bord : encadré « Alertes RH » pour les salariés actifs dont l'échéance est dépassée ou à 30 jours ou moins ; masqué s'il n'y a rien à signaler.
