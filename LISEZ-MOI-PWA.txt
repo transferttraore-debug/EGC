@@ -1,5 +1,16 @@
-GESTION RH & PAIE — V57 PWA INSTALLABLE
-========================================
+GESTION RH & PAIE — V58 PREMIUM • PWA INSTALLABLE
+=================================================
+
+NOUVEAUTÉS V58 — DESIGN GRAPHIQUE MODÈLE 1
+------------------------------------------
+- Nouvelle identité visuelle bleu nuit, bleu vif, blanc et accent doré.
+- Navigation latérale permanente sur ordinateur et navigation compacte en bas sur mobile.
+- En-tête et cartes RH modernisés, avec meilleure hiérarchie visuelle.
+- Mise en page adaptative pour ordinateur, tablette et smartphone.
+- Les vues, identifiants HTML, formulaires et fonctions métier de la version fournie sont conservés.
+- Cache PWA renommé en V58 afin de déclencher le renouvellement des ressources après déploiement.
+
+Cette mise à jour est principalement graphique : elle ne modifie pas les règles de paie, les données Firebase ni les permissions métier.
 
 Cette version reprend la V34 avec le bulletin de paie Premium et ajoute les éléments PWA :
 - manifeste web (manifest.webmanifest)

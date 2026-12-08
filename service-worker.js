@@ -1,11 +1,11 @@
 /* GESTION RH & PAIE — PWA service worker */
-const SHELL_CACHE = 'gestion-rh-v57-shell-v1';
-const PHOTO_CACHE = 'gestion-rh-v57-photos-v1';
-const SDK_CACHE = 'gestion-rh-v57-firebase-sdk-v1';
+const SHELL_CACHE = 'gestion-rh-v58-shell-v2';
+const PHOTO_CACHE = 'gestion-rh-v58-photos-v1';
+const SDK_CACHE = 'gestion-rh-v58-firebase-sdk-v1';
 const SHELL_ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './pwa-icon-192.png',
-  './egc-logo.webp', './pwa-icon-512.png',
+  './egc-logo.webp', './egc-login-background.webp', './pwa-icon-512.png',
   './pwa-icon-180.png', './pwa-icon-maskable-512.png'
 ];
 
