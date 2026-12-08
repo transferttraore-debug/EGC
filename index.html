@@ -6,7 +6,7 @@
 try { document.documentElement.classList.remove('firebase-boot-locked'); } catch(e) {}
 </script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
-<meta name="theme-color" content="#1769FF"><meta name="description" content="Gestion RH et paie EGC GUINEA — interface fluide et responsive"><title>GESTION RH &amp; PAIE — V58 Premium</title>
+<meta name="theme-color" content="#1769FF"><meta name="description" content="Gestion RH et paie EGC GUINEA — application responsive et installable sur appareils compatibles"><title>GESTION RH &amp; PAIE — V58.2 Multiplateforme</title>
 <style id="egc-consolidated-styles">
 /* Feuille de styles consolidée — section 1 */
 :root{--ink:#292724;--paper:#fffdf8;--line:#aaa49c;--aqua:#b8dddd;--pink:#e9b2c4;--peach:#f3c5b2;--yellow:#eee6b9;--green:#bfe0c5;--lilac:#d9c9e8}
@@ -4270,6 +4270,159 @@ tbody tr:nth-child(even){background:#f9fbff!important}tbody tr:hover{background:
  #firebaseOverlay .firebase-card-head h2{font-size:20px!important}
 }
 @media(max-width:390px){#firebaseOverlay.firebase-overlay{padding-top:132px!important}#firebaseOverlay.firebase-overlay::before{font-size:22px}#firebaseOverlay .firebase-card{max-height:calc(100dvh - 160px)!important}}
+
+
+/* V58.1.1 — correction robuste de l'affichage du logo */
+#brandMark.brand-mark{
+  width:clamp(76px,10vw,118px)!important;
+  height:clamp(76px,10vw,118px)!important;
+  flex:0 0 clamp(76px,10vw,118px)!important;
+  min-width:0!important;min-height:0!important;
+  padding:5px!important;border-radius:20px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  overflow:hidden!important;background:#fff!important;
+  border:2px solid #d7e5f8!important;
+  box-shadow:0 8px 22px rgba(8,45,110,.14),0 3px 0 #e8bd26!important;
+}
+#brandMark.brand-mark img{
+  display:block!important;width:100%!important;height:100%!important;
+  max-width:100%!important;max-height:100%!important;
+  object-fit:contain!important;object-position:center!important;
+  border-radius:13px!important;background:#fff!important;
+}
+.company-logo-preview{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  overflow:hidden!important;padding:12px!important;box-sizing:border-box!important;
+}
+.company-logo-preview img{
+  display:block!important;width:100%!important;height:100%!important;
+  max-width:100%!important;max-height:100%!important;
+  object-fit:contain!important;object-position:center!important;
+}
+@media(max-width:620px){
+  .brand-banner{
+    display:flex!important;align-items:center!important;justify-content:flex-start!important;
+    min-height:94px!important;height:auto!important;padding:10px 12px!important;
+    gap:12px!important;overflow:visible!important;
+  }
+  #brandMark.brand-mark{
+    width:72px!important;height:72px!important;flex:0 0 72px!important;
+    padding:4px!important;border-radius:15px!important;
+  }
+  #brandMark.brand-mark img{border-radius:10px!important}
+  .company-logo-preview{
+    width:min(100%,280px)!important;height:190px!important;min-width:0!important;
+    padding:10px!important;
+  }
+}
+@media(max-width:390px){
+  #brandMark.brand-mark{width:64px!important;height:64px!important;flex-basis:64px!important}
+}
+
+
+
+/* V58.2 — Adaptation multi-écrans, tactile et zones de sécurité */
+html{width:100%;min-width:320px;min-height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:16px}
+body{width:100%;min-width:320px;min-height:100vh;min-height:100dvh;overflow-x:hidden;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain}
+img,svg,canvas,video{max-width:100%;height:auto}
+.app{width:100%;min-width:0}
+.app>*{min-width:0}
+.layout>* , .top>* , .bottom>* , .split>* , .cards>*{min-width:0}
+.panel,.pad,.toolbar,.view,.tablewrap{min-width:0;max-width:100%}
+.tablewrap{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+input,select,textarea,button{font-size:max(14px,1em);min-height:40px;touch-action:manipulation}
+button,.tab,a,[role="button"]{-webkit-user-select:none;user-select:none}
+input,select,textarea{min-width:0;max-width:100%}
+textarea{width:100%;resize:vertical}
+
+/* Écrans larges et ordinateurs portables */
+@media(min-width:1500px){
+ .app{max-width:1760px;padding:24px clamp(24px,2vw,38px)}
+ .layout{grid-template-columns:minmax(250px,.9fr) minmax(500px,1.8fr) minmax(240px,.85fr)!important}
+}
+@media(min-width:761px) and (max-width:1250px){
+ .app{padding:14px!important}
+ .layout{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)!important;gap:12px!important}
+ .layout>.rightcol{grid-column:1/-1!important}
+ .top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+ .top>.admin-banner{grid-column:1/-1!important}
+ .formgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ table{font-size:12px}
+}
+
+/* Tablettes portrait/paysage et petits ordinateurs */
+@media(max-width:900px){
+ .app{width:100%!important;margin:0!important}
+ .layout{grid-template-columns:minmax(0,1fr)!important}
+ .layout>.rightcol{grid-column:auto!important}
+ .top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+ .top>.admin-banner{grid-column:1/-1!important}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .formgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+
+/* Smartphones */
+@media(max-width:760px){
+ html,body{min-width:320px;width:100%;overflow-x:hidden}
+ body{font-size:14px;padding:0}
+ .app{box-sizing:border-box;width:100%!important;max-width:100%!important;padding:8px 8px calc(92px + env(safe-area-inset-bottom))!important;margin:0!important}
+ .top{display:block!important;width:100%;margin:0 0 10px!important}
+ .top>.banner:not(.brand-banner){display:none!important}
+ .brand-banner{width:100%;max-width:100%;min-height:78px!important;gap:10px!important;padding:9px 11px!important}
+ .layout,.bottom,.split{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;width:100%}
+ .rightcol{grid-column:auto!important}
+ .quick-access{width:100%;max-width:100%}
+ .quick-access-head{flex-wrap:wrap;gap:8px;padding:12px!important}
+ .quick-access-title{font-size:clamp(16px,4.6vw,20px)!important}
+ .quick-access-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+ .stat{min-width:0;padding:9px!important}
+ .stat strong{font-size:clamp(17px,5vw,22px)!important;overflow-wrap:anywhere}
+ .formgrid{grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+ .fieldgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .toolbar{gap:7px;flex-wrap:wrap}
+ .toolbar>*{max-width:100%;min-width:0}
+ .tablewrap{width:100%;max-width:100%;overflow-x:auto!important}
+ table{min-width:620px;font-size:12px!important}
+ th,td{padding:9px 8px!important}
+ nav#mainNav.tabs{left:7px!important;right:7px!important;bottom:max(7px,env(safe-area-inset-bottom))!important;width:auto!important;max-width:none!important}
+ nav#mainNav .tab{min-height:54px!important;min-width:62px!important;font-size:9px!important}
+ .panel{max-width:100%;overflow:hidden}
+ .panel .pad{overflow-wrap:anywhere}
+ input,select,textarea{width:100%;min-height:44px;font-size:16px!important}
+ button{min-height:42px}
+}
+
+/* Très petits smartphones */
+@media(max-width:380px){
+ .app{padding-left:6px!important;padding-right:6px!important}
+ .cards,.quick-access-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .fieldgrid{grid-template-columns:minmax(0,1fr)!important}
+ .stat strong{font-size:17px!important}
+ nav#mainNav .tab{min-width:56px!important;padding:4px!important;font-size:8px!important}
+ .brand-banner .brand-copy b{font-size:12px!important}
+}
+
+/* Connexion : panneau à droite sur ordinateur, panneau lisible sur mobile */
+@media(min-width:761px){
+ #firebaseOverlay.firebase-overlay{min-height:100vh;min-height:100dvh;padding-right:clamp(20px,6vw,100px)!important}
+ #firebaseOverlay .firebase-card{width:min(460px,42vw)!important;max-width:100%!important}
+}
+@media(max-width:760px){
+ #firebaseOverlay.firebase-overlay{box-sizing:border-box;width:100%;min-height:100vh;min-height:100dvh;height:auto!important;overflow-y:auto!important;overflow-x:hidden!important;padding:145px 12px calc(14px + env(safe-area-inset-bottom))!important;align-items:flex-end!important;justify-content:center!important}
+ #firebaseOverlay.firebase-overlay::before{top:18px!important;left:16px!important;right:16px!important;width:auto!important;max-width:calc(100% - 32px)!important;font-size:clamp(21px,6vw,32px)!important}
+ #firebaseOverlay .firebase-card{box-sizing:border-box;width:100%!important;max-width:520px!important;max-height:none!important;margin:0 auto!important;padding:16px!important;overflow:visible!important}
+ #firebaseOverlay .firebase-card-head h2{font-size:clamp(19px,5vw,23px)!important}
+}
+@media(max-height:620px) and (orientation:landscape){
+ #firebaseOverlay.firebase-overlay{align-items:center!important;padding:12px 12px 12px 42vw!important}
+ #firebaseOverlay.firebase-overlay::before{left:14px!important;top:50%!important;transform:translateY(-50%)!important;width:36vw!important;font-size:clamp(19px,3vw,30px)!important}
+ #firebaseOverlay .firebase-card{max-height:calc(100dvh - 24px)!important;overflow-y:auto!important}
+}
+
+/* Respect des préférences système et meilleure lisibilité */
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(hover:none){button,.tab,a{touch-action:manipulation}}
 
 </style>
 

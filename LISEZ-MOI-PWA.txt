@@ -181,3 +181,22 @@ VERSION V57 — « CONTINUER EN MODE LOCAL » FONCTIONNE TOUJOURS
 - Le bouton « Continuer en mode local » ferme maintenant la fenêtre de connexion et ouvre l'application locale même si la connexion Firebase échoue (index manquant, hors ligne, e-mail non vérifié). Avant, il était bloqué tant qu'un espace entreprise cloud n'était pas ouvert.
 - En mode local, aucune synchronisation n'est envoyée au cloud et les données restent sur l'appareil. Pour revenir au cloud : bouton Cloud > Déconnexion, puis reconnexion.
 - La croix (×) de la fenêtre garde son comportement de protection : elle exige un espace entreprise cloud ouvert quand Firebase est actif.
+
+
+VERSION V58.2 — MULTIPLATEFORME ET RESPONSIVE
+--------------------------------------------
+- Mise en page affinée pour grands écrans, ordinateurs portables, tablettes et smartphones de petites et grandes dimensions.
+- Zones tactiles agrandies, champs adaptés aux claviers mobiles, tableaux défilants horizontalement et prise en compte des encoches/zones de sécurité iOS.
+- Écran de connexion ajusté en paysage et en portrait ; le formulaire reste lisible sur les écrans courts.
+- Manifeste PWA enrichi avec modes d'affichage de repli pour les navigateurs compatibles.
+- Cache du service worker renouvelé pour forcer le téléchargement des ressources V58.2.
+
+INSTALLATION SELON L'APPAREIL
+-----------------------------
+Android : Chrome ou navigateur compatible, ouvrir l'URL HTTPS puis choisir Installer l'application / Ajouter à l'écran d'accueil.
+iPhone et iPad : ouvrir l'URL HTTPS dans Safari, bouton Partager puis Sur l'écran d'accueil. iOS ne propose pas le même flux d'installation que Chrome/Android ; certaines fonctions PWA dépendent de la version iOS.
+Windows : Chrome ou Edge, utiliser l'icône Installer dans la barre d'adresse ou le menu Applications.
+macOS : Safari (Ajouter au Dock sur versions compatibles) ou Chrome/Edge (Installer l'application).
+Autres appareils : l'application reste accessible dans le navigateur ; l'installation dépend du système et du navigateur utilisés.
+
+IMPORTANT : une PWA ne peut pas être installée sur absolument tous les modèles ou navigateurs. L'installation nécessite un navigateur compatible et, en production, une adresse HTTPS. Le lancement local via le fichier HTML (file://) ne permet pas l'installation ; utiliser DEMARRER-LOCAL.bat sur Windows ou un hébergement HTTPS.

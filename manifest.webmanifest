@@ -1,8 +1,8 @@
 {
   "id": "./",
   "name": "EGC GUINEA — Gestion RH & Paie",
-  "short_name": "EGC RH & Paie",
-  "description": "Application EGC GUINEA de gestion multi-entreprises du personnel, des présences, des congés et de la paie.",
+  "short_name": "EGC RH",
+  "description": "Application EGC GUINEA de gestion RH et paie, responsive et installable sur les appareils compatibles.",
   "lang": "fr-GN",
   "start_url": "./index.html",
   "scope": "./",
@@ -39,5 +39,11 @@
       "type": "image/png",
       "purpose": "any"
     }
-  ]
+  ],
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "prefer_related_applications": false
 }
