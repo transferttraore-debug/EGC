@@ -1,6 +1,7 @@
 {
   "firestore": {
-    "rules": "firestore.rules"
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
   },
   "hosting": {
     "public": ".",
@@ -11,7 +12,8 @@
       "**/node_modules/**",
       "LISEZ-MOI-PWA.txt",
       "DEMARRER-LOCAL.bat",
-      "firestore.rules"
+      "firestore.rules",
+      "firestore.indexes.json"
     ],
     "headers": [
       {

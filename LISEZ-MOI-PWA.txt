@@ -1,4 +1,4 @@
-GESTION RH & PAIE — V55 PWA INSTALLABLE
+GESTION RH & PAIE — V57 PWA INSTALLABLE
 ========================================
 
 Cette version reprend la V34 avec le bulletin de paie Premium et ajoute les éléments PWA :
@@ -156,3 +156,17 @@ VERSION V55 — CONGÉS SANS SOLDE
 - Seuls les congés de type « Sans solde » au statut « Approuvé » sont déduits, jour par jour dans le mois de la période. Avec moins de 30 jours de référence, les dimanches ne comptent pas ; à partir de 30, tous les jours calendaires comptent. Un jour à la fois « Absent » et en congé sans solde n'est déduit qu'une fois.
 - Même formule que les absences (salaire de base ÷ jours de référence × jours), plafonnée au salaire de base, sur la même ligne du bulletin et la même colonne ABSENCES.
 - Connu, non fait : CNSS/RTS (formule de démonstration) ; ces règles sont à valider avec votre règlement interne et la législation du travail.
+
+VERSION V56 — CORRECTIF CONNEXION FIREBASE (« une requête nécessite un index »)
+Cause : à la connexion, l'application cherche vos invitations en attente avec une requête sur tous les sous-dossiers « invites » (champ email). Firestore exige pour cela un index « groupe de collections » qui n'est pas créé automatiquement.
+Correctif dans l'application : si cette recherche échoue, la connexion continue (message d'information une fois par session) au lieu de rester bloquée sur « Connexion en cours… ».
+Pour supprimer l'avertissement, créez l'index (une seule fois) :
+ A) Ligne de commande : firebase deploy --only firestore:rules,firestore:indexes   (le fichier firestore.indexes.json est fourni)
+ B) Ou console Firebase : Firestore Database > Index > onglet « Champ unique » > Ajouter une exemption : ID de collection = invites, champ = email, puis cocher « Groupe de collections » en croissant > Enregistrer. Attendre quelques minutes que l'état passe à « Activé ».
+ C) Ou ouvrez la console du navigateur (F12) : le message d'erreur contient un lien direct pour créer l'index.
+Vérifiez aussi que firestore.rules est bien publié (firebase deploy --only firestore:rules) : sans cela l'erreur serait « Accès refusé ».
+
+VERSION V57 — « CONTINUER EN MODE LOCAL » FONCTIONNE TOUJOURS
+- Le bouton « Continuer en mode local » ferme maintenant la fenêtre de connexion et ouvre l'application locale même si la connexion Firebase échoue (index manquant, hors ligne, e-mail non vérifié). Avant, il était bloqué tant qu'un espace entreprise cloud n'était pas ouvert.
+- En mode local, aucune synchronisation n'est envoyée au cloud et les données restent sur l'appareil. Pour revenir au cloud : bouton Cloud > Déconnexion, puis reconnexion.
+- La croix (×) de la fenêtre garde son comportement de protection : elle exige un espace entreprise cloud ouvert quand Firebase est actif.

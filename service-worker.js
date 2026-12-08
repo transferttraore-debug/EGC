@@ -1,7 +1,7 @@
 /* GESTION RH & PAIE — PWA service worker */
-const SHELL_CACHE = 'gestion-rh-v55-shell-v1';
-const PHOTO_CACHE = 'gestion-rh-v55-photos-v1';
-const SDK_CACHE = 'gestion-rh-v55-firebase-sdk-v1';
+const SHELL_CACHE = 'gestion-rh-v57-shell-v1';
+const PHOTO_CACHE = 'gestion-rh-v57-photos-v1';
+const SDK_CACHE = 'gestion-rh-v57-firebase-sdk-v1';
 const SHELL_ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './pwa-icon-192.png',
