@@ -5052,7 +5052,39 @@ function absInfo(x,p){p=p||curPeriod();const r=payRules();const base=Number(x.sa
  const on=r.absence||r.unpaid;return {days:on?set.size:A.size,amount:on?Math.min(base,Math.round(base/r.divisor*set.size)):0};}
 function netOf(x,p){return payCalc(x,p).net;}
 /* V58.10 — Récapitulatif de paie imprimable (PDF via l'impression) */
-function printRecap(){const p=curPeriod();const act=staff.filter(x=>x.status==='Actif');if(!act.length){alert('Aucun employé actif.');return;}const nf=v=>new Intl.NumberFormat('fr-FR').format(Number(v)||0);const T={base:0,bonus:0,deduction:0,absence:0,loan:0,cnss:0,rts:0,net:0,cnssEr:0};const body=act.map(x=>{const c=payCalc(x,p);for(const k of Object.keys(T))T[k]+=Number(c[k])||0;return `<tr><td>${esc(x.id)}</td><td>${esc(x.name)}</td><td>${esc(x.role||'')}</td><td class="n">${nf(c.base)}</td><td class="n">${nf(c.bonus)}</td><td class="n">${nf(c.deduction)}</td><td class="n">${nf(c.absence)}</td><td class="n">${nf(c.loan)}</td><td class="n">${nf(c.cnss)}</td><td class="n">${nf(c.rts)}</td><td class="n"><b>${nf(c.net)}</b></td></tr>`}).join('');const lab=new Date(p+'-01T12:00:00').toLocaleDateString('fr-FR',{month:'long',year:'numeric'});const co=esc((companyProfile&&companyProfile.name)||'Entreprise');const html=`<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Récapitulatif de paie ${esc(p)}</title><style>@page{size:A4 landscape;margin:12mm}*{box-sizing:border-box}body{font:11px Arial,Helvetica,sans-serif;color:#17365D;margin:0}h1{font-size:17px;margin:0 0 2px}.sub{color:#4a6384;margin-bottom:8px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #9fb3cc;padding:4px 6px;vertical-align:top}th{background:#e8eff9;font-size:10px;text-align:left}td.n,th.n{text-align:right;white-space:nowrap}tfoot td{font-weight:bold;background:#f3f7fc}.note{margin-top:8px;color:#4a6384}.sig{margin-top:34px;display:flex;justify-content:space-between}.sig div{width:40%;border-top:1px solid #333;padding-top:4px;text-align:center}</style></head><body><h1>Récapitulatif de paie — ${co}</h1><div class="sub">Période : ${esc(lab)}${isClosed(p)?' — période clôturée':''} · Édité le ${esc(new Date().toLocaleDateString('fr-FR'))} · Montants en GNF</div><table><thead><tr><th>Matricule</th><th>Employé</th><th>Poste</th><th class="n">Base</th><th class="n">Primes</th><th class="n">Retenues</th><th class="n">Absences</th><th class="n">Prêt / avance</th><th class="n">CNSS</th><th class="n">RTS</th><th class="n">Net à payer</th></tr></thead><tbody>${body}</tbody><tfoot><tr><td colspan="3">TOTAL (${act.length} employé(s))</td><td class="n">${nf(T.base)}</td><td class="n">${nf(T.bonus)}</td><td class="n">${nf(T.deduction)}</td><td class="n">${nf(T.absence)}</td><td class="n">${nf(T.loan)}</td><td class="n">${nf(T.cnss)}</td><td class="n">${nf(T.rts)}</td><td class="n">${nf(T.net)}</td></tr></tfoot></table>${T.cnssEr?`<div class="note">Part patronale CNSS à la charge de l’employeur (non déduite du net) : ${nf(T.cnssEr)} GNF</div>`:''}<div class="sig"><div>Établi par</div><div>Visa de la direction</div></div></body></html>`;const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);const d=f.contentWindow.document;d.open();d.write(html);d.close();setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print();}catch(_){alert('Impression impossible sur cet appareil.');}setTimeout(()=>f.remove(),60000);},300);}
+function printRecap(){const p=curPeriod();const act=staff.filter(x=>x.status==='Actif');if(!act.length){alert('Aucun employé actif.');return;}const nf=v=>new Intl.NumberFormat('fr-FR').format(Number(v)||0);const T={base:0,bonus:0,deduction:0,absence:0,loan:0,cnss:0,rts:0,net:0,cnssEr:0};const body=act.map(x=>{const c=payCalc(x,p);for(const k of Object.keys(T))T[k]+=Number(c[k])||0;return `<tr><td>${esc(x.id)}</td><td>${esc(x.name)}</td><td>${esc(x.role||'')}</td><td class="n">${nf(c.base)}</td><td class="n">${nf(c.bonus)}</td><td class="n">${nf(c.deduction)}</td><td class="n">${nf(c.absence)}</td><td class="n">${nf(c.loan)}</td><td class="n">${nf(c.cnss)}</td><td class="n">${nf(c.rts)}</td><td class="n"><b>${nf(c.net)}</b></td></tr>`}).join('');const lab=new Date(p+'-01T12:00:00').toLocaleDateString('fr-FR',{month:'long',year:'numeric'});const co=esc((companyProfile&&companyProfile.name)||'Entreprise');const html=`<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Récapitulatif de paie ${esc(p)}</title><style>@page{size:A4 landscape;margin:12mm}*{box-sizing:border-box}body{font:11px Arial,Helvetica,sans-serif;color:#17365D;margin:0}h1{font-size:17px;margin:0 0 2px}.sub{color:#4a6384;margin-bottom:8px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #9fb3cc;padding:4px 6px;vertical-align:top}th{background:#e8eff9;font-size:10px;text-align:left}td.n,th.n{text-align:right;white-space:nowrap}tfoot td{font-weight:bold;background:#f3f7fc}.note{margin-top:8px;color:#4a6384}.sig{margin-top:34px;display:flex;justify-content:space-between}.sig div{width:40%;border-top:1px solid #333;padding-top:4px;text-align:center}</style></head><body><h1>Récapitulatif de paie — ${co}</h1><div class="sub">Période : ${esc(lab)}${isClosed(p)?' — période clôturée':''} · Édité le ${esc(new Date().toLocaleDateString('fr-FR'))} · Montants en GNF</div><table><thead><tr><th>Matricule</th><th>Employé</th><th>Poste</th><th class="n">Base</th><th class="n">Primes</th><th class="n">Retenues</th><th class="n">Absences</th><th class="n">Prêt / avance</th><th class="n">CNSS</th><th class="n">RTS</th><th class="n">Net à payer</th></tr></thead><tbody>${body}</tbody><tfoot><tr><td colspan="3">TOTAL (${act.length} employé(s))</td><td class="n">${nf(T.base)}</td><td class="n">${nf(T.bonus)}</td><td class="n">${nf(T.deduction)}</td><td class="n">${nf(T.absence)}</td><td class="n">${nf(T.loan)}</td><td class="n">${nf(T.cnss)}</td><td class="n">${nf(T.rts)}</td><td class="n">${nf(T.net)}</td></tr></tfoot></table>${T.cnssEr?`<div class="note">Part patronale CNSS à la charge de l’employeur (non déduite du net) : ${nf(T.cnssEr)} GNF</div>`:''}<div class="sig"><div>Établi par</div><div>Visa de la direction</div></div>
+<style id="v58-14-banner-top-fix">
+/* Correction de la carte centrale du bandeau : aucun décor ni libellé rogné */
+.top > .banner:nth-child(2){
+  position:relative!important; overflow:hidden!important;
+  box-sizing:border-box!important; padding:20px 24px 18px!important;
+  min-height:112px!important; border-radius:18px!important;
+  display:flex!important; flex-direction:column!important;
+  align-items:center!important; justify-content:center!important;
+  gap:0!important;
+}
+.top > .banner:nth-child(2)::before{
+  content:"ESPACE DE PILOTAGE"!important;
+  position:static!important; inset:auto!important; transform:none!important;
+  display:inline-flex!important; width:max-content!important; max-width:100%!important;
+  box-sizing:border-box!important; margin:0 auto 9px!important; padding:5px 11px!important;
+  border:1px solid #B8D0F8!important; border-radius:999px!important;
+  background:#EAF2FF!important; color:#1769FF!important;
+  font-size:9px!important; line-height:1.25!important; font-weight:950!important;
+  letter-spacing:1.3px!important; white-space:normal!important;
+}
+.top > .banner:nth-child(2)::after{content:none!important;display:none!important}
+.top > .banner:nth-child(2) h1{position:relative!important;z-index:1!important;
+  margin:0 0 7px!important; line-height:1.18!important; text-align:center!important}
+.top > .banner:nth-child(2) .subtitle{position:relative!important;z-index:1!important;
+  margin:0!important; line-height:1.4!important; text-align:center!important}
+@media(max-width:760px){
+ .top > .banner:nth-child(2){min-height:104px!important;padding:16px 14px!important}
+ .top > .banner:nth-child(2)::before{font-size:8px!important;letter-spacing:1px!important}
+}
+</style>
+
+</body></html>`;const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);const d=f.contentWindow.document;d.open();d.write(html);d.close();setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print();}catch(_){alert('Impression impossible sur cet appareil.');}setTimeout(()=>f.remove(),60000);},300);}
 function setPayRules(){companyProfile={...companyProfile,payRules:{absence:payAbsOn.checked,unpaid:payUnpaidOn.checked,divisor:Math.min(31,Math.max(20,Math.round(Number(payDivisor.value))||26)),cnssOn:payCnssOn.checked,cnssEmp:payCnssEmp.value,cnssEr:payCnssEr.value,cnssFloor:payCnssFloor.value,cnssCap:payCnssCap.value,rtsOn:payRtsOn.checked,rts:payRtsTable.value}};activeCompany.profile=companyProfile;save();renderPayroll();refresh();}
 function closePeriod(){const p=curPeriod();if(isClosed(p))return;if(!confirm('Clôturer la période '+p+' ?\n\nSalaires, absences, prêts, CNSS et RTS seront figés pour tous les employés. Les primes et retenues ne pourront plus être modifiées tant que la période n’est pas rouverte.'))return;staff.forEach(x=>{const c=liveCalc(x,p,getExtra(x.id,p));extras[x.id]=extras[x.id]||{periods:{},loans:[]};extras[x.id].periods=extras[x.id].periods||{};const row=extras[x.id].periods[p]=extras[x.id].periods[p]||{bonus:0,deduction:0};row.snap={salary:c.base,absence:c.absence,absDays:c.absDays,loan:c.loan,cnss:c.cnss,cnssEr:c.cnssEr,rts:c.rts};});companyProfile={...companyProfile,closedPeriods:{...(companyProfile.closedPeriods||{}),[p]:true}};activeCompany.profile=companyProfile;save();renderPayroll();refresh();}
 function reopenPeriod(){const p=curPeriod();if(!isClosed(p))return;if(!confirm('Rouvrir la période '+p+' ?\n\nLes montants ne seront plus figés et seront recalculés avec les données et paramètres actuels.'))return;for(const id of Object.keys(extras)){const r=extras[id]&&extras[id].periods&&extras[id].periods[p];if(r)delete r.snap;}const c={...(companyProfile.closedPeriods||{})};delete c[p];companyProfile={...companyProfile,closedPeriods:c};activeCompany.profile=companyProfile;save();renderPayroll();refresh();}
@@ -5465,5 +5497,105 @@ html::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#3985e8,#124b9d)
   else addHabatechTicker();
 })();
 </script>
+
+
+<style id="egc-v58-12-login-no-scrollbar">
+/* V58.12 — Écran de connexion fixe : aucune barre de défilement visible.
+   Les contenus internes restent accessibles au tactile/clavier si l'écran est très petit. */
+html:has(#firebaseOverlay:not([hidden])),
+body:has(#firebaseOverlay:not([hidden])){
+  height:100%!important;min-height:0!important;overflow:hidden!important;
+  scrollbar-width:none!important;scrollbar-gutter:auto!important;
+}
+html:has(#firebaseOverlay:not([hidden]))::-webkit-scrollbar,
+body:has(#firebaseOverlay:not([hidden]))::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+#firebaseOverlay:not([hidden]){
+  position:fixed!important;inset:0!important;height:100vh!important;height:100dvh!important;
+  min-height:0!important;max-height:100dvh!important;overflow:hidden!important;
+  overscroll-behavior:none!important;
+}
+#firebaseOverlay:not([hidden]) .firebase-card{
+  max-height:calc(100dvh - 32px)!important;overflow-y:auto!important;
+  scrollbar-width:none!important;overscroll-behavior:contain!important;
+}
+#firebaseOverlay:not([hidden]) .firebase-card::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+
+
+/* V58.13 — Refonte équilibrée du tableau de bord EGC */
+:root{--egc-navy:#082b63;--egc-blue:#1267cf;--egc-line:#dce6f2;--egc-bg:#f4f7fc;--egc-text:#18365d}
+body{background:var(--egc-bg)!important;color:var(--egc-text)!important}
+.app{max-width:none!important;width:auto!important;margin:0 0 0 226px!important;padding:22px 26px 28px!important}
+nav#mainNav.tabs{
+ position:fixed!important;z-index:1000!important;left:0!important;top:0!important;bottom:0!important;
+ width:210px!important;height:100vh!important;height:100dvh!important;box-sizing:border-box!important;
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;
+ gap:7px!important;margin:0!important;padding:22px 13px!important;border:0!important;border-radius:0!important;
+ overflow-x:hidden!important;overflow-y:auto!important;background:linear-gradient(180deg,#08285e 0%,#0b397c 100%)!important;
+ box-shadow:8px 0 24px rgba(10,35,75,.12)!important;scrollbar-width:thin!important;scrollbar-color:#477dbd #08285e!important
+}
+nav#mainNav .tab{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;
+ width:100%!important;min-height:46px!important;padding:11px 12px!important;border:1px solid transparent!important;
+ border-radius:10px!important;background:transparent!important;color:#e9f2ff!important;text-align:left!important;
+ white-space:normal!important;font-size:11px!important;font-weight:750!important;letter-spacing:.25px!important;box-shadow:none!important}
+nav#mainNav .tab .tab-ico{width:23px!important;flex:0 0 23px!important;text-align:center!important;font-size:17px!important}
+nav#mainNav .tab.active{background:linear-gradient(100deg,#1976e8,#0e58b6)!important;border-color:rgba(255,255,255,.18)!important;color:#fff!important;box-shadow:0 5px 14px rgba(0,0,0,.16)!important}
+nav#mainNav .tab:hover{background:rgba(255,255,255,.11)!important;color:#fff!important}
+.app>.top{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto!important;gap:14px!important;margin-bottom:15px!important}
+.app>.top .banner{min-height:72px!important;border:1px solid var(--egc-line)!important;border-radius:14px!important;box-shadow:0 4px 14px rgba(22,58,105,.05)!important}
+#habatechTicker{margin-bottom:16px!important}
+#dashboard{width:100%!important;max-width:none!important}
+#dashboard .quick-access{padding:0!important;margin:0 0 16px!important;border:1px solid var(--egc-line)!important;border-radius:16px!important;background:#fff!important;box-shadow:0 7px 22px rgba(20,55,100,.07)!important}
+#dashboard .quick-access-head{min-height:66px!important;padding:15px 20px!important;background:linear-gradient(105deg,#082b63,#1267cf)!important}
+#dashboard .quick-access-title{font-size:16px!important;letter-spacing:.8px!important;color:#fff!important}
+#dashboard .quick-access-note{font-size:11px!important;color:#dceaff!important}
+#dashboard .quick-access-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important;padding:14px 16px 16px!important}
+#dashboard .quick-link{min-height:76px!important;padding:13px!important;border:1px solid #dbe6f3!important;border-radius:13px!important;background:#fff!important;box-shadow:0 3px 10px rgba(20,55,100,.05)!important}
+#dashboard .quick-link b{display:block!important;color:#193b68!important;font-size:12px!important;line-height:1.35!important}
+#dashboard .quick-link small{display:block!important;margin-top:4px!important;color:#74869c!important;font-size:10px!important;line-height:1.35!important}
+#dashboard .layout{grid-template-columns:minmax(0,1.15fr) minmax(0,1.15fr) minmax(230px,.8fr)!important;gap:16px!important;align-items:start!important}
+#dashboard .panel{border:1px solid var(--egc-line)!important;border-radius:14px!important;background:#fff!important;box-shadow:0 5px 18px rgba(20,55,100,.055)!important}
+#dashboard .pt{padding:13px 15px!important;font-size:10px!important;letter-spacing:.8px!important}
+#dashboard .pad{padding:15px!important}
+#dashboard .rightcol .panel{margin-bottom:13px!important}
+#dashboard .task{padding:13px 15px!important;border-bottom:1px solid #edf1f7!important;font-size:11px!important}
+#dashboard .task:last-child{border-bottom:0!important}
+#dashboard .bottom{gap:16px!important;margin-top:16px!important}
+.app>p.hint{font-size:10px!important;color:#8a99ac!important}
+@media(max-width:1100px) and (min-width:761px){.app{margin-left:205px!important;padding:18px!important}nav#mainNav.tabs{width:190px!important}.app>.top{grid-template-columns:1fr 1fr!important}#dashboard .quick-access-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#dashboard .layout{grid-template-columns:1fr 1fr!important}#dashboard .rightcol{grid-column:1/-1!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:14px!important}}
+@media(max-width:760px){.app{margin:0!important;width:100%!important;padding:12px 12px calc(100px + env(safe-area-inset-bottom))!important}nav#mainNav.tabs{position:fixed!important;left:12px!important;right:12px!important;top:auto!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;width:auto!important;height:auto!important;max-height:64px!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:5px!important;padding:7px!important;border-radius:15px!important;overflow-x:auto!important;overflow-y:hidden!important;box-shadow:0 8px 24px rgba(5,35,80,.25)!important}nav#mainNav .tab{flex:0 0 auto!important;width:auto!important;min-width:58px!important;min-height:46px!important;flex-direction:column!important;justify-content:center!important;gap:2px!important;padding:5px 8px!important;font-size:8px!important}nav#mainNav .tab .tab-ico{font-size:16px!important;width:auto!important}#dashboard .quick-access-grid{grid-template-columns:1fr 1fr!important;padding:10px!important;gap:8px!important}#dashboard .quick-link{min-height:70px!important;padding:9px!important}#dashboard .layout{grid-template-columns:1fr!important}#dashboard .rightcol{display:grid!important;grid-template-columns:1fr!important}#dashboard .quick-access-head{padding:12px 14px!important;min-height:58px!important}.app>.top{grid-template-columns:1fr 1fr!important}}
+@media(max-width:420px){#dashboard .quick-access-grid{grid-template-columns:1fr!important}.app>.top{grid-template-columns:1fr!important}}
+
+</style>
+
+<style id="v58-14-banner-top-fix">
+/* Correction de la carte centrale du bandeau : aucun décor ni libellé rogné */
+.top > .banner:nth-child(2){
+  position:relative!important; overflow:hidden!important;
+  box-sizing:border-box!important; padding:20px 24px 18px!important;
+  min-height:112px!important; border-radius:18px!important;
+  display:flex!important; flex-direction:column!important;
+  align-items:center!important; justify-content:center!important;
+  gap:0!important;
+}
+.top > .banner:nth-child(2)::before{
+  content:"ESPACE DE PILOTAGE"!important;
+  position:static!important; inset:auto!important; transform:none!important;
+  display:inline-flex!important; width:max-content!important; max-width:100%!important;
+  box-sizing:border-box!important; margin:0 auto 9px!important; padding:5px 11px!important;
+  border:1px solid #B8D0F8!important; border-radius:999px!important;
+  background:#EAF2FF!important; color:#1769FF!important;
+  font-size:9px!important; line-height:1.25!important; font-weight:950!important;
+  letter-spacing:1.3px!important; white-space:normal!important;
+}
+.top > .banner:nth-child(2)::after{content:none!important;display:none!important}
+.top > .banner:nth-child(2) h1{position:relative!important;z-index:1!important;
+  margin:0 0 7px!important; line-height:1.18!important; text-align:center!important}
+.top > .banner:nth-child(2) .subtitle{position:relative!important;z-index:1!important;
+  margin:0!important; line-height:1.4!important; text-align:center!important}
+@media(max-width:760px){
+ .top > .banner:nth-child(2){min-height:104px!important;padding:16px 14px!important}
+ .top > .banner:nth-child(2)::before{font-size:8px!important;letter-spacing:1px!important}
+}
+</style>
 
 </body></html>
