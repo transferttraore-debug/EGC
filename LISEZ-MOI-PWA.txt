@@ -1,4 +1,4 @@
-GESTION RH & PAIE — V48 PWA INSTALLABLE
+GESTION RH & PAIE — V55 PWA INSTALLABLE
 ========================================
 
 Cette version reprend la V34 avec le bulletin de paie Premium et ajoute les éléments PWA :
@@ -49,7 +49,7 @@ GESTION RH & PAIE V34 — Bulletin de paie Premium.
 
 
 IDENTITE VISUELLE EGC GUINEA
-- Le logo fourni a été optimisé en WebP (assets/egc-logo.webp).
+- Le logo fourni a été optimisé en WebP (egc-logo.webp).
 - Il est utilisé par défaut dans l'en-tête, le profil entreprise et les bulletins.
 - Les icônes PWA 180, 192 et 512 px ont été régénérées à partir du logo EGC.
 - Un logo personnalisé enregistré dans le profil entreprise reste prioritaire.
@@ -122,3 +122,37 @@ VERSION V49 — CAISSE ET BANQUE
 - Nouvel onglet Caisse & Banque : comptes (caisse, banques), entrees, sorties, transferts, journal filtrable avec solde courant, pointage et rapprochement bancaire, export CSV.
 - Donnees enregistrees sur l appareil, par entreprise (cle egc_treasury_v1_<id>). Pas encore synchronisees avec Firebase.
 - En mode cloud, onglet reserve aux roles owner/admin.
+
+- V50 : nouvelle icone d application (monogramme EGC + RH & PAIE) : pwa-icon-180/192/512, maskable 512, icon-192/512.
+
+
+VERSION V51 — CORRECTIFS D'AUDIT
+- Caisse & Banque : boutons Sauvegarde (JSON) et Restaurer (JSON) ; import validé (structure, identifiants, montants) avec confirmation avant remplacement.
+- Boutons du tableau (modifier, supprimer, bulletin, etc.) : identifiants échappés pour JavaScript (une apostrophe dans un identifiant ne casse plus le bouton).
+- Création cloud d'une entreprise : si elle est déjà enregistrée pour votre compte, elle n'est plus recréée (évite les refus des règles Firestore) ; message clair si l'identifiant est déjà pris par un autre compte.
+- Service worker : cache v51 ; doublon retiré de la liste.
+- NON modifié : le calcul de paie reste la formule de démonstration (base + primes - retenues), sans CNSS/RTS ; les suppressions ne sont pas encore synchronisées ; la caisse reste locale à l'appareil.
+
+VERSION V52 — CORRECTIFS DE FONCTIONNEMENT
+- Logo de l'entreprise : accepté uniquement s'il s'agit d'une image PNG/JPEG/WEBP en base64 (empêche l'exécution de code via une sauvegarde JSON ou une synchronisation malveillante).
+- Exports CSV (personnel, présences, congés, caisse) : les textes commençant par = + - @ sont précédés d'une apostrophe pour empêcher l'exécution de formules dans Excel.
+- Congés : un congé qui chevauche un autre congé du même employé est refusé.
+- Employé : salaire limité à 0 - 100 000 000 000 GNF.
+
+VERSION V53 — PRIMES ET RETENUES PAR MOIS
+- Les primes et retenues sont maintenant enregistrées par période (champ PÉRIODE de l'onglet Paie) : un bulletin de novembre ne change plus quand vous saisissez janvier. Changer la période met le tableau à jour.
+- Migration automatique : les anciennes primes/retenues (sans mois) sont rattachées au mois en cours lors du premier chargement de la V53.
+- Cloud : la collection payroll stocke désormais un champ periods (par mois). Les anciens documents (bonus/deduction) sont lus et migrés automatiquement. firestore.rules : aucun changement nécessaire.
+- « Effacer primes / retenues » n'efface que la période affichée. L'export CSV du personnel porte le mois dans son nom de fichier.
+
+VERSION V54 — RETENUE D'ABSENCE
+- Onglet Paie : case « Déduire les jours d'absence » (désactivée par défaut) et « Jours de référence par mois » (26 par défaut, entre 20 et 31). Réglage enregistré par entreprise.
+- Retenue = salaire de base ÷ jours de référence × nombre de jours distincts au statut « Absent » dans le mois de la période. Plafonnée au salaire de base. Retard, Congé et Repos ne sont pas déduits.
+- Colonne ABSENCES dans les tableaux de paie, ligne « Retenue d'absence » sur le bulletin (si > 0), deux colonnes ajoutées en fin de l'export CSV du personnel.
+- Réglage synchronisé avec le profil de l'entreprise (rôles owner/admin/hr uniquement pour l'écriture cloud).
+
+VERSION V55 — CONGÉS SANS SOLDE
+- Onglet Paie : case « Déduire les congés « Sans solde » approuvés » (désactivée par défaut), indépendante de la case des absences.
+- Seuls les congés de type « Sans solde » au statut « Approuvé » sont déduits, jour par jour dans le mois de la période. Avec moins de 30 jours de référence, les dimanches ne comptent pas ; à partir de 30, tous les jours calendaires comptent. Un jour à la fois « Absent » et en congé sans solde n'est déduit qu'une fois.
+- Même formule que les absences (salaire de base ÷ jours de référence × jours), plafonnée au salaire de base, sur la même ligne du bulletin et la même colonne ABSENCES.
+- Connu, non fait : CNSS/RTS (formule de démonstration) ; ces règles sont à valider avec votre règlement interne et la législation du travail.
