@@ -6,7 +6,7 @@
 try { document.documentElement.classList.remove('firebase-boot-locked'); } catch(e) {}
 </script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
-<meta name="theme-color" content="#1769FF"><meta name="description" content="Gestion RH et paie EGC GUINEA — application responsive et installable sur appareils compatibles"><title>GESTION RH &amp; PAIE — V58.2 Multiplateforme</title>
+<meta name="theme-color" content="#1769FF"><meta name="description" content="Gestion RH et paie EGC GUINEA — application responsive et installable sur appareils compatibles"><title>GESTION RH &amp; PAIE — V58.4 Correctif défilement</title>
 <style id="egc-consolidated-styles">
 /* Feuille de styles consolidée — section 1 */
 :root{--ink:#292724;--paper:#fffdf8;--line:#aaa49c;--aqua:#b8dddd;--pink:#e9b2c4;--peach:#f3c5b2;--yellow:#eee6b9;--green:#bfe0c5;--lilac:#d9c9e8}
@@ -4423,6 +4423,48 @@ textarea{width:100%;resize:vertical}
 /* Respect des préférences système et meilleure lisibilité */
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media(hover:none){button,.tab,a{touch-action:manipulation}}
+
+
+
+/* V58.4 — Correctif global de défilement et stabilité tactile */
+html{
+  height:auto!important;min-height:100%!important;width:100%;
+  overflow-x:hidden!important;overflow-y:auto!important;
+  overscroll-behavior-y:auto!important;scroll-behavior:auto!important;
+  -webkit-overflow-scrolling:touch;
+}
+body{
+  height:auto!important;min-height:100vh!important;min-height:100dvh!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+  overscroll-behavior-y:auto!important;touch-action:pan-y pinch-zoom!important;
+  position:relative!important;
+}
+.app{
+  height:auto!important;min-height:100vh!important;min-height:100dvh!important;
+  overflow:visible!important;overscroll-behavior: auto!important;
+}
+main.view,.view.active{
+  height:auto!important;max-height:none!important;min-height:0;
+  overflow:visible!important;overscroll-behavior: auto!important;
+  touch-action:pan-y pinch-zoom!important;
+}
+/* Les tableaux gardent leur défilement horizontal sans bloquer la page verticalement. */
+.tablewrap{
+  max-height:none;overflow-x:auto!important;overflow-y:hidden!important;
+  touch-action:pan-x pan-y pinch-zoom!important;
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior-x:contain!important;overscroll-behavior-y:auto!important;
+}
+/* La barre de navigation reste fixe, le contenu garde une zone libre en bas. */
+@media(max-width:760px){
+  body{padding-bottom:0!important}
+  .app{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
+  nav#mainNav.tabs{touch-action:pan-x!important;overscroll-behavior-x:contain!important}
+  .view{animation:none!important}
+  .panel{max-height:none}
+}
+/* Un panneau de connexion fermé ne doit jamais intercepter les gestes. */
+#firebaseOverlay[hidden]{display:none!important;pointer-events:none!important}
 
 </style>
 

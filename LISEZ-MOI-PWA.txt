@@ -200,3 +200,6 @@ macOS : Safari (Ajouter au Dock sur versions compatibles) ou Chrome/Edge (Instal
 Autres appareils : l'application reste accessible dans le navigateur ; l'installation dépend du système et du navigateur utilisés.
 
 IMPORTANT : une PWA ne peut pas être installée sur absolument tous les modèles ou navigateurs. L'installation nécessite un navigateur compatible et, en production, une adresse HTTPS. Le lancement local via le fichier HTML (file://) ne permet pas l'installation ; utiliser DEMARRER-LOCAL.bat sur Windows ou un hébergement HTTPS.
+
+
+V58.4 — Correctif de défilement : restauration du scroll vertical natif, défilement tactile, séparation du scroll horizontal des tableaux et invalidation du cache PWA.
