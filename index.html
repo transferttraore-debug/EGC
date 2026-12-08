@@ -5058,7 +5058,7 @@ if (location.protocol === 'file:') {
 } else {
 const { initializeApp, getApps } = await import('https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js');
 const { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, sendPasswordResetEmail, sendEmailVerification, reload } = await import('https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js');
-const { initializeFirestore, getFirestore, memoryLocalCache, collection, collectionGroup, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, query, where, onSnapshot, writeBatch, serverTimestamp } = await import('https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js');
+const { initializeFirestore, getFirestore, memoryLocalCache, persistentLocalCache, persistentMultipleTabManager, collection, collectionGroup, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, query, where, onSnapshot, writeBatch, serverTimestamp } = await import('https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js');
 
 const FIREBASE_CONFIG_KEY='rh_paie_firebase_config_v1';
 const DEFAULT_FIREBASE_CONFIG={apiKey:'AIzaSyDYSbfXKjBH8bn8ZPf0khhqJeWj_lkCCXI',authDomain:'egc-guinea.firebaseapp.com',projectId:'egc-guinea',storageBucket:'egc-guinea.firebasestorage.app',messagingSenderId:'955884984496',appId:'1:955884984496:web:274fdc367ac64557bc8375'};
@@ -5089,8 +5089,8 @@ async function initFirebase(config){if(!config?.apiKey||!config?.authDomain||!co
   if(app&&db&&auth)return;
   app=getApps().length?getApps()[0]:initializeApp(config);
   auth=getAuth(app);
-  try{db=initializeFirestore(app,{localCache:memoryLocalCache()});}
-  catch(_){db=getFirestore(app);}
+  try{db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});}
+  catch(persistenceError){try{db=initializeFirestore(app,{localCache:memoryLocalCache()});}catch(_){db=getFirestore(app);}}
   window.firebaseCloudReady=true;
   onAuthStateChanged(auth,async user=>{window.firebaseCloudReady=true;currentUser=user;applyRoleUI();if(!user){document.documentElement.classList.remove('firebase-boot-locked');currentRole='local';activeCompanyId=null;companyRoles={};activeMembers=[];activeInvites=[];stopListeners();if(hadCloudSession){window.clearFirebaseLocalCache?.();hadCloudSession=false;}applyRoleUI();status('Firebase configuré. Connectez-vous pour activer la synchronisation multi-appareils.','local');byId('firebaseOverlay').hidden=false;showPanel('firebaseAuthSection');return;}
     if(!user.emailVerified){document.documentElement.classList.remove('firebase-boot-locked');status('Vérification de l’adresse e-mail requise.','syncing');byId('firebaseOverlay').hidden=false;showPanel('firebaseVerifySection');return;}

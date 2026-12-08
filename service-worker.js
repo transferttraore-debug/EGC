@@ -1,7 +1,7 @@
 /* GESTION RH & PAIE — PWA service worker */
-const SHELL_CACHE = 'gestion-rh-v58-2-shell-v1';
-const PHOTO_CACHE = 'gestion-rh-v58-2-photos-v1';
-const SDK_CACHE = 'gestion-rh-v58-2-firebase-sdk-v1';
+const SHELL_CACHE = 'gestion-rh-v58-3-shell-v1';
+const PHOTO_CACHE = 'gestion-rh-v58-3-photos-v1';
+const SDK_CACHE = 'gestion-rh-v58-3-firebase-sdk-v1';
 const SHELL_ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './pwa-icon-192.png',
@@ -32,12 +32,17 @@ self.addEventListener('message', event => {
 
 async function networkFirst(request) {
   const cache = await caches.open(SHELL_CACHE);
+  const cached = await cache.match('./index.html') || await cache.match('./');
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 3500);
   try {
-    const response = await fetch(request);
+    const response = await fetch(request, { signal: controller.signal });
     if (response && response.ok) cache.put('./index.html', response.clone());
     return response;
   } catch (error) {
-    return (await cache.match('./index.html')) || (await cache.match('./')) || Response.error();
+    return cached || Response.error();
+  } finally {
+    clearTimeout(timeout);
   }
 }
 
