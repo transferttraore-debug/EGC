@@ -3255,9 +3255,9 @@ body{background:
 .brand-mark{border:4px solid #1769FF!important;border-radius:24px!important;box-shadow:0 5px 0 #C7D9F8,0 10px 20px rgba(23,105,255,.15)!important}
 .brand-copy b{display:block;color:#17477F!important;font-weight:950!important;letter-spacing:.15px!important}
 .brand-copy small{display:block;color:#617A98!important;font-weight:600!important}
-.top .banner:nth-child(2){align-items:center!important;justify-content:center!important;text-align:center!important;border-color:#E9B2C4!important;background:linear-gradient(135deg,#FFFFFF,#FFF5F8 55%,#F1F6FF)!important}
-.top .banner:nth-child(2):before{content:"ESPACE DE PILOTAGE";display:inline-flex;align-items:center;gap:7px;margin-bottom:7px;padding:5px 10px;border:1px solid #B8D0F8;border-radius:999px;background:#EAF2FF;color:#1769FF;font-size:9px;font-weight:950;letter-spacing:1.6px}
-h1{font-size:clamp(20px,1.6vw,28px)!important;letter-spacing:1.8px!important;font-weight:1000!important;color:#163D70!important;text-shadow:0 1px 0 #fff}
+.top .banner:nth-child(2){align-items:center!important;justify-content:center!important;text-align:center!important;border-color:#9DBFFF!important;background:linear-gradient(135deg,#0A3D91,#1769D2 60%,#0B55B8)!important;color:#fff!important}
+.top .banner:nth-child(2):before{content:none!important;display:none!important}
+.top .banner:nth-child(2) h1{color:#fff!important;text-shadow:none!important} .top .banner:nth-child(2) .subtitle{color:#E8F2FF!important} h1{font-size:clamp(20px,1.6vw,28px)!important;letter-spacing:1.8px!important;font-weight:1000!important;color:#163D70!important;text-shadow:0 1px 0 #fff}
 .subtitle{color:#7588A2!important;font-weight:800!important;letter-spacing:1.45px!important}
 .top .admin-banner{border-color:#9BDDB5!important;background:linear-gradient(135deg,#FFFFFF,#F0FBF4 58%,#EAF8FF)!important;gap:7px!important}
 .admin-banner>b{color:#087A46!important;font-size:12px!important;font-weight:1000!important;letter-spacing:1.15px!important}
@@ -4501,7 +4501,7 @@ main.view,.view.active{
 
 
 
-<!-- V58.15 — application du modèle graphique image 1 : bandeau EGC bleu sans cercle -->
+<!-- V58.16 — application du modèle graphique image 1 : bandeau EGC bleu sans cercle -->
 <style id="v5815-image1-dashboard">
 :root{--egc-blue:#0757c9;--egc-navy:#06285f;--egc-cyan:#22b8e8;--egc-gold:#ffc329;--egc-line:#d9e7fa}
 body{background:#f3f7fd!important;color:#17345f!important}
@@ -4557,6 +4557,75 @@ body{background:#f3f7fd!important;color:#17345f!important}
  .quick-link{min-height:76px!important;padding:9px!important;gap:8px!important}
 }
 @media(max-width:420px){.quick-access-grid{grid-template-columns:1fr!important}.top>.banner:nth-child(2) h1{font-size:19px!important}}
+</style>
+
+
+<style id="v58-17-compact-header">
+/* V58.17 — en-tête compact : plus d'espace utile pour les modules */
+.top{
+  display:grid!important;
+  grid-template-columns:minmax(190px,.82fr) minmax(300px,1.18fr)!important;
+  gap:8px!important; align-items:stretch!important; margin:0 0 10px!important;
+}
+.top>.banner{
+  box-sizing:border-box!important; min-width:0!important; min-height:82px!important;
+  padding:10px 14px!important; border-radius:12px!important;
+}
+.top>.brand-banner{
+  display:flex!important; flex-direction:row!important; align-items:center!important;
+  justify-content:flex-start!important; gap:10px!important; text-align:left!important;
+  background:linear-gradient(120deg,#062b68,#0757c9)!important;
+}
+.top .brand-mark{width:56px!important;height:56px!important;flex:0 0 56px!important;
+  border-radius:13px!important;padding:3px!important;border:2px solid #fff!important}
+.top .brand-mark img{border-radius:9px!important;object-fit:contain!important}
+.top .brand-copy{align-items:flex-start!important;text-align:left!important;gap:3px!important}
+.top .brand-copy b{font-size:13px!important;line-height:1.2!important;color:#fff!important}
+.top .brand-copy small{font-size:9px!important;line-height:1.25!important;color:#dceaff!important}
+.top>.banner:nth-child(2){
+  min-height:82px!important; padding:10px 18px!important; border-radius:12px!important;
+  display:flex!important; flex-direction:column!important; align-items:flex-start!important;
+  justify-content:center!important; text-align:left!important;
+  background:linear-gradient(110deg,#0757c9,#0875df 72%,#0b91d0)!important;
+}
+.top>.banner:nth-child(2) h1{font-size:clamp(18px,1.65vw,25px)!important;
+  line-height:1.12!important;letter-spacing:.6px!important;margin:0 0 5px!important;text-align:left!important}
+.top>.banner:nth-child(2) .subtitle{font-size:9px!important;line-height:1.3!important;
+  letter-spacing:.75px!important;margin:0!important;text-align:left!important}
+.top>.admin-banner{
+  grid-column:1/-1!important; min-height:48px!important; margin:0!important;
+  padding:7px 10px!important; border-radius:11px!important;
+  display:flex!important; flex-direction:row!important; flex-wrap:wrap!important;
+  align-items:center!important; justify-content:space-between!important; gap:5px 10px!important;
+  background:linear-gradient(110deg,#fff,#f1f7ff)!important;
+}
+.top>.admin-banner>b{font-size:9px!important;letter-spacing:.7px!important;white-space:nowrap}
+.top>.admin-banner>small{font-size:9px!important;line-height:1.2!important}
+.top>.admin-banner .company-switch-label{display:inline!important;margin:0!important;font-size:8px!important;white-space:nowrap}
+.top>.admin-banner #companySwitcher{width:auto!important;max-width:190px!important;min-width:130px!important;
+  padding:6px 9px!important;font-size:10px!important}
+.top>.admin-banner>button{padding:6px 9px!important;font-size:9px!important;white-space:nowrap}
+.top>.admin-banner .cloud-toolbar{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;
+  align-items:center!important;justify-content:flex-end!important;gap:5px!important;min-width:0!important}
+.top>.admin-banner .cloud-toolbar button,.top>.admin-banner .cloud-toolbar .cloud-state,
+.top>.admin-banner .cloud-toolbar .cloud-user-label{font-size:9px!important;padding:5px 7px!important}
+.top>.admin-banner .cloud-photo{display:none!important}
+@media(max-width:900px){
+ .top{grid-template-columns:minmax(150px,.75fr) minmax(220px,1.25fr)!important;gap:7px!important}
+ .top>.banner{min-height:74px!important;padding:9px 11px!important}
+ .top .brand-mark{width:48px!important;height:48px!important;flex-basis:48px!important}
+ .top>.admin-banner{min-height:48px!important}
+}
+@media(max-width:620px){
+ .top{grid-template-columns:1fr!important;gap:7px!important;margin-bottom:8px!important}
+ .top>.banner{min-height:64px!important;border-radius:10px!important}
+ .top>.brand-banner{justify-content:flex-start!important}
+ .top>.banner:nth-child(2){min-height:68px!important;padding:9px 13px!important}
+ .top>.banner:nth-child(2) h1{font-size:18px!important}
+ .top>.admin-banner{grid-column:1!important;justify-content:flex-start!important;gap:6px!important}
+ .top>.admin-banner #companySwitcher{max-width:100%!important;min-width:0!important;flex:1 1 130px!important}
+ .top>.admin-banner .cloud-toolbar{justify-content:flex-start!important;flex:1 1 100%!important}
+}
 </style>
 
 </head><body><div id="firebaseBootNotice">Vérification de votre session sécurisée…<br>Patientez pendant la connexion à Firebase. Si cet écran reste affiché, vérifiez votre connexion Internet.</div><div class="app">
@@ -4752,7 +4821,8 @@ body{background:#f3f7fd!important;color:#17345f!important}
 </div></section></main>
 <main id="reports" class="view"><div class="view-backbar no-print"><button type="button" class="view-back" onclick="goBack()"><span aria-hidden="true">←</span> Retour</button><span class="view-back-caption">PAGE PRÉCÉDENTE</span></div><section class="panel"><div class="pt lilac">RAPPORTS RH & EXPORTS</div><div class="pad"><div class="cards">
 <div class="stat"><small>EMPLOYÉS</small><strong id="rStaff">0</strong></div><div class="stat"><small>ACTIFS</small><strong id="rActive">0</strong></div><div class="stat"><small>POINTAGES DU MOIS</small><strong id="rAttendance">0</strong></div><div class="stat"><small>CONGÉS EN ATTENTE</small><strong id="rLeave">0</strong></div></div>
-<div class="actions"><button class="primary" onclick="exportCSV()">Personnel + paie CSV</button><button onclick="exportAttendance()">Présences CSV</button><button onclick="exportLeaves()">Congés CSV</button><button onclick="backupAll()">Sauvegarde JSON</button><label>Restaurer JSON <input type="file" accept=".json,application/json" onchange="restoreAll(event)"></label></div></div></section></main>
+<div class="actions"><button class="primary" onclick="exportCSV()">Personnel + paie CSV</button><button onclick="exportAttendance()">Présences CSV</button><button onclick="exportLeaves()">Congés CSV</button><button onclick="backupAll()">Sauvegarde JSON</button><label>Restaurer JSON <input type="file" accept=".json,application/json" onchange="restoreAll(event)"></label></div></div></section>
+<section class="panel audit-panel"><div class="pt">JOURNAL DE TRAÇABILITÉ</div><div class="pad"><div class="cards"><div class="stat"><small>ÉVÉNEMENTS ENREGISTRÉS</small><strong id="auditCount">0</strong></div><div class="stat"><small>DERNIÈRE ACTIVITÉ</small><strong id="auditLast">—</strong></div></div><p class="hint">Historique local des opérations de l’application sur cet appareil. Pour l’instant, ce journal n’est pas synchronisé entre appareils.</p><div class="actions"><button type="button" class="primary" onclick="egcExportAudit()">Exporter le journal CSV</button><button type="button" onclick="egcRefreshAudit()">Actualiser</button></div><div class="tablewrap"><table><thead><tr><th>DATE / HEURE</th><th>UTILISATEUR</th><th>MODULE</th><th>ÉVÉNEMENT</th><th>ENTREPRISE</th></tr></thead><tbody id="auditRows"><tr><td colspan="5">Aucun événement enregistré.</td></tr></tbody></table></div></div></section></main>
 <main id="slip" class="view"><div class="view-backbar no-print"><button type="button" class="view-back" onclick="goBack()"><span aria-hidden="true">←</span> Retour</button><span class="view-back-caption">PAGE PRÉCÉDENTE</span></div><section class="panel"><div class="pt aqua">BULLETIN DE PAIE — APERÇU</div><div class="pad" id="slipContent">Sélectionnez un bulletin depuis le module Paie.</div><div class="pad no-print"><button class="primary" onclick="window.print()">Imprimer / Enregistrer en PDF</button><button onclick="show('payroll')">Retour à la paie</button></div></section></main>
 
 <nav class="tabs" id="mainNav"><button class="tab active" data-view="dashboard"><span class="tab-ico" aria-hidden="true">🏠</span><span>TABLEAU DE BORD</span></button><button class="tab" data-view="employees"><span class="tab-ico" aria-hidden="true">👥</span><span>PERSONNEL</span></button><button class="tab" data-view="payroll"><span class="tab-ico" aria-hidden="true">💰</span><span>PAIE</span></button><button class="tab" data-view="attendance"><span class="tab-ico" aria-hidden="true">🕒</span><span>PRÉSENCES</span></button><button class="tab" data-view="leave"><span class="tab-ico" aria-hidden="true">🌴</span><span>CONGÉS</span></button><button class="tab" data-view="reports"><span class="tab-ico" aria-hidden="true">📊</span><span>RAPPORTS</span></button><button class="tab" data-view="treasury"><span class="tab-ico" aria-hidden="true">🏦</span><span>CAISSE &amp; BANQUE</span></button><button class="tab" data-view="company"><span class="tab-ico" aria-hidden="true">🏢</span><span>ENTREPRISE</span></button><button class="tab" data-view="users"><span class="tab-ico" aria-hidden="true">🔑</span><span>UTILISATEURS</span></button></nav><p class="hint v6-footnote">Version multi-entreprises • Connexion Firebase facultative • Synchronisation cloud après configuration et connexion.</p>
@@ -4782,7 +4852,7 @@ let editingAttendanceId=null,editingLeaveId=null;
 let pendingEmployeePhoto=null;
 const fmt=n=>new Intl.NumberFormat('fr-FR').format(Number(n)||0)+' GNF';
 function persistActiveCompany(){activeCompany=companiesDB.companies.find(c=>c.id===activeCompanyId)||companiesDB.companies[0];if(!activeCompany)return;activeCompanyId=activeCompany.id;companiesDB.activeId=activeCompanyId;activeCompany.name=(companyProfile.name||'').trim()||activeCompany.name||'Entreprise sans nom';activeCompany.profile=companyProfile;activeCompany.staff=staff;activeCompany.extras=extras;activeCompany.attendance=attendance;activeCompany.leaves=leaves;}
-function save(){try{persistActiveCompany();localStorage.setItem(COMPANY_DB_KEY,JSON.stringify(companiesDB));if(migrationPending){[KEY,KEY+'_extras',KEY+'_company',KEY+'_attendance',KEY+'_leaves'].forEach(k=>localStorage.removeItem(k));migrationPending=false;}if(window.firebaseCloudReady&&!window.firebaseApplyingRemote)window.firebaseScheduleSync?.();return true;}catch(err){alert('Espace de stockage local insuffisant pour enregistrer les sociétés. Exportez une sauvegarde JSON et réduisez la taille des photos.');return false;}}
+function save(){try{persistActiveCompany();localStorage.setItem(COMPANY_DB_KEY,JSON.stringify(companiesDB));if(migrationPending){[KEY,KEY+'_extras',KEY+'_company',KEY+'_attendance',KEY+'_leaves'].forEach(k=>localStorage.removeItem(k));migrationPending=false;}window.egcAuditRecord?.('Enregistrement des données',null,'Modification sauvegardée');if(window.firebaseCloudReady&&!window.firebaseApplyingRemote)window.firebaseScheduleSync?.();return true;}catch(err){alert('Espace de stockage local insuffisant pour enregistrer les sociétés. Exportez une sauvegarde JSON et réduisez la taille des photos.');return false;}}
 function loadActiveCompany(id){const c=companiesDB.companies.find(x=>x.id===id);if(!c)return false;activeCompanyId=c.id;activeCompany=c;companiesDB.activeId=c.id;staff=c.staff;extras=c.extras=normExtras(c.extras);companyProfile=c.profile;attendance=c.attendance;leaves=c.leaves;selected=null;editingId=null;editingAttendanceId=null;editingLeaveId=null;pendingEmployeePhoto=null;return true;}
 function refreshCompanySwitcher(){const el=document.getElementById('companySwitcher');if(!el)return;el.innerHTML=companiesDB.companies.map(c=>`<option value="${esc(c.id)}">${esc(c.name||'Entreprise sans nom')}</option>`).join('');el.value=activeCompanyId;}
 function renderCompanyDirectory(){const box=document.getElementById('companyDirectory');if(!box)return;box.innerHTML=companiesDB.companies.map(c=>{const active=c.id===activeCompanyId;const count=(c.staff||[]).length;const contact=[c.profile?.phone,c.profile?.address].filter(Boolean).join(' • ');return `<article class="company-card ${active?'active-company':''}"><div class="company-card-head"><div class="company-card-name">${esc(c.name||'Entreprise sans nom')}</div>${active?'<span class="company-active-tag">ACTIVE</span>':''}</div><div class="company-card-meta">${count} salarié(s) enregistré(s)<br>${esc(contact||'Coordonnées non renseignées')}</div><div class="company-card-actions">${active?'<button type="button" disabled>Entreprise active</button>':`<button type="button" class="activate-company" onclick="switchCompany('${jsArg(c.id)}')">Activer</button>`}${companiesDB.companies.length>1?`<button type="button" class="delete-company" onclick="deleteCompany('${jsArg(c.id)}')">Supprimer</button>`:''}</div></article>`;}).join('');refreshCompanySwitcher();}
@@ -5113,37 +5183,6 @@ function absInfo(x,p){p=p||curPeriod();const r=payRules();const base=Number(x.sa
 function netOf(x,p){return payCalc(x,p).net;}
 /* V58.10 — Récapitulatif de paie imprimable (PDF via l'impression) */
 function printRecap(){const p=curPeriod();const act=staff.filter(x=>x.status==='Actif');if(!act.length){alert('Aucun employé actif.');return;}const nf=v=>new Intl.NumberFormat('fr-FR').format(Number(v)||0);const T={base:0,bonus:0,deduction:0,absence:0,loan:0,cnss:0,rts:0,net:0,cnssEr:0};const body=act.map(x=>{const c=payCalc(x,p);for(const k of Object.keys(T))T[k]+=Number(c[k])||0;return `<tr><td>${esc(x.id)}</td><td>${esc(x.name)}</td><td>${esc(x.role||'')}</td><td class="n">${nf(c.base)}</td><td class="n">${nf(c.bonus)}</td><td class="n">${nf(c.deduction)}</td><td class="n">${nf(c.absence)}</td><td class="n">${nf(c.loan)}</td><td class="n">${nf(c.cnss)}</td><td class="n">${nf(c.rts)}</td><td class="n"><b>${nf(c.net)}</b></td></tr>`}).join('');const lab=new Date(p+'-01T12:00:00').toLocaleDateString('fr-FR',{month:'long',year:'numeric'});const co=esc((companyProfile&&companyProfile.name)||'Entreprise');const html=`<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Récapitulatif de paie ${esc(p)}</title><style>@page{size:A4 landscape;margin:12mm}*{box-sizing:border-box}body{font:11px Arial,Helvetica,sans-serif;color:#17365D;margin:0}h1{font-size:17px;margin:0 0 2px}.sub{color:#4a6384;margin-bottom:8px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #9fb3cc;padding:4px 6px;vertical-align:top}th{background:#e8eff9;font-size:10px;text-align:left}td.n,th.n{text-align:right;white-space:nowrap}tfoot td{font-weight:bold;background:#f3f7fc}.note{margin-top:8px;color:#4a6384}.sig{margin-top:34px;display:flex;justify-content:space-between}.sig div{width:40%;border-top:1px solid #333;padding-top:4px;text-align:center}</style></head><body><h1>Récapitulatif de paie — ${co}</h1><div class="sub">Période : ${esc(lab)}${isClosed(p)?' — période clôturée':''} · Édité le ${esc(new Date().toLocaleDateString('fr-FR'))} · Montants en GNF</div><table><thead><tr><th>Matricule</th><th>Employé</th><th>Poste</th><th class="n">Base</th><th class="n">Primes</th><th class="n">Retenues</th><th class="n">Absences</th><th class="n">Prêt / avance</th><th class="n">CNSS</th><th class="n">RTS</th><th class="n">Net à payer</th></tr></thead><tbody>${body}</tbody><tfoot><tr><td colspan="3">TOTAL (${act.length} employé(s))</td><td class="n">${nf(T.base)}</td><td class="n">${nf(T.bonus)}</td><td class="n">${nf(T.deduction)}</td><td class="n">${nf(T.absence)}</td><td class="n">${nf(T.loan)}</td><td class="n">${nf(T.cnss)}</td><td class="n">${nf(T.rts)}</td><td class="n">${nf(T.net)}</td></tr></tfoot></table>${T.cnssEr?`<div class="note">Part patronale CNSS à la charge de l’employeur (non déduite du net) : ${nf(T.cnssEr)} GNF</div>`:''}<div class="sig"><div>Établi par</div><div>Visa de la direction</div></div>
-<style id="v58-14-banner-top-fix">
-/* Correction de la carte centrale du bandeau : aucun décor ni libellé rogné */
-.top > .banner:nth-child(2){
-  position:relative!important; overflow:hidden!important;
-  box-sizing:border-box!important; padding:20px 24px 18px!important;
-  min-height:112px!important; border-radius:18px!important;
-  display:flex!important; flex-direction:column!important;
-  align-items:center!important; justify-content:center!important;
-  gap:0!important;
-}
-.top > .banner:nth-child(2)::before{
-  content:"ESPACE DE PILOTAGE"!important;
-  position:static!important; inset:auto!important; transform:none!important;
-  display:inline-flex!important; width:max-content!important; max-width:100%!important;
-  box-sizing:border-box!important; margin:0 auto 9px!important; padding:5px 11px!important;
-  border:1px solid #B8D0F8!important; border-radius:999px!important;
-  background:#EAF2FF!important; color:#1769FF!important;
-  font-size:9px!important; line-height:1.25!important; font-weight:950!important;
-  letter-spacing:1.3px!important; white-space:normal!important;
-}
-.top > .banner:nth-child(2)::after{content:none!important;display:none!important}
-.top > .banner:nth-child(2) h1{position:relative!important;z-index:1!important;
-  margin:0 0 7px!important; line-height:1.18!important; text-align:center!important}
-.top > .banner:nth-child(2) .subtitle{position:relative!important;z-index:1!important;
-  margin:0!important; line-height:1.4!important; text-align:center!important}
-@media(max-width:760px){
- .top > .banner:nth-child(2){min-height:104px!important;padding:16px 14px!important}
- .top > .banner:nth-child(2)::before{font-size:8px!important;letter-spacing:1px!important}
-}
-</style>
-
 </body></html>`;const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);const d=f.contentWindow.document;d.open();d.write(html);d.close();setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print();}catch(_){alert('Impression impossible sur cet appareil.');}setTimeout(()=>f.remove(),60000);},300);}
 function setPayRules(){companyProfile={...companyProfile,payRules:{absence:payAbsOn.checked,unpaid:payUnpaidOn.checked,divisor:Math.min(31,Math.max(20,Math.round(Number(payDivisor.value))||26)),cnssOn:payCnssOn.checked,cnssEmp:payCnssEmp.value,cnssEr:payCnssEr.value,cnssFloor:payCnssFloor.value,cnssCap:payCnssCap.value,rtsOn:payRtsOn.checked,rts:payRtsTable.value}};activeCompany.profile=companyProfile;save();renderPayroll();refresh();}
 function closePeriod(){const p=curPeriod();if(isClosed(p))return;if(!confirm('Clôturer la période '+p+' ?\n\nSalaires, absences, prêts, CNSS et RTS seront figés pour tous les employés. Les primes et retenues ne pourront plus être modifiées tant que la période n’est pas rouverte.'))return;staff.forEach(x=>{const c=liveCalc(x,p,getExtra(x.id,p));extras[x.id]=extras[x.id]||{periods:{},loans:[]};extras[x.id].periods=extras[x.id].periods||{};const row=extras[x.id].periods[p]=extras[x.id].periods[p]||{bonus:0,deduction:0};row.snap={salary:c.base,absence:c.absence,absDays:c.absDays,loan:c.loan,cnss:c.cnss,cnssEr:c.cnssEr,rts:c.rts};});companyProfile={...companyProfile,closedPeriods:{...(companyProfile.closedPeriods||{}),[p]:true}};activeCompany.profile=companyProfile;save();renderPayroll();refresh();}
@@ -5260,7 +5299,7 @@ async function initFirebase(config){if(!config?.apiKey||!config?.authDomain||!co
   try{db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});}
   catch(persistenceError){try{db=initializeFirestore(app,{localCache:memoryLocalCache()});}catch(_){db=getFirestore(app);}}
   window.firebaseCloudReady=true;
-  onAuthStateChanged(auth,async user=>{window.firebaseCloudReady=true;currentUser=user;applyRoleUI();if(!user){document.documentElement.classList.remove('firebase-boot-locked');currentRole='local';activeCompanyId=null;companyRoles={};activeMembers=[];activeInvites=[];stopListeners();if(hadCloudSession){window.clearFirebaseLocalCache?.();hadCloudSession=false;}applyRoleUI();status('Firebase configuré. Connectez-vous pour activer la synchronisation multi-appareils.','local');byId('firebaseOverlay').hidden=false;showPanel('firebaseAuthSection');return;}
+  onAuthStateChanged(auth,async user=>{window.firebaseCloudReady=true;currentUser=user;window.egcActorEmail=user?.email||"Utilisateur local";applyRoleUI();if(!user){document.documentElement.classList.remove('firebase-boot-locked');currentRole='local';window.egcActorEmail='Utilisateur local';activeCompanyId=null;companyRoles={};activeMembers=[];activeInvites=[];stopListeners();if(hadCloudSession){window.clearFirebaseLocalCache?.();hadCloudSession=false;}applyRoleUI();status('Firebase configuré. Connectez-vous pour activer la synchronisation multi-appareils.','local');byId('firebaseOverlay').hidden=false;showPanel('firebaseAuthSection');return;}
     if(!user.emailVerified){document.documentElement.classList.remove('firebase-boot-locked');status('Vérification de l’adresse e-mail requise.','syncing');byId('firebaseOverlay').hidden=false;showPanel('firebaseVerifySection');return;}
     try{await handleSignedInUser(user);}catch(err){status(friendlyError(err),'error');byId('firebaseOverlay').hidden=false;showPanel('firebaseAuthSection');authMessage(friendlyError(err));}
   });
@@ -5440,7 +5479,7 @@ const key=()=>'egc_treasury_v1_'+(typeof activeCompanyId!=='undefined'?activeCom
 let D=null,K=null,editing=null;
 function load(){const k=key();if(D&&K===k)return D;K=k;try{D=JSON.parse(localStorage.getItem(k)||'null')}catch(_){D=null}
  if(!D||!Array.isArray(D.accounts)||!Array.isArray(D.ops))D={accounts:[{id:'CAISSE',name:'Caisse',type:'cash',opening:0},{id:'BANQUE-1',name:'Banque principale',type:'bank',opening:0,statement:''}],ops:[]};return D}
-function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(_){alert('Enregistrement impossible : stockage de l’appareil plein ou bloqué.')}}
+function save(){try{localStorage.setItem(K,JSON.stringify(D));window.egcAuditRecord?.('Mise à jour de la trésorerie','Caisse & Banque','Compte ou opération enregistré');}catch(_){alert('Enregistrement impossible : stockage de l’appareil plein ou bloqué.')}}
 const $=id=>document.getElementById(id);
 const accName=id=>(D.accounts.find(a=>a.id===id)||{name:'?'}).name;
 function balances(){const b={};D.accounts.forEach(a=>b[a.id]=Number(a.opening)||0);D.ops.forEach(o=>{if(b[o.account]!==undefined)b[o.account]+=(o.kind==='in'?1:-1)*o.amount});return b}
@@ -5627,35 +5666,40 @@ nav#mainNav .tab:hover{background:rgba(255,255,255,.11)!important;color:#fff!imp
 
 </style>
 
-<style id="v58-14-banner-top-fix">
-/* Correction de la carte centrale du bandeau : aucun décor ni libellé rogné */
-.top > .banner:nth-child(2){
-  position:relative!important; overflow:hidden!important;
-  box-sizing:border-box!important; padding:20px 24px 18px!important;
-  min-height:112px!important; border-radius:18px!important;
-  display:flex!important; flex-direction:column!important;
-  align-items:center!important; justify-content:center!important;
-  gap:0!important;
-}
-.top > .banner:nth-child(2)::before{
-  content:"ESPACE DE PILOTAGE"!important;
-  position:static!important; inset:auto!important; transform:none!important;
-  display:inline-flex!important; width:max-content!important; max-width:100%!important;
-  box-sizing:border-box!important; margin:0 auto 9px!important; padding:5px 11px!important;
-  border:1px solid #B8D0F8!important; border-radius:999px!important;
-  background:#EAF2FF!important; color:#1769FF!important;
-  font-size:9px!important; line-height:1.25!important; font-weight:950!important;
-  letter-spacing:1.3px!important; white-space:normal!important;
-}
-.top > .banner:nth-child(2)::after{content:none!important;display:none!important}
-.top > .banner:nth-child(2) h1{position:relative!important;z-index:1!important;
-  margin:0 0 7px!important; line-height:1.18!important; text-align:center!important}
-.top > .banner:nth-child(2) .subtitle{position:relative!important;z-index:1!important;
-  margin:0!important; line-height:1.4!important; text-align:center!important}
-@media(max-width:760px){
- .top > .banner:nth-child(2){min-height:104px!important;padding:16px 14px!important}
- .top > .banner:nth-child(2)::before{font-size:8px!important;letter-spacing:1px!important}
-}
+<style id="v58-16-banner-clean">
+/* V58.16 — bandeau épuré inspiré de la maquette 1 : aucun cercle ni libellé parasite */
+.top > .banner:nth-child(2){position:relative!important;overflow:hidden!important;box-sizing:border-box!important;
+  padding:20px 24px!important;min-height:112px!important;border-radius:18px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important}
+.top > .banner:nth-child(2)::before,.top > .banner:nth-child(2)::after{content:none!important;display:none!important}
+.top > .banner:nth-child(2) h1{position:relative!important;z-index:1!important;margin:0 0 7px!important;line-height:1.18!important;text-align:center!important}
+.top > .banner:nth-child(2) .subtitle{position:relative!important;z-index:1!important;margin:0!important;line-height:1.4!important;text-align:center!important}
+@media(max-width:760px){.top > .banner:nth-child(2){min-height:104px!important;padding:16px 14px!important}}
 </style>
+
+
+<style id="v58-16-advanced-ui">
+.audit-panel{margin-top:16px}.audit-panel .pt{background:linear-gradient(110deg,#082e70,#1769d2);color:#fff}
+.audit-panel .stat strong{font-size:clamp(15px,2vw,21px)}#auditRows td{font-size:12px;vertical-align:top}
+#auditRows tr:nth-child(even){background:#f5f8fd}
+@media(max-width:700px){.audit-panel .tablewrap{overflow-x:auto}.audit-panel table{min-width:680px}}
+</style>
+<script id="v58-16-audit-trail">
+(function(){
+ 'use strict';
+ const LIMIT=1000;
+ const company=()=>String(window.getActiveCompanyCloudData?.()?.id||'local').replace(/[^A-Za-z0-9_-]/g,'_');
+ const storageKey=()=>`egc_audit_v1_${company()}`;
+ const safe=(v)=>String(v==null?'':v).replace(/[<>]/g,'').slice(0,180);
+ function read(){try{const v=JSON.parse(localStorage.getItem(storageKey())||'[]');return Array.isArray(v)?v:[]}catch(_){return[]}}
+ function write(rows){try{localStorage.setItem(storageKey(),JSON.stringify(rows.slice(-LIMIT)));return true}catch(e){console.warn('Audit local indisponible',e);return false}}
+ function moduleName(){const el=document.querySelector('main.view.active, main.view[style*="display: block"]');const id=el&&el.id||'application';const names={dashboard:'Tableau de bord',employees:'Personnel',payroll:'Paie',attendance:'Présences',leave:'Congés',reports:'Rapports',treasury:'Caisse & Banque',company:'Entreprise',users:'Utilisateurs'};return names[id]||id}
+ window.egcAuditRecord=function(action,mod,details){const rows=read();const item={id:'AUD-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),at:new Date().toISOString(),actor:safe(window.egcActorEmail||'Utilisateur local'),module:safe(mod||moduleName()),action:safe(action||'Mise à jour'),details:safe(details||''),company:safe(window.getActiveCompanyCloudData?.()?.id||'local')};rows.push(item);write(rows);return item};
+ window.egcRefreshAudit=function(){const rows=read().slice().reverse();const count=document.getElementById('auditCount'),last=document.getElementById('auditLast'),body=document.getElementById('auditRows');if(count)count.textContent=String(rows.length);if(last)last.textContent=rows[0]?new Date(rows[0].at).toLocaleString('fr-FR'):'—';if(body)body.innerHTML=rows.length?rows.slice(0,200).map(x=>`<tr><td>${safe(new Date(x.at).toLocaleString('fr-FR'))}</td><td>${safe(x.actor)}</td><td>${safe(x.module)}</td><td>${safe(x.action)}${x.details?' — '+safe(x.details):''}</td><td>${safe(x.company)}</td></tr>`).join(''):'<tr><td colspan="5">Aucun événement enregistré.</td></tr>'};
+ window.egcExportAudit=function(){const rows=read();const data=[['Date','Utilisateur','Module','Événement','Détails','Entreprise'],...rows.map(x=>[x.at,x.actor,x.module,x.action,x.details,x.company])];const csv='\ufeff'+data.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n');const a=document.createElement('a');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.href=u;a.download='journal_tracabilite_'+new Date().toISOString().slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+ const oldShow=window.show;if(typeof oldShow==='function'){window.show=function(id,...args){const r=oldShow.call(this,id,...args);if(id==='reports')setTimeout(window.egcRefreshAudit,0);return r}}
+ document.addEventListener('DOMContentLoaded',()=>window.egcRefreshAudit());
+})();
+</script>
 
 </body></html>

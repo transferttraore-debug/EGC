@@ -225,3 +225,19 @@ V58.10 — Récapitulatif de paie imprimable.
 V58.11 — Alertes RH : fins de contrat et de période d'essai.
 - Fiche employé : nouveaux champs « Fin de contrat » et « Fin de période d'essai » (synchronisés avec le cloud).
 - Tableau de bord : encadré « Alertes RH » pour les salariés actifs dont l'échéance est dépassée ou à 30 jours ou moins ; masqué s'il n'y a rien à signaler.
+
+
+VERSION 58.16 — ÉVOLUTION AVANCÉE
+- Ajout du journal local de traçabilité (jusqu’à 1 000 événements par entreprise).
+- Export CSV du journal depuis Rapports.
+- Les modifications des modules et de la trésorerie locale sont consignées.
+- Le journal de traçabilité et la caisse/banque restent locaux sur cet appareil dans cette version; leur synchronisation Firebase nécessite une évolution et des règles Firestore dédiées.
+- Suppression du libellé décoratif « Espace de pilotage » du bandeau supérieur.
+
+
+V58.17 — EN-TÊTE COMPACT
+- Réduction de la hauteur du bandeau EGC et du titre.
+- Logo réduit sans déformation.
+- Bloc administrateur et connexion cloud compactés.
+- Adaptation ordinateur, tablette et smartphone.
+- Cache PWA renouvelé pour forcer le chargement des nouveaux styles.
