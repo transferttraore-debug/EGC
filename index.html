@@ -6,7 +6,7 @@
 try { document.documentElement.classList.remove('firebase-boot-locked'); } catch(e) {}
 </script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
-<meta name="theme-color" content="#1769FF"><meta name="description" content="Gestion RH et paie EGC GUINEA — application responsive et installable sur appareils compatibles"><title>GESTION RH &amp; PAIE — V58.11 Alertes RH contrats et période d’essai</title>
+<meta name="theme-color" content="#1769FF"><meta name="description" content="Gestion RH et paie EGC GUINEA — application responsive et installable sur appareils compatibles"><title>GESTION RH &amp; PAIE — V58.27</title>
 <style id="egc-consolidated-styles">
 /* Consolidated stylesheets: original cascade order preserved. */
 /* Feuille de styles consolidée — section 1 */
@@ -4767,6 +4767,15 @@ nav#mainNav .tab:hover{background:rgba(255,255,255,.11)!important;color:#fff!imp
 </header>
 
 <main id="dashboard" class="view active">
+<section class="mobile-welcome" aria-label="Bienvenue">
+  <div class="mobile-welcome-user"><span class="mobile-avatar" aria-hidden="true">EGC</span><div><strong>Bonjour, bienvenue</strong><small>Espace de gestion RH et Paie</small></div></div>
+  <time class="mobile-today" id="mobileToday"></time>
+</section>
+<section class="mobile-kpis" aria-label="Indicateurs essentiels">
+  <article class="mobile-kpi kpi-employees"><span class="kpi-symbol">👥</span><small>Employés</small><strong data-live-source="staffCount">—</strong><em>Effectif enregistré</em></article>
+  <article class="mobile-kpi kpi-pay"><span class="kpi-symbol">💰</span><small>Bulletins</small><strong data-live-source="slipCount">—</strong><em>Bulletins calculés</em></article>
+  <article class="mobile-kpi kpi-leave"><span class="kpi-symbol">📊</span><small>Masse salariale</small><strong data-live-source="payTotal">—</strong><em>Total affiché dans la paie</em></article>
+</section>
 <section class="panel" id="hrAlertsPanel" style="display:none"><div class="pt yellow">ALERTES RH — CONTRATS ET PÉRIODES D’ESSAI</div><div class="pad" id="hrAlertsBody"></div></section>
 <section class="quick-access" aria-label="Accès rapides">
   <div class="quick-access-head"><h2 class="quick-access-title">ACCÈS RAPIDES</h2><span class="quick-access-note">Retrouvez vos actions fréquentes en un clic</span></div>
@@ -4960,10 +4969,18 @@ nav#mainNav .tab:hover{background:rgba(255,255,255,.11)!important;color:#fff!imp
 <div class="mobile-nav-head" aria-label="En-tête du menu">
   <div class="mobile-nav-brand">
     <span class="mobile-nav-logo" aria-hidden="true">EGC</span>
-    <span class="mobile-nav-brand-text"><strong>EGC GUINÉE</strong><small>Gestion RH &amp; Paie</small><em>V58.25</em></span>
+    <span class="mobile-nav-brand-text"><strong>EGC GUINÉE</strong><small>Gestion RH &amp; Paie</small><em>V58.27</em></span>
   </div>
   <button type="button" class="mobile-nav-close" aria-label="Fermer le menu">×</button>
-</div><button class="tab active" data-view="dashboard"><span class="tab-ico" aria-hidden="true">🏠</span><span>TABLEAU DE BORD</span></button><button class="tab" data-view="employees"><span class="tab-ico" aria-hidden="true">👥</span><span>PERSONNEL</span></button><button class="tab" data-view="payroll"><span class="tab-ico" aria-hidden="true">💰</span><span>PAIE</span></button><button class="tab" data-view="attendance"><span class="tab-ico" aria-hidden="true">🕒</span><span>PRÉSENCES</span></button><button class="tab" data-view="leave"><span class="tab-ico" aria-hidden="true">🌴</span><span>CONGÉS</span></button><button class="tab" data-view="reports"><span class="tab-ico" aria-hidden="true">📊</span><span>RAPPORTS</span></button><button class="tab" data-view="treasury"><span class="tab-ico" aria-hidden="true">🏦</span><span>CAISSE &amp; BANQUE</span></button><button class="tab" data-view="company"><span class="tab-ico" aria-hidden="true">🏢</span><span>ENTREPRISE</span></button><button class="tab" data-view="users"><span class="tab-ico" aria-hidden="true">🔑</span><span>UTILISATEURS</span></button></nav><p class="hint v6-footnote">Version multi-entreprises • Connexion Firebase facultative • Synchronisation cloud après configuration et connexion.</p>
+</div><button class="tab active" data-view="dashboard"><span class="tab-ico" aria-hidden="true">🏠</span><span>TABLEAU DE BORD</span></button><button class="tab" data-view="employees"><span class="tab-ico" aria-hidden="true">👥</span><span>PERSONNEL</span></button><button class="tab" data-view="payroll"><span class="tab-ico" aria-hidden="true">💰</span><span>PAIE</span></button><button class="tab" data-view="attendance"><span class="tab-ico" aria-hidden="true">🕒</span><span>PRÉSENCES</span></button><button class="tab" data-view="leave"><span class="tab-ico" aria-hidden="true">🌴</span><span>CONGÉS</span></button><button class="tab" data-view="reports"><span class="tab-ico" aria-hidden="true">📊</span><span>RAPPORTS</span></button><button class="tab" data-view="treasury"><span class="tab-ico" aria-hidden="true">🏦</span><span>CAISSE &amp; BANQUE</span></button><button class="tab" data-view="company"><span class="tab-ico" aria-hidden="true">🏢</span><span>ENTREPRISE</span></button><button class="tab" data-view="users"><span class="tab-ico" aria-hidden="true">🔑</span><span>UTILISATEURS</span></button></nav>
+<nav class="mobile-bottom-nav no-print" aria-label="Navigation mobile">
+  <button type="button" class="mobile-bottom-item active" data-mobile-view="dashboard" onclick="show('dashboard')"><span>⌂</span><small>Accueil</small></button>
+  <button type="button" class="mobile-bottom-item" data-mobile-view="employees" onclick="show('employees')"><span>👥</span><small>Personnel</small></button>
+  <button type="button" class="mobile-bottom-item" data-mobile-view="payroll" onclick="show('payroll')"><span>▤</span><small>Paie</small></button>
+  <button type="button" class="mobile-bottom-item" data-mobile-view="leave" onclick="show('leave')"><span>🌴</span><small>Congés</small></button>
+  <button type="button" class="mobile-bottom-item" data-mobile-view="reports" onclick="show('reports')"><span>▥</span><small>Rapports</small></button>
+</nav>
+<p class="hint v6-footnote">Version multi-entreprises • Connexion Firebase facultative • Synchronisation cloud après configuration et connexion.</p>
 <p class="hint">Version locale de démonstration : les données sont conservées dans le navigateur de cet appareil. Elles ne sont pas synchronisées entre appareils et ne sont pas encore protégées par une authentification serveur. Faites régulièrement un export CSV.</p>
 </div>
 <script>
@@ -5930,3 +5947,108 @@ document.addEventListener('click',function(e){
 }
 </style>
 
+
+
+<style id="v58-27-mobile-premium-interface">
+.mobile-welcome,.mobile-kpis,.mobile-bottom-nav{display:none}
+@media(max-width:760px){
+  html,body{max-width:100%;overflow-x:hidden!important}
+  body{background:#f3f7ff!important}
+  .app{width:100%!important;max-width:none!important;margin:0!important;padding:8px 10px calc(88px + env(safe-area-inset-bottom))!important;box-sizing:border-box!important}
+  .top{display:grid!important;grid-template-columns:110px minmax(0,1fr)!important;gap:8px!important;margin:0 0 10px!important;padding:10px!important;border-radius:20px!important;background:linear-gradient(135deg,#06265d 0%,#064b9d 62%,#087fc0 100%)!important;box-shadow:0 8px 22px rgba(7,48,104,.18)!important;position:relative!important}
+  .top .banner{min-width:0!important;min-height:76px!important;margin:0!important;padding:7px!important;border:0!important;border-radius:12px!important;box-shadow:none!important;background:transparent!important;color:#fff!important}
+  .top .brand-banner{grid-column:1!important;grid-row:1!important;display:flex!important;justify-content:center!important;align-items:center!important;padding-left:42px!important}
+  .top .brand-banner:before{display:none!important}
+  .top .brand-mark{width:64px!important;height:64px!important;flex:0 0 64px!important;border-radius:15px!important;border:2px solid #f7c82c!important;padding:2px!important;background:#fff!important}
+  .top .brand-copy{display:none!important}
+  .top .banner:nth-child(2){grid-column:2!important;grid-row:1!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;text-align:left!important}
+  .top .banner:nth-child(2) h1{font-size:clamp(16px,4.5vw,21px)!important;letter-spacing:.2px!important;line-height:1.15!important;margin:0 0 6px!important;color:#fff!important;font-weight:900!important}
+  .top .banner:nth-child(2) .subtitle{font-size:8px!important;letter-spacing:1.1px!important;line-height:1.35!important;color:#e8f2ff!important}
+  .top .admin-banner{grid-column:1/-1!important;grid-row:2!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:6px 8px!important;min-height:0!important;padding:10px!important;border-radius:12px!important;background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.2)!important;color:#fff!important}
+  .top .admin-banner>b{font-size:9px!important;letter-spacing:1px!important;color:#ffdb56!important}
+  .top .admin-banner>small{font-size:10px!important;color:#f1f6ff!important}
+  .top .admin-banner .company-switch-label{grid-column:1/-1!important;color:#dceaff!important}
+  .top .admin-banner #companySwitcher{grid-column:1/-1!important;min-height:38px!important}
+  .top .admin-banner>button.small{grid-column:1/-1!important;min-height:34px!important}
+  .top .cloud-toolbar{grid-column:1/-1!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px!important}
+  .top .cloud-toolbar>*{max-width:100%!important;font-size:9px!important}
+  .top .cloud-action{padding:7px 9px!important}
+  #burgerBtn.burger{display:flex!important;position:fixed!important;top:calc(10px + env(safe-area-inset-top))!important;left:10px!important;z-index:1450!important;width:42px!important;height:42px!important;border:1px solid rgba(255,255,255,.45)!important;border-radius:13px!important;background:linear-gradient(145deg,#0878ee,#06377f)!important;box-shadow:0 5px 14px rgba(0,0,0,.2)!important;align-items:center!important;justify-content:center!important}
+  #burgerBtn.burger span{background:#fff!important;width:19px!important;height:2px!important}
+  nav#mainNav.tabs{position:fixed!important;top:0!important;left:0!important;bottom:0!important;right:auto!important;display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;width:min(330px,86vw)!important;height:100vh!important;height:100dvh!important;max-height:none!important;margin:0!important;padding:12px 12px calc(18px + env(safe-area-inset-bottom))!important;overflow-y:auto!important;overflow-x:hidden!important;z-index:1402!important;background:linear-gradient(180deg,#06265d,#073a83 60%,#05265c)!important;transform:translate3d(-105%,0,0)!important;visibility:hidden!important;pointer-events:none!important;border:0!important;border-radius:0 18px 18px 0!important}
+  body.menu-open nav#mainNav.tabs{transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important}
+  nav#mainNav.tabs .mobile-nav-head{display:flex!important;flex:0 0 auto!important;min-height:82px!important;margin:0 0 10px!important;padding:6px 2px 12px!important}
+  nav#mainNav.tabs .mobile-nav-close{display:grid!important}
+  nav#mainNav.tabs .tab{display:flex!important;flex:0 0 auto!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;width:100%!important;min-height:48px!important;margin:0 0 4px!important;padding:9px 11px!important;gap:12px!important;text-align:left!important;font-size:13px!important}
+  .menu-scrim{position:fixed!important;inset:0!important;z-index:1400!important;background:rgba(2,13,34,.55)!important;backdrop-filter:blur(2px)!important}
+  .mobile-welcome{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;margin:8px 0 10px!important;padding:12px!important;border-radius:16px!important;background:linear-gradient(110deg,#082c67,#0a4a91)!important;color:#fff!important;box-shadow:0 5px 16px rgba(9,48,103,.14)!important}
+  .mobile-welcome-user{display:flex!important;align-items:center!important;gap:9px!important;min-width:0!important}
+  .mobile-avatar{display:grid!important;place-items:center!important;width:42px!important;height:42px!important;flex:0 0 42px!important;border-radius:50%!important;background:#fff!important;color:#0750a2!important;font-size:12px!important;font-weight:950!important;border:2px solid #f5c72e!important}
+  .mobile-welcome-user strong{display:block!important;font-size:13px!important;line-height:1.2!important}
+  .mobile-welcome-user small{display:block!important;margin-top:3px!important;font-size:10px!important;color:#dceaff!important}
+  .mobile-today{font-size:9px!important;white-space:nowrap!important;color:#fff!important;background:rgba(255,255,255,.14)!important;padding:7px 8px!important;border-radius:20px!important}
+  .mobile-kpis{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;margin:0 0 11px!important}
+  .mobile-kpi{display:flex!important;flex-direction:column!important;gap:4px!important;min-width:0!important;min-height:112px!important;padding:11px 9px!important;border-radius:16px!important;color:#fff!important;box-shadow:0 5px 14px rgba(24,61,117,.15)!important}
+  .mobile-kpi .kpi-symbol{font-size:19px!important;line-height:1!important}
+  .mobile-kpi small{font-size:10px!important;font-weight:800!important}
+  .mobile-kpi strong{font-size:clamp(15px,4vw,21px)!important;line-height:1.1!important;overflow-wrap:anywhere!important}
+  .mobile-kpi em{font-size:8px!important;font-style:normal!important;opacity:.88!important;line-height:1.2!important}
+  .kpi-employees{background:linear-gradient(145deg,#0878ef,#073b86)!important}
+  .kpi-pay{background:linear-gradient(145deg,#f4c928,#a97a00)!important}
+  .kpi-leave{background:linear-gradient(145deg,#5c65df,#252c82)!important}
+  .quick-access{margin:0 0 11px!important;padding:12px!important;border-radius:18px!important;background:#fff!important}
+  .quick-access-head{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:5px!important}
+  .quick-access-title{font-size:14px!important;letter-spacing:0!important}
+  .quick-access-note{display:none!important}
+  .quick-access-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  .quick-link{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-height:96px!important;padding:10px 7px!important;text-align:center!important;border-radius:15px!important}
+  .quick-icon{width:38px!important;height:38px!important;flex:0 0 38px!important;font-size:20px!important}
+  .quick-link b{font-size:10px!important;line-height:1.25!important}
+  .quick-link small{display:none!important}
+  .panel,.quick-access{border-radius:16px!important;box-shadow:0 5px 16px rgba(25,57,102,.07)!important}
+  .pt{font-size:11px!important}
+  .layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+  .layout .rightcol{grid-column:auto!important}
+  .mobile-bottom-nav{display:grid!important;position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:1200!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:3px!important;padding:7px 7px calc(7px + env(safe-area-inset-bottom))!important;background:linear-gradient(110deg,#06265d,#073d83)!important;border-top:2px solid #e8b91d!important;box-shadow:0 -5px 18px rgba(7,34,76,.18)!important}
+  .mobile-bottom-item{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-width:0!important;min-height:55px!important;border:0!important;border-radius:12px!important;background:transparent!important;color:#fff!important;padding:5px 2px!important}
+  .mobile-bottom-item span{font-size:20px!important;line-height:1!important}
+  .mobile-bottom-item small{font-size:9px!important;font-weight:800!important}
+  .mobile-bottom-item.active{background:linear-gradient(145deg,#ffdc53,#e9ad08)!important;color:#082d67!important}
+  .app>p.hint{font-size:9px!important;margin:8px 2px!important}
+  .v6-footnote{margin-bottom:8px!important}
+}
+@media(max-width:380px){.top{grid-template-columns:102px minmax(0,1fr)!important;padding:8px!important}.top .brand-mark{width:58px!important;height:58px!important;flex-basis:58px!important}.mobile-kpi{padding:9px 7px!important;min-height:104px!important}.mobile-kpi em{font-size:7px!important}.mobile-bottom-item small{font-size:8px!important}}
+@media(min-width:761px){.mobile-welcome,.mobile-kpis,.mobile-bottom-nav{display:none!important}}
+</style>
+<script id="v58-27-mobile-dashboard-behavior">
+(function(){
+  function updateMobileDashboard(){
+    var date=document.getElementById('mobileToday');
+    if(date){date.textContent=new Intl.DateTimeFormat('fr-FR',{day:'2-digit',month:'short'}).format(new Date());}
+    document.querySelectorAll('[data-live-source]').forEach(function(target){
+      var source=document.getElementById(target.getAttribute('data-live-source'));
+      if(source){target.textContent=(source.textContent||'—').trim()||'—';}
+    });
+  }
+  function syncBottomNav(){
+    var active=document.querySelector('.view.active'),id=active&&active.id;
+    document.querySelectorAll('.mobile-bottom-item').forEach(function(btn){btn.classList.toggle('active',btn.getAttribute('data-mobile-view')===id);});
+  }
+  document.addEventListener('click',function(e){
+    var bottom=e.target.closest&&e.target.closest('.mobile-bottom-item');
+    if(bottom){setTimeout(function(){syncBottomNav();window.scrollTo({top:0,behavior:'smooth'});},0);}
+    var mainTab=e.target.closest&&e.target.closest('#mainNav .tab');
+    if(mainTab){document.body.classList.remove('menu-open');var nav=document.getElementById('mainNav'),scrim=document.getElementById('menuScrim'),burger=document.getElementById('burgerBtn');
+      if(nav){nav.style.setProperty('transform','translate3d(-105%,0,0)','important');nav.style.setProperty('visibility','hidden','important');nav.style.setProperty('pointer-events','none','important');}
+      if(scrim){scrim.style.setProperty('opacity','0','important');scrim.style.setProperty('visibility','hidden','important');scrim.style.setProperty('pointer-events','none','important');}
+      if(burger){burger.setAttribute('aria-expanded','false');}
+      setTimeout(syncBottomNav,0);
+    }
+  },true);
+  var ids=['staffCount','slipCount','payTotal'];
+  ids.forEach(function(id){var el=document.getElementById(id);if(el&&window.MutationObserver){new MutationObserver(updateMobileDashboard).observe(el,{childList:true,subtree:true,characterData:true});}});
+  window.addEventListener('load',function(){updateMobileDashboard();syncBottomNav();});
+  setTimeout(updateMobileDashboard,600);
+  setTimeout(updateMobileDashboard,1800);
+})();
+</script>
