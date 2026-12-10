@@ -8,6 +8,7 @@ try { document.documentElement.classList.remove('firebase-boot-locked'); } catch
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
 <meta name="theme-color" content="#1769FF"><meta name="description" content="Gestion RH et paie EGC GUINEA — application responsive et installable sur appareils compatibles"><title>GESTION RH &amp; PAIE — V58.11 Alertes RH contrats et période d’essai</title>
 <style id="egc-consolidated-styles">
+/* Consolidated stylesheets: original cascade order preserved. */
 /* Feuille de styles consolidée — section 1 */
 :root{--ink:#292724;--paper:#fffdf8;--line:#aaa49c;--aqua:#b8dddd;--pink:#e9b2c4;--peach:#f3c5b2;--yellow:#eee6b9;--green:#bfe0c5;--lilac:#d9c9e8}
 *{box-sizing:border-box}body{margin:0;background:#e9d8d4;color:var(--ink);font:13px Arial,sans-serif}.app{max-width:1600px;margin:auto;padding:16px 20px}
@@ -2465,7 +2466,6 @@ body{
 @media(prefers-reduced-motion:reduce){.view,.view *{scroll-behavior:auto!important;transition:none!important}}
 
 
-
 /* ==========================================================
    V19 — THÈME CLAIR EXCLUSIF
    Aucun grand aplat sombre : surfaces blanches/pastel,
@@ -2720,7 +2720,6 @@ input:focus,select:focus,textarea:focus{border-color:#2879F5!important;box-shado
 /* Impression et thème clair système : aucun fond sombre ajouté */
 @media(prefers-color-scheme:dark){html,body{color-scheme:light!important;background:#F7FAFF!important;color:#19395D!important}}
 @media print{body{background:#fff!important}}
-
 
 
 /* ==========================================================
@@ -4224,7 +4223,6 @@ tbody tr:nth-child(even){background:#f9fbff!important}tbody tr:hover{background:
 }
 
 
-
 /* V58.1 — Écran de connexion EGC A : couleurs renforcées, fond photo et formulaire à droite */
 #firebaseOverlay.firebase-overlay{
   background:#061b50 url('./egc-login-background.webp') center center/cover no-repeat!important;
@@ -4318,7 +4316,6 @@ tbody tr:nth-child(even){background:#f9fbff!important}tbody tr:hover{background:
 @media(max-width:390px){
   #brandMark.brand-mark{width:64px!important;height:64px!important;flex-basis:64px!important}
 }
-
 
 
 /* V58.2 — Adaptation multi-écrans, tactile et zones de sécurité */
@@ -4425,7 +4422,6 @@ textarea{width:100%;resize:vertical}
 @media(hover:none){button,.tab,a{touch-action:manipulation}}
 
 
-
 /* V58.4 — Correctif global de défilement et stabilité tactile */
 html{
   height:auto!important;min-height:100%!important;width:100%;
@@ -4465,44 +4461,6 @@ main.view,.view.active{
 }
 /* Un panneau de connexion fermé ne doit jamais intercepter les gestes. */
 #firebaseOverlay[hidden]{display:none!important;pointer-events:none!important}
-
-</style>
-
-
-
-
-
-
-
-
-
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Gestion RH">
-<link rel="apple-touch-icon" sizes="180x180" href="./pwa-icon-180.png">
-<meta name="application-name" content="Gestion RH & Paie">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="./pwa-icon-192.png">
-<link rel="apple-touch-icon" href="./pwa-icon-180.png">
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- V58.16 — application du modèle graphique image 1 : bandeau EGC bleu sans cercle -->
-<style id="v5815-image1-dashboard">
 :root{--egc-blue:#0757c9;--egc-navy:#06285f;--egc-cyan:#22b8e8;--egc-gold:#ffc329;--egc-line:#d9e7fa}
 body{background:#f3f7fd!important;color:#17345f!important}
 .app{background:transparent!important}
@@ -4557,10 +4515,6 @@ body{background:#f3f7fd!important;color:#17345f!important}
  .quick-link{min-height:76px!important;padding:9px!important;gap:8px!important}
 }
 @media(max-width:420px){.quick-access-grid{grid-template-columns:1fr!important}.top>.banner:nth-child(2) h1{font-size:19px!important}}
-</style>
-
-
-<style id="v58-17-compact-header">
 /* V58.17 — en-tête compact : plus d'espace utile pour les modules */
 .top{
   display:grid!important;
@@ -4626,10 +4580,6 @@ body{background:#f3f7fd!important;color:#17345f!important}
  .top>.admin-banner #companySwitcher{max-width:100%!important;min-width:0!important;flex:1 1 130px!important}
  .top>.admin-banner .cloud-toolbar{justify-content:flex-start!important;flex:1 1 100%!important}
 }
-</style>
-
-
-<style id="v58-18-sidebar-continu">
 /* V58.18 — panneau latéral bleu continu sur toute la hauteur visible */
 @media (min-width:761px){
   html,body{min-height:100%;}
@@ -4641,10 +4591,6 @@ body{background:#f3f7fd!important;color:#17345f!important}
   body::before{width:190px;}nav#mainNav.tabs{width:190px!important}.app{margin-left:205px!important;}
 }
 @media (max-width:760px){body::before{display:none!important;content:none!important;}}
-</style>
-
-
-<style id="v58-19-mobile-hamburger">
 /* V58.19 — navigation hamburger mobile : remplace le menu inférieur par un tiroir latéral */
 @media (max-width:760px){
   body{padding-bottom:0!important;overflow-x:hidden!important}
@@ -4662,7 +4608,156 @@ body{background:#f3f7fd!important;color:#17345f!important}
   body.menu-open{overflow:hidden!important;touch-action:none!important}
 }
 @media (min-width:761px){.burger,.menu-scrim{display:none!important}}
+@page{size:A4 landscape;margin:12mm}*{box-sizing:border-box}body{font:11px Arial,Helvetica,sans-serif;color:#17365D;margin:0}h1{font-size:17px;margin:0 0 2px}.sub{color:#4a6384;margin-bottom:8px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #9fb3cc;padding:4px 6px;vertical-align:top}th{background:#e8eff9;font-size:10px;text-align:left}td.n,th.n{text-align:right;white-space:nowrap}tfoot td{font-weight:bold;background:#f3f7fc}.note{margin-top:8px;color:#4a6384}.sig{margin-top:34px;display:flex;justify-content:space-between}.sig div{width:40%;border-top:1px solid #333;padding-top:4px;text-align:center}
+/* V58.22 — menu global mobile : un seul tiroir, sans conflit avec les anciens styles */
+@media (max-width:760px){
+  body{overflow-x:hidden!important}
+  .app{margin:0!important;width:100%!important;max-width:100%!important;padding:68px 12px calc(24px + env(safe-area-inset-bottom))!important;box-sizing:border-box!important}
+  #burgerBtn.burger{display:grid!important;place-items:center!important;position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 10px)!important;left:12px!important;right:auto!important;bottom:auto!important;z-index:1305!important;width:44px!important;height:44px!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;background:linear-gradient(145deg,#0865ed,#062b68)!important;border:1px solid rgba(255,255,255,.35)!important;border-radius:12px!important;box-shadow:0 5px 16px rgba(5,35,90,.3)!important}
+  #burgerBtn.burger span{display:block!important;width:22px!important;height:2.5px!important;margin:2.5px 0!important;background:#fff!important;border-radius:3px!important}
+  #menuScrim.menu-scrim{display:block!important;position:fixed!important;inset:0!important;z-index:1290!important;background:rgba(3,16,42,.58)!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .22s ease,visibility .22s ease!important;backdrop-filter:blur(2px)!important}
+  body.menu-open #menuScrim.menu-scrim{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+  nav#mainNav.tabs{position:fixed!important;inset:0 auto 0 0!important;width:min(310px,84vw)!important;height:100vh!important;height:100dvh!important;max-height:100dvh!important;min-height:100dvh!important;display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;justify-content:flex-start!important;gap:5px!important;padding:112px 12px calc(24px + env(safe-area-inset-bottom))!important;margin:0!important;box-sizing:border-box!important;border:0!important;border-right:1px solid rgba(255,255,255,.18)!important;border-radius:0 18px 18px 0!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;background:linear-gradient(180deg,#06265d 0%,#073a83 58%,#05265c 100%)!important;box-shadow:8px 0 28px rgba(0,0,0,.25)!important;transform:translate3d(-105%,0,0)!important;transition:transform .25s ease,visibility .25s ease!important;visibility:hidden!important;pointer-events:none!important;z-index:1300!important}
+  body.menu-open nav#mainNav.tabs{transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important}
+  nav#mainNav.tabs:before{content:"EGC GUINÉE\A Gestion RH & Paie\A V58.22"!important;white-space:pre!important;position:absolute!important;top:18px!important;left:18px!important;width:calc(100% - 52px)!important;height:76px!important;display:block!important;text-align:center!important;padding:0 10px 12px!important;color:#fff!important;font-size:17px!important;font-weight:850!important;line-height:1.45!important;letter-spacing:.2px!important;border-bottom:2px solid #ffc629!important;background:none!important}
+  nav#mainNav .tab{display:flex!important;flex:0 0 auto!important;width:100%!important;min-width:0!important;min-height:48px!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:13px!important;padding:11px 13px!important;border:1px solid transparent!important;border-radius:11px!important;background:transparent!important;color:#f2f7ff!important;text-align:left!important;font-size:13px!important;font-weight:750!important;touch-action:manipulation!important;cursor:pointer!important}
+  nav#mainNav .tab .tab-ico{width:24px!important;min-width:24px!important;font-size:19px!important;text-align:center!important}
+  nav#mainNav .tab.active{background:linear-gradient(100deg,#0876ff,#0756d7)!important;border-color:rgba(255,255,255,.2)!important;color:#fff!important;box-shadow:0 5px 14px rgba(0,0,0,.18)!important}
+  body.menu-open{overflow:hidden!important}
+  /* Ne pas neutraliser .app : le tiroir et ses boutons sont enfants de .app. */
+}
+@media (min-width:761px){#burgerBtn.burger,#menuScrim.menu-scrim{display:none!important}nav#mainNav.tabs{transform:none!important;visibility:visible!important;pointer-events:auto!important}}
+/* V58.5 — Défilement visible et bandeau de contact HABATECH */
+:root{scrollbar-color:#1769ff #e8eff9;scrollbar-width:thin}
+html{min-height:100%;overflow-y:auto!important;scrollbar-gutter:stable}
+body{min-height:100vh;overflow-x:hidden!important;overflow-y:auto!important}
+.app{min-height:100vh;overflow:visible!important}
+/* Barres de défilement visibles sur les navigateurs qui les prennent en charge */
+*{scrollbar-width:thin;scrollbar-color:#397bd0 #eaf0f8}
+*::-webkit-scrollbar{width:11px;height:11px}
+*::-webkit-scrollbar-track{background:#eaf0f8;border-radius:10px}
+*::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#3985e8,#124b9d);border:2px solid #eaf0f8;border-radius:10px;min-height:28px}
+*::-webkit-scrollbar-thumb:hover{background:#0b3d85}
+.tablewrap,.view .tablewrap{overflow-x:auto!important;overflow-y:auto!important;max-width:100%;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#1769ff #eaf0f8}
+.tablewrap::-webkit-scrollbar,.view .tablewrap::-webkit-scrollbar{height:12px;width:10px}
+nav#mainNav.tabs{scrollbar-width:thin!important;scrollbar-color:#8db9f2 #082b65!important}
+nav#mainNav.tabs::-webkit-scrollbar{width:9px;height:9px}
+nav#mainNav.tabs::-webkit-scrollbar-thumb{background:#8db9f2;border:2px solid #082b65;border-radius:9px}
+.firebase-card{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+/* Bandeau défilant : pause au survol, au focus et si l'utilisateur réduit les animations */
+#habatechTicker{position:relative;display:flex;align-items:center;gap:12px;max-width:100%;margin:0 0 14px;padding:10px 12px;overflow:hidden;border:1px solid #b7d0f3;border-left:5px solid #f2c52e;border-radius:13px;background:linear-gradient(100deg,#082d70,#0757b8 55%,#087ca7);color:#fff;box-shadow:0 6px 18px rgba(7,44,105,.12)}
+#habatechTicker .ticker-label{flex:0 0 auto;padding:5px 9px;border-radius:8px;background:#f2c52e;color:#102e61;font-size:11px;font-weight:900;letter-spacing:.5px}
+#habatechTicker .ticker-window{min-width:0;flex:1;overflow:hidden;white-space:nowrap}
+#habatechTicker .ticker-track{display:inline-flex;align-items:center;gap:34px;min-width:max-content;animation:egcTickerMove 28s linear infinite;font-size:13px;font-weight:700;letter-spacing:.15px}
+#habatechTicker:hover .ticker-track,#habatechTicker:focus-within .ticker-track{animation-play-state:paused}
+#habatechTicker a{color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:900}
+#habatechTicker .ticker-dot{color:#ffd84d}
+@keyframes egcTickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:760px){#habatechTicker{margin:0 0 10px;padding:9px 10px;border-radius:11px}#habatechTicker .ticker-label{font-size:10px;padding:5px 7px}#habatechTicker .ticker-track{font-size:12px;animation-duration:24s}*::-webkit-scrollbar{width:8px;height:9px}}
+@media(prefers-reduced-motion:reduce){#habatechTicker .ticker-track{animation:none!important;transform:none!important;white-space:normal;min-width:0;flex-wrap:wrap}#habatechTicker .ticker-window{overflow:visible;white-space:normal}}
+
+/* V58.6 — placer la barre de défilement principale à gauche sans inverser le contenu */
+html{direction:rtl!important;scrollbar-gutter:stable;}
+body{direction:ltr!important;text-align:initial;}
+/* Les zones de lecture conservent le sens gauche-vers-droite */
+#app,.app,main,.main,.content,.view,.modal,.dialog,.firebase-overlay,.firebase-card{direction:ltr;}
+html{scrollbar-width:auto;scrollbar-color:#1769d2 #e7eef8;}
+html::-webkit-scrollbar{width:12px;}
+html::-webkit-scrollbar-track{background:#e7eef8;}
+html::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#3985e8,#124b9d);border:2px solid #e7eef8;border-radius:12px;}
+@media(max-width:760px){html{scrollbar-width:thin;}html::-webkit-scrollbar{width:8px;}}
+/* V58.12 — Écran de connexion fixe : aucune barre de défilement visible.
+   Les contenus internes restent accessibles au tactile/clavier si l'écran est très petit. */
+html:has(#firebaseOverlay:not([hidden])),
+body:has(#firebaseOverlay:not([hidden])){
+  height:100%!important;min-height:0!important;overflow:hidden!important;
+  scrollbar-width:none!important;scrollbar-gutter:auto!important;
+}
+html:has(#firebaseOverlay:not([hidden]))::-webkit-scrollbar,
+body:has(#firebaseOverlay:not([hidden]))::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+#firebaseOverlay:not([hidden]){
+  position:fixed!important;inset:0!important;height:100vh!important;height:100dvh!important;
+  min-height:0!important;max-height:100dvh!important;overflow:hidden!important;
+  overscroll-behavior:none!important;
+}
+#firebaseOverlay:not([hidden]) .firebase-card{
+  max-height:calc(100dvh - 32px)!important;overflow-y:auto!important;
+  scrollbar-width:none!important;overscroll-behavior:contain!important;
+}
+#firebaseOverlay:not([hidden]) .firebase-card::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+
+
+/* V58.13 — Refonte équilibrée du tableau de bord EGC */
+:root{--egc-navy:#082b63;--egc-blue:#1267cf;--egc-line:#dce6f2;--egc-bg:#f4f7fc;--egc-text:#18365d}
+body{background:var(--egc-bg)!important;color:var(--egc-text)!important}
+.app{max-width:none!important;width:auto!important;margin:0 0 0 226px!important;padding:22px 26px 28px!important}
+nav#mainNav.tabs{
+ position:fixed!important;z-index:1000!important;left:0!important;top:0!important;bottom:0!important;
+ width:210px!important;height:100vh!important;height:100dvh!important;box-sizing:border-box!important;
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;
+ gap:7px!important;margin:0!important;padding:22px 13px!important;border:0!important;border-radius:0!important;
+ overflow-x:hidden!important;overflow-y:auto!important;background:linear-gradient(180deg,#08285e 0%,#0b397c 100%)!important;
+ box-shadow:8px 0 24px rgba(10,35,75,.12)!important;scrollbar-width:thin!important;scrollbar-color:#477dbd #08285e!important
+}
+nav#mainNav .tab{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;
+ width:100%!important;min-height:46px!important;padding:11px 12px!important;border:1px solid transparent!important;
+ border-radius:10px!important;background:transparent!important;color:#e9f2ff!important;text-align:left!important;
+ white-space:normal!important;font-size:11px!important;font-weight:750!important;letter-spacing:.25px!important;box-shadow:none!important}
+nav#mainNav .tab .tab-ico{width:23px!important;flex:0 0 23px!important;text-align:center!important;font-size:17px!important}
+nav#mainNav .tab.active{background:linear-gradient(100deg,#1976e8,#0e58b6)!important;border-color:rgba(255,255,255,.18)!important;color:#fff!important;box-shadow:0 5px 14px rgba(0,0,0,.16)!important}
+nav#mainNav .tab:hover{background:rgba(255,255,255,.11)!important;color:#fff!important}
+.app>.top{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto!important;gap:14px!important;margin-bottom:15px!important}
+.app>.top .banner{min-height:72px!important;border:1px solid var(--egc-line)!important;border-radius:14px!important;box-shadow:0 4px 14px rgba(22,58,105,.05)!important}
+#habatechTicker{margin-bottom:16px!important}
+#dashboard{width:100%!important;max-width:none!important}
+#dashboard .quick-access{padding:0!important;margin:0 0 16px!important;border:1px solid var(--egc-line)!important;border-radius:16px!important;background:#fff!important;box-shadow:0 7px 22px rgba(20,55,100,.07)!important}
+#dashboard .quick-access-head{min-height:66px!important;padding:15px 20px!important;background:linear-gradient(105deg,#082b63,#1267cf)!important}
+#dashboard .quick-access-title{font-size:16px!important;letter-spacing:.8px!important;color:#fff!important}
+#dashboard .quick-access-note{font-size:11px!important;color:#dceaff!important}
+#dashboard .quick-access-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important;padding:14px 16px 16px!important}
+#dashboard .quick-link{min-height:76px!important;padding:13px!important;border:1px solid #dbe6f3!important;border-radius:13px!important;background:#fff!important;box-shadow:0 3px 10px rgba(20,55,100,.05)!important}
+#dashboard .quick-link b{display:block!important;color:#193b68!important;font-size:12px!important;line-height:1.35!important}
+#dashboard .quick-link small{display:block!important;margin-top:4px!important;color:#74869c!important;font-size:10px!important;line-height:1.35!important}
+#dashboard .layout{grid-template-columns:minmax(0,1.15fr) minmax(0,1.15fr) minmax(230px,.8fr)!important;gap:16px!important;align-items:start!important}
+#dashboard .panel{border:1px solid var(--egc-line)!important;border-radius:14px!important;background:#fff!important;box-shadow:0 5px 18px rgba(20,55,100,.055)!important}
+#dashboard .pt{padding:13px 15px!important;font-size:10px!important;letter-spacing:.8px!important}
+#dashboard .pad{padding:15px!important}
+#dashboard .rightcol .panel{margin-bottom:13px!important}
+#dashboard .task{padding:13px 15px!important;border-bottom:1px solid #edf1f7!important;font-size:11px!important}
+#dashboard .task:last-child{border-bottom:0!important}
+#dashboard .bottom{gap:16px!important;margin-top:16px!important}
+.app>p.hint{font-size:10px!important;color:#8a99ac!important}
+@media(max-width:1100px) and (min-width:761px){.app{margin-left:205px!important;padding:18px!important}nav#mainNav.tabs{width:190px!important}.app>.top{grid-template-columns:1fr 1fr!important}#dashboard .quick-access-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#dashboard .layout{grid-template-columns:1fr 1fr!important}#dashboard .rightcol{grid-column:1/-1!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:14px!important}}
+@media(max-width:760px){.app{margin:0!important;width:100%!important;padding:12px 12px calc(100px + env(safe-area-inset-bottom))!important}nav#mainNav.tabs{position:fixed!important;left:12px!important;right:12px!important;top:auto!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;width:auto!important;height:auto!important;max-height:64px!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:5px!important;padding:7px!important;border-radius:15px!important;overflow-x:auto!important;overflow-y:hidden!important;box-shadow:0 8px 24px rgba(5,35,80,.25)!important}nav#mainNav .tab{flex:0 0 auto!important;width:auto!important;min-width:58px!important;min-height:46px!important;flex-direction:column!important;justify-content:center!important;gap:2px!important;padding:5px 8px!important;font-size:8px!important}nav#mainNav .tab .tab-ico{font-size:16px!important;width:auto!important}#dashboard .quick-access-grid{grid-template-columns:1fr 1fr!important;padding:10px!important;gap:8px!important}#dashboard .quick-link{min-height:70px!important;padding:9px!important}#dashboard .layout{grid-template-columns:1fr!important}#dashboard .rightcol{display:grid!important;grid-template-columns:1fr!important}#dashboard .quick-access-head{padding:12px 14px!important;min-height:58px!important}.app>.top{grid-template-columns:1fr 1fr!important}}
+@media(max-width:420px){#dashboard .quick-access-grid{grid-template-columns:1fr!important}.app>.top{grid-template-columns:1fr!important}}
+/* V58.16 — bandeau épuré inspiré de la maquette 1 : aucun cercle ni libellé parasite */
+.top > .banner:nth-child(2){position:relative!important;overflow:hidden!important;box-sizing:border-box!important;
+  padding:20px 24px!important;min-height:112px!important;border-radius:18px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important}
+.top > .banner:nth-child(2)::before,.top > .banner:nth-child(2)::after{content:none!important;display:none!important}
+.top > .banner:nth-child(2) h1{position:relative!important;z-index:1!important;margin:0 0 7px!important;line-height:1.18!important;text-align:center!important}
+.top > .banner:nth-child(2) .subtitle{position:relative!important;z-index:1!important;margin:0!important;line-height:1.4!important;text-align:center!important}
+@media(max-width:760px){.top > .banner:nth-child(2){min-height:104px!important;padding:16px 14px!important}}
+.audit-panel{margin-top:16px}.audit-panel .pt{background:linear-gradient(110deg,#082e70,#1769d2);color:#fff}
+.audit-panel .stat strong{font-size:clamp(15px,2vw,21px)}#auditRows td{font-size:12px;vertical-align:top}
+#auditRows tr:nth-child(even){background:#f5f8fd}
+@media(max-width:700px){.audit-panel .tablewrap{overflow-x:auto}.audit-panel table{min-width:680px}}
 </style>
+
+
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Gestion RH">
+<link rel="apple-touch-icon" sizes="180x180" href="./pwa-icon-180.png">
+<meta name="application-name" content="Gestion RH & Paie">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./pwa-icon-192.png">
+<link rel="apple-touch-icon" href="./pwa-icon-180.png">
+
+
+<!-- V58.16 — application du modèle graphique image 1 : bandeau EGC bleu sans cercle -->
+
 
 </head><body><div id="firebaseBootNotice">Vérification de votre session sécurisée…<br>Patientez pendant la connexion à Firebase. Si cet écran reste affiché, vérifiez votre connexion Internet.</div><div class="app">
 <button type="button" class="burger no-print" id="burgerBtn" aria-label="Menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button><div class="menu-scrim no-print" id="menuScrim"></div><header class="top">
@@ -4861,7 +4956,14 @@ body{background:#f3f7fd!important;color:#17345f!important}
 <section class="panel audit-panel"><div class="pt">JOURNAL DE TRAÇABILITÉ</div><div class="pad"><div class="cards"><div class="stat"><small>ÉVÉNEMENTS ENREGISTRÉS</small><strong id="auditCount">0</strong></div><div class="stat"><small>DERNIÈRE ACTIVITÉ</small><strong id="auditLast">—</strong></div></div><p class="hint">Historique local des opérations de l’application sur cet appareil. Pour l’instant, ce journal n’est pas synchronisé entre appareils.</p><div class="actions"><button type="button" class="primary" onclick="egcExportAudit()">Exporter le journal CSV</button><button type="button" onclick="egcRefreshAudit()">Actualiser</button></div><div class="tablewrap"><table><thead><tr><th>DATE / HEURE</th><th>UTILISATEUR</th><th>MODULE</th><th>ÉVÉNEMENT</th><th>ENTREPRISE</th></tr></thead><tbody id="auditRows"><tr><td colspan="5">Aucun événement enregistré.</td></tr></tbody></table></div></div></section></main>
 <main id="slip" class="view"><div class="view-backbar no-print"><button type="button" class="view-back" onclick="goBack()"><span aria-hidden="true">←</span> Retour</button><span class="view-back-caption">PAGE PRÉCÉDENTE</span></div><section class="panel"><div class="pt aqua">BULLETIN DE PAIE — APERÇU</div><div class="pad" id="slipContent">Sélectionnez un bulletin depuis le module Paie.</div><div class="pad no-print"><button class="primary" onclick="window.print()">Imprimer / Enregistrer en PDF</button><button onclick="show('payroll')">Retour à la paie</button></div></section></main>
 
-<nav class="tabs" id="mainNav"><button class="tab active" data-view="dashboard"><span class="tab-ico" aria-hidden="true">🏠</span><span>TABLEAU DE BORD</span></button><button class="tab" data-view="employees"><span class="tab-ico" aria-hidden="true">👥</span><span>PERSONNEL</span></button><button class="tab" data-view="payroll"><span class="tab-ico" aria-hidden="true">💰</span><span>PAIE</span></button><button class="tab" data-view="attendance"><span class="tab-ico" aria-hidden="true">🕒</span><span>PRÉSENCES</span></button><button class="tab" data-view="leave"><span class="tab-ico" aria-hidden="true">🌴</span><span>CONGÉS</span></button><button class="tab" data-view="reports"><span class="tab-ico" aria-hidden="true">📊</span><span>RAPPORTS</span></button><button class="tab" data-view="treasury"><span class="tab-ico" aria-hidden="true">🏦</span><span>CAISSE &amp; BANQUE</span></button><button class="tab" data-view="company"><span class="tab-ico" aria-hidden="true">🏢</span><span>ENTREPRISE</span></button><button class="tab" data-view="users"><span class="tab-ico" aria-hidden="true">🔑</span><span>UTILISATEURS</span></button></nav><p class="hint v6-footnote">Version multi-entreprises • Connexion Firebase facultative • Synchronisation cloud après configuration et connexion.</p>
+<nav class="tabs" id="mainNav">
+<div class="mobile-nav-head" aria-label="En-tête du menu">
+  <div class="mobile-nav-brand">
+    <span class="mobile-nav-logo" aria-hidden="true">EGC</span>
+    <span class="mobile-nav-brand-text"><strong>EGC GUINÉE</strong><small>Gestion RH &amp; Paie</small><em>V58.25</em></span>
+  </div>
+  <button type="button" class="mobile-nav-close" aria-label="Fermer le menu">×</button>
+</div><button class="tab active" data-view="dashboard"><span class="tab-ico" aria-hidden="true">🏠</span><span>TABLEAU DE BORD</span></button><button class="tab" data-view="employees"><span class="tab-ico" aria-hidden="true">👥</span><span>PERSONNEL</span></button><button class="tab" data-view="payroll"><span class="tab-ico" aria-hidden="true">💰</span><span>PAIE</span></button><button class="tab" data-view="attendance"><span class="tab-ico" aria-hidden="true">🕒</span><span>PRÉSENCES</span></button><button class="tab" data-view="leave"><span class="tab-ico" aria-hidden="true">🌴</span><span>CONGÉS</span></button><button class="tab" data-view="reports"><span class="tab-ico" aria-hidden="true">📊</span><span>RAPPORTS</span></button><button class="tab" data-view="treasury"><span class="tab-ico" aria-hidden="true">🏦</span><span>CAISSE &amp; BANQUE</span></button><button class="tab" data-view="company"><span class="tab-ico" aria-hidden="true">🏢</span><span>ENTREPRISE</span></button><button class="tab" data-view="users"><span class="tab-ico" aria-hidden="true">🔑</span><span>UTILISATEURS</span></button></nav><p class="hint v6-footnote">Version multi-entreprises • Connexion Firebase facultative • Synchronisation cloud après configuration et connexion.</p>
 <p class="hint">Version locale de démonstration : les données sont conservées dans le navigateur de cet appareil. Elles ne sont pas synchronisées entre appareils et ne sont pas encore protégées par une authentification serveur. Faites régulièrement un export CSV.</p>
 </div>
 <script>
@@ -5218,54 +5320,21 @@ function absInfo(x,p){p=p||curPeriod();const r=payRules();const base=Number(x.sa
  const on=r.absence||r.unpaid;return {days:on?set.size:A.size,amount:on?Math.min(base,Math.round(base/r.divisor*set.size)):0};}
 function netOf(x,p){return payCalc(x,p).net;}
 /* V58.10 — Récapitulatif de paie imprimable (PDF via l'impression) */
-function printRecap(){const p=curPeriod();const act=staff.filter(x=>x.status==='Actif');if(!act.length){alert('Aucun employé actif.');return;}const nf=v=>new Intl.NumberFormat('fr-FR').format(Number(v)||0);const T={base:0,bonus:0,deduction:0,absence:0,loan:0,cnss:0,rts:0,net:0,cnssEr:0};const body=act.map(x=>{const c=payCalc(x,p);for(const k of Object.keys(T))T[k]+=Number(c[k])||0;return `<tr><td>${esc(x.id)}</td><td>${esc(x.name)}</td><td>${esc(x.role||'')}</td><td class="n">${nf(c.base)}</td><td class="n">${nf(c.bonus)}</td><td class="n">${nf(c.deduction)}</td><td class="n">${nf(c.absence)}</td><td class="n">${nf(c.loan)}</td><td class="n">${nf(c.cnss)}</td><td class="n">${nf(c.rts)}</td><td class="n"><b>${nf(c.net)}</b></td></tr>`}).join('');const lab=new Date(p+'-01T12:00:00').toLocaleDateString('fr-FR',{month:'long',year:'numeric'});const co=esc((companyProfile&&companyProfile.name)||'Entreprise');const html=`<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Récapitulatif de paie ${esc(p)}</title><style>@page{size:A4 landscape;margin:12mm}*{box-sizing:border-box}body{font:11px Arial,Helvetica,sans-serif;color:#17365D;margin:0}h1{font-size:17px;margin:0 0 2px}.sub{color:#4a6384;margin-bottom:8px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #9fb3cc;padding:4px 6px;vertical-align:top}th{background:#e8eff9;font-size:10px;text-align:left}td.n,th.n{text-align:right;white-space:nowrap}tfoot td{font-weight:bold;background:#f3f7fc}.note{margin-top:8px;color:#4a6384}.sig{margin-top:34px;display:flex;justify-content:space-between}.sig div{width:40%;border-top:1px solid #333;padding-top:4px;text-align:center}</style></head><body><h1>Récapitulatif de paie — ${co}</h1><div class="sub">Période : ${esc(lab)}${isClosed(p)?' — période clôturée':''} · Édité le ${esc(new Date().toLocaleDateString('fr-FR'))} · Montants en GNF</div><table><thead><tr><th>Matricule</th><th>Employé</th><th>Poste</th><th class="n">Base</th><th class="n">Primes</th><th class="n">Retenues</th><th class="n">Absences</th><th class="n">Prêt / avance</th><th class="n">CNSS</th><th class="n">RTS</th><th class="n">Net à payer</th></tr></thead><tbody>${body}</tbody><tfoot><tr><td colspan="3">TOTAL (${act.length} employé(s))</td><td class="n">${nf(T.base)}</td><td class="n">${nf(T.bonus)}</td><td class="n">${nf(T.deduction)}</td><td class="n">${nf(T.absence)}</td><td class="n">${nf(T.loan)}</td><td class="n">${nf(T.cnss)}</td><td class="n">${nf(T.rts)}</td><td class="n">${nf(T.net)}</td></tr></tfoot></table>${T.cnssEr?`<div class="note">Part patronale CNSS à la charge de l’employeur (non déduite du net) : ${nf(T.cnssEr)} GNF</div>`:''}<div class="sig"><div>Établi par</div><div>Visa de la direction</div></div>
-<style id="v58-21-menu-global-css">
-/* V58.21 — menu global mobile : un seul tiroir, sans conflit avec les anciens styles */
+function printRecap(){const p=curPeriod();const act=staff.filter(x=>x.status==='Actif');if(!act.length){alert('Aucun employé actif.');return;}const nf=v=>new Intl.NumberFormat('fr-FR').format(Number(v)||0);const T={base:0,bonus:0,deduction:0,absence:0,loan:0,cnss:0,rts:0,net:0,cnssEr:0};const body=act.map(x=>{const c=payCalc(x,p);for(const k of Object.keys(T))T[k]+=Number(c[k])||0;return `<tr><td>${esc(x.id)}</td><td>${esc(x.name)}</td><td>${esc(x.role||'')}</td><td class="n">${nf(c.base)}</td><td class="n">${nf(c.bonus)}</td><td class="n">${nf(c.deduction)}</td><td class="n">${nf(c.absence)}</td><td class="n">${nf(c.loan)}</td><td class="n">${nf(c.cnss)}</td><td class="n">${nf(c.rts)}</td><td class="n"><b>${nf(c.net)}</b></td></tr>`}).join('');const lab=new Date(p+'-01T12:00:00').toLocaleDateString('fr-FR',{month:'long',year:'numeric'});const co=esc((companyProfile&&companyProfile.name)||'Entreprise');const html=`<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Récapitulatif de paie ${esc(p)}</title>
+
+</head><body><h1>Récapitulatif de paie — ${co}</h1><div class="sub">Période : ${esc(lab)}${isClosed(p)?' — période clôturée':''} · Édité le ${esc(new Date().toLocaleDateString('fr-FR'))} · Montants en GNF</div><table><thead><tr><th>Matricule</th><th>Employé</th><th>Poste</th><th class="n">Base</th><th class="n">Primes</th><th class="n">Retenues</th><th class="n">Absences</th><th class="n">Prêt / avance</th><th class="n">CNSS</th><th class="n">RTS</th><th class="n">Net à payer</th></tr></thead><tbody>${body}</tbody><tfoot><tr><td colspan="3">TOTAL (${act.length} employé(s))</td><td class="n">${nf(T.base)}</td><td class="n">${nf(T.bonus)}</td><td class="n">${nf(T.deduction)}</td><td class="n">${nf(T.absence)}</td><td class="n">${nf(T.loan)}</td><td class="n">${nf(T.cnss)}</td><td class="n">${nf(T.rts)}</td><td class="n">${nf(T.net)}</td></tr></tfoot></table>${T.cnssEr?`<div class="note">Part patronale CNSS à la charge de l’employeur (non déduite du net) : ${nf(T.cnssEr)} GNF</div>`:''}<div class="sig"><div>Établi par</div><div>Visa de la direction</div></div>
+
+<style id="v58-24-menu-final-fix">
 @media (max-width:760px){
-  body{overflow-x:hidden!important}
-  .app{margin:0!important;width:100%!important;max-width:100%!important;padding:68px 12px calc(24px + env(safe-area-inset-bottom))!important;box-sizing:border-box!important}
-  #burgerBtn.burger{display:grid!important;place-items:center!important;position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 10px)!important;left:12px!important;right:auto!important;bottom:auto!important;z-index:1305!important;width:44px!important;height:44px!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;background:linear-gradient(145deg,#0865ed,#062b68)!important;border:1px solid rgba(255,255,255,.35)!important;border-radius:12px!important;box-shadow:0 5px 16px rgba(5,35,90,.3)!important}
-  #burgerBtn.burger span{display:block!important;width:22px!important;height:2.5px!important;margin:2.5px 0!important;background:#fff!important;border-radius:3px!important}
-  #menuScrim.menu-scrim{display:block!important;position:fixed!important;inset:0!important;z-index:1290!important;background:rgba(3,16,42,.58)!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .22s ease,visibility .22s ease!important;backdrop-filter:blur(2px)!important}
-  body.menu-open #menuScrim.menu-scrim{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
-  nav#mainNav.tabs{position:fixed!important;inset:0 auto 0 0!important;width:min(310px,84vw)!important;height:100vh!important;height:100dvh!important;max-height:100dvh!important;min-height:100dvh!important;display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;justify-content:flex-start!important;gap:5px!important;padding:112px 12px calc(24px + env(safe-area-inset-bottom))!important;margin:0!important;box-sizing:border-box!important;border:0!important;border-right:1px solid rgba(255,255,255,.18)!important;border-radius:0 18px 18px 0!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;background:linear-gradient(180deg,#06265d 0%,#073a83 58%,#05265c 100%)!important;box-shadow:8px 0 28px rgba(0,0,0,.25)!important;transform:translate3d(-105%,0,0)!important;transition:transform .25s ease,visibility .25s ease!important;visibility:hidden!important;pointer-events:none!important;z-index:1300!important}
-  body.menu-open nav#mainNav.tabs{transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important}
-  nav#mainNav.tabs:before{content:"EGC GUINÉE\A Gestion RH & Paie\A V58.21"!important;white-space:pre!important;position:absolute!important;top:18px!important;left:18px!important;width:calc(100% - 52px)!important;height:76px!important;display:block!important;text-align:center!important;padding:0 10px 12px!important;color:#fff!important;font-size:17px!important;font-weight:850!important;line-height:1.45!important;letter-spacing:.2px!important;border-bottom:2px solid #ffc629!important;background:none!important}
-  nav#mainNav .tab{display:flex!important;flex:0 0 auto!important;width:100%!important;min-width:0!important;min-height:48px!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:13px!important;padding:11px 13px!important;border:1px solid transparent!important;border-radius:11px!important;background:transparent!important;color:#f2f7ff!important;text-align:left!important;font-size:13px!important;font-weight:750!important;touch-action:manipulation!important;cursor:pointer!important}
-  nav#mainNav .tab .tab-ico{width:24px!important;min-width:24px!important;font-size:19px!important;text-align:center!important}
-  nav#mainNav .tab.active{background:linear-gradient(100deg,#0876ff,#0756d7)!important;border-color:rgba(255,255,255,.2)!important;color:#fff!important;box-shadow:0 5px 14px rgba(0,0,0,.18)!important}
-  body.menu-open{overflow:hidden!important}
-  /* Ne pas neutraliser .app : le tiroir et ses boutons sont enfants de .app. */
+ #burgerBtn.burger{display:grid!important;position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 10px)!important;left:12px!important;right:auto!important;z-index:1403!important;pointer-events:auto!important;touch-action:manipulation!important}
+ #menuScrim.menu-scrim{display:block!important;position:fixed!important;inset:0!important;z-index:1400!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+ body.menu-open #menuScrim.menu-scrim{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+ nav#mainNav.tabs{position:fixed!important;inset:0 auto 0 0!important;width:min(310px,84vw)!important;height:100vh!important;height:100dvh!important;max-height:100dvh!important;z-index:1402!important;display:flex!important;flex-direction:column!important;overflow-y:auto!important;overflow-x:hidden!important;transform:translate3d(-105%,0,0)!important;visibility:hidden!important;pointer-events:none!important;transition:transform .25s ease,visibility .25s ease!important;direction:ltr!important}
+ body.menu-open nav#mainNav.tabs{transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important}
+ body.menu-open{overflow:hidden!important}
 }
-@media (min-width:761px){#burgerBtn.burger,#menuScrim.menu-scrim{display:none!important}nav#mainNav.tabs{transform:none!important;visibility:visible!important;pointer-events:auto!important}}
 </style>
-<script id="v58-21-menu-global-controller">
-(function(){
- 'use strict';
- function init(){
-  var btn=document.getElementById('burgerBtn'),scrim=document.getElementById('menuScrim'),nav=document.getElementById('mainNav');
-  if(!btn||!scrim||!nav||btn.dataset.menuController==='v58.21')return;
-  btn.dataset.menuController='v58.21';
-  btn.setAttribute('aria-controls','mainNav');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Ouvrir le menu');
-  nav.setAttribute('aria-label','Navigation principale');
-  function mobile(){return window.matchMedia('(max-width:760px)').matches;}
-  function close(){document.body.classList.remove('menu-open');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Ouvrir le menu');}
-  function open(){if(!mobile())return;document.body.classList.add('menu-open');btn.setAttribute('aria-expanded','true');btn.setAttribute('aria-label','Fermer le menu');}
-  function toggle(){if(document.body.classList.contains('menu-open'))close();else open();}
-  btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();toggle();});
-  scrim.addEventListener('click',close);
-  nav.addEventListener('click',function(e){var item=e.target.closest&&e.target.closest('.tab[data-view]');if(item)close();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('menu-open')){close();btn.focus();}});
-  window.addEventListener('resize',function(){if(!mobile())close();});
-  window.addEventListener('orientationchange',function(){window.setTimeout(function(){if(!mobile())close();},100);});
-  var overlay=document.getElementById('firebaseOverlay');
-  function sync(){var blocked=overlay&&(!overlay.hidden||overlay.classList.contains('show'));btn.style.visibility=blocked?'hidden':'';if(blocked)close();}
-  if(overlay&&window.MutationObserver)new MutationObserver(sync).observe(overlay,{attributes:true,attributeFilter:['hidden','class','style']});
-  sync();close();
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
-})();
-</script>
+
 </body></html>`;const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);const d=f.contentWindow.document;d.open();d.write(html);d.close();setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print();}catch(_){alert('Impression impossible sur cet appareil.');}setTimeout(()=>f.remove(),60000);},300);}
 function setPayRules(){companyProfile={...companyProfile,payRules:{absence:payAbsOn.checked,unpaid:payUnpaidOn.checked,divisor:Math.min(31,Math.max(20,Math.round(Number(payDivisor.value))||26)),cnssOn:payCnssOn.checked,cnssEmp:payCnssEmp.value,cnssEr:payCnssEr.value,cnssFloor:payCnssFloor.value,cnssCap:payCnssCap.value,rtsOn:payRtsOn.checked,rts:payRtsTable.value}};activeCompany.profile=companyProfile;save();renderPayroll();refresh();}
 function closePeriod(){const p=curPeriod();if(isClosed(p))return;if(!confirm('Clôturer la période '+p+' ?\n\nSalaires, absences, prêts, CNSS et RTS seront figés pour tous les employés. Les primes et retenues ne pourront plus être modifiées tant que la période n’est pas rouverte.'))return;staff.forEach(x=>{const c=liveCalc(x,p,getExtra(x.id,p));extras[x.id]=extras[x.id]||{periods:{},loans:[]};extras[x.id].periods=extras[x.id].periods||{};const row=extras[x.id].periods[p]=extras[x.id].periods[p]||{bonus:0,deduction:0};row.snap={salary:c.base,absence:c.absence,absDays:c.absDays,loan:c.loan,cnss:c.cnss,cnssEr:c.cnssEr,rts:c.rts};});companyProfile={...companyProfile,closedPeriods:{...(companyProfile.closedPeriods||{}),[p]:true}};activeCompany.profile=companyProfile;save();renderPayroll();refresh();}
@@ -5554,7 +5623,8 @@ try{const config=stored?JSON.parse(stored):DEFAULT_FIREBASE_CONFIG;byId('firebas
 })();
 </script>
 
-<script>function toggleBody(c,b){var o=document.body.classList.toggle(c);b.textContent=b.textContent.replace(/[▾▴]/,o?'▴':'▾').replace(/^Afficher plus/,o?'Afficher moins':'Afficher plus').replace(/^Afficher moins/,o?'Afficher moins':'Afficher plus');}</script><script>/* Ancien contrôleur hamburger retiré : contrôleur unique V58.21 en fin de document. */</script><script>
+<script>function toggleBody(c,b){var o=document.body.classList.toggle(c);b.textContent=b.textContent.replace(/[▾▴]/,o?'▴':'▾').replace(/^Afficher plus/,o?'Afficher moins':'Afficher plus').replace(/^Afficher moins/,o?'Afficher moins':'Afficher plus');}</script>
+<script>
 (function(){
 const fm=n=>(Number(n)||0).toLocaleString('fr-FR')+' GNF';
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -5619,48 +5689,7 @@ window.renderTreasury=function(soft){load();if(!soft){fillSelects();if(!$('trDat
 const _show=show;show=function(id,h){_show(id,h);if(id==='treasury')renderTreasury()};
 })();
 </script>
-<style id="egc-v58-5-scrollbar-ticker">
-/* V58.5 — Défilement visible et bandeau de contact HABATECH */
-:root{scrollbar-color:#1769ff #e8eff9;scrollbar-width:thin}
-html{min-height:100%;overflow-y:auto!important;scrollbar-gutter:stable}
-body{min-height:100vh;overflow-x:hidden!important;overflow-y:auto!important}
-.app{min-height:100vh;overflow:visible!important}
-/* Barres de défilement visibles sur les navigateurs qui les prennent en charge */
-*{scrollbar-width:thin;scrollbar-color:#397bd0 #eaf0f8}
-*::-webkit-scrollbar{width:11px;height:11px}
-*::-webkit-scrollbar-track{background:#eaf0f8;border-radius:10px}
-*::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#3985e8,#124b9d);border:2px solid #eaf0f8;border-radius:10px;min-height:28px}
-*::-webkit-scrollbar-thumb:hover{background:#0b3d85}
-.tablewrap,.view .tablewrap{overflow-x:auto!important;overflow-y:auto!important;max-width:100%;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#1769ff #eaf0f8}
-.tablewrap::-webkit-scrollbar,.view .tablewrap::-webkit-scrollbar{height:12px;width:10px}
-nav#mainNav.tabs{scrollbar-width:thin!important;scrollbar-color:#8db9f2 #082b65!important}
-nav#mainNav.tabs::-webkit-scrollbar{width:9px;height:9px}
-nav#mainNav.tabs::-webkit-scrollbar-thumb{background:#8db9f2;border:2px solid #082b65;border-radius:9px}
-.firebase-card{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
-/* Bandeau défilant : pause au survol, au focus et si l'utilisateur réduit les animations */
-#habatechTicker{position:relative;display:flex;align-items:center;gap:12px;max-width:100%;margin:0 0 14px;padding:10px 12px;overflow:hidden;border:1px solid #b7d0f3;border-left:5px solid #f2c52e;border-radius:13px;background:linear-gradient(100deg,#082d70,#0757b8 55%,#087ca7);color:#fff;box-shadow:0 6px 18px rgba(7,44,105,.12)}
-#habatechTicker .ticker-label{flex:0 0 auto;padding:5px 9px;border-radius:8px;background:#f2c52e;color:#102e61;font-size:11px;font-weight:900;letter-spacing:.5px}
-#habatechTicker .ticker-window{min-width:0;flex:1;overflow:hidden;white-space:nowrap}
-#habatechTicker .ticker-track{display:inline-flex;align-items:center;gap:34px;min-width:max-content;animation:egcTickerMove 28s linear infinite;font-size:13px;font-weight:700;letter-spacing:.15px}
-#habatechTicker:hover .ticker-track,#habatechTicker:focus-within .ticker-track{animation-play-state:paused}
-#habatechTicker a{color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:900}
-#habatechTicker .ticker-dot{color:#ffd84d}
-@keyframes egcTickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media(max-width:760px){#habatechTicker{margin:0 0 10px;padding:9px 10px;border-radius:11px}#habatechTicker .ticker-label{font-size:10px;padding:5px 7px}#habatechTicker .ticker-track{font-size:12px;animation-duration:24s}*::-webkit-scrollbar{width:8px;height:9px}}
-@media(prefers-reduced-motion:reduce){#habatechTicker .ticker-track{animation:none!important;transform:none!important;white-space:normal;min-width:0;flex-wrap:wrap}#habatechTicker .ticker-window{overflow:visible;white-space:normal}}
 
-/* V58.6 — placer la barre de défilement principale à gauche sans inverser le contenu */
-html{direction:rtl!important;scrollbar-gutter:stable;}
-body{direction:ltr!important;text-align:initial;}
-/* Les zones de lecture conservent le sens gauche-vers-droite */
-#app,.app,main,.main,.content,.view,.modal,.dialog,.firebase-overlay,.firebase-card{direction:ltr;}
-html{scrollbar-width:auto;scrollbar-color:#1769d2 #e7eef8;}
-html::-webkit-scrollbar{width:12px;}
-html::-webkit-scrollbar-track{background:#e7eef8;}
-html::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#3985e8,#124b9d);border:2px solid #e7eef8;border-radius:12px;}
-@media(max-width:760px){html{scrollbar-width:thin;}html::-webkit-scrollbar{width:8px;}}
-
-</style>
 <script id="egc-v58-5-habatech-ticker">
 (function(){
   function addHabatechTicker(){
@@ -5681,92 +5710,6 @@ html::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#3985e8,#124b9d)
 </script>
 
 
-<style id="egc-v58-12-login-no-scrollbar">
-/* V58.12 — Écran de connexion fixe : aucune barre de défilement visible.
-   Les contenus internes restent accessibles au tactile/clavier si l'écran est très petit. */
-html:has(#firebaseOverlay:not([hidden])),
-body:has(#firebaseOverlay:not([hidden])){
-  height:100%!important;min-height:0!important;overflow:hidden!important;
-  scrollbar-width:none!important;scrollbar-gutter:auto!important;
-}
-html:has(#firebaseOverlay:not([hidden]))::-webkit-scrollbar,
-body:has(#firebaseOverlay:not([hidden]))::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
-#firebaseOverlay:not([hidden]){
-  position:fixed!important;inset:0!important;height:100vh!important;height:100dvh!important;
-  min-height:0!important;max-height:100dvh!important;overflow:hidden!important;
-  overscroll-behavior:none!important;
-}
-#firebaseOverlay:not([hidden]) .firebase-card{
-  max-height:calc(100dvh - 32px)!important;overflow-y:auto!important;
-  scrollbar-width:none!important;overscroll-behavior:contain!important;
-}
-#firebaseOverlay:not([hidden]) .firebase-card::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
-
-
-/* V58.13 — Refonte équilibrée du tableau de bord EGC */
-:root{--egc-navy:#082b63;--egc-blue:#1267cf;--egc-line:#dce6f2;--egc-bg:#f4f7fc;--egc-text:#18365d}
-body{background:var(--egc-bg)!important;color:var(--egc-text)!important}
-.app{max-width:none!important;width:auto!important;margin:0 0 0 226px!important;padding:22px 26px 28px!important}
-nav#mainNav.tabs{
- position:fixed!important;z-index:1000!important;left:0!important;top:0!important;bottom:0!important;
- width:210px!important;height:100vh!important;height:100dvh!important;box-sizing:border-box!important;
- display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;
- gap:7px!important;margin:0!important;padding:22px 13px!important;border:0!important;border-radius:0!important;
- overflow-x:hidden!important;overflow-y:auto!important;background:linear-gradient(180deg,#08285e 0%,#0b397c 100%)!important;
- box-shadow:8px 0 24px rgba(10,35,75,.12)!important;scrollbar-width:thin!important;scrollbar-color:#477dbd #08285e!important
-}
-nav#mainNav .tab{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;
- width:100%!important;min-height:46px!important;padding:11px 12px!important;border:1px solid transparent!important;
- border-radius:10px!important;background:transparent!important;color:#e9f2ff!important;text-align:left!important;
- white-space:normal!important;font-size:11px!important;font-weight:750!important;letter-spacing:.25px!important;box-shadow:none!important}
-nav#mainNav .tab .tab-ico{width:23px!important;flex:0 0 23px!important;text-align:center!important;font-size:17px!important}
-nav#mainNav .tab.active{background:linear-gradient(100deg,#1976e8,#0e58b6)!important;border-color:rgba(255,255,255,.18)!important;color:#fff!important;box-shadow:0 5px 14px rgba(0,0,0,.16)!important}
-nav#mainNav .tab:hover{background:rgba(255,255,255,.11)!important;color:#fff!important}
-.app>.top{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto!important;gap:14px!important;margin-bottom:15px!important}
-.app>.top .banner{min-height:72px!important;border:1px solid var(--egc-line)!important;border-radius:14px!important;box-shadow:0 4px 14px rgba(22,58,105,.05)!important}
-#habatechTicker{margin-bottom:16px!important}
-#dashboard{width:100%!important;max-width:none!important}
-#dashboard .quick-access{padding:0!important;margin:0 0 16px!important;border:1px solid var(--egc-line)!important;border-radius:16px!important;background:#fff!important;box-shadow:0 7px 22px rgba(20,55,100,.07)!important}
-#dashboard .quick-access-head{min-height:66px!important;padding:15px 20px!important;background:linear-gradient(105deg,#082b63,#1267cf)!important}
-#dashboard .quick-access-title{font-size:16px!important;letter-spacing:.8px!important;color:#fff!important}
-#dashboard .quick-access-note{font-size:11px!important;color:#dceaff!important}
-#dashboard .quick-access-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important;padding:14px 16px 16px!important}
-#dashboard .quick-link{min-height:76px!important;padding:13px!important;border:1px solid #dbe6f3!important;border-radius:13px!important;background:#fff!important;box-shadow:0 3px 10px rgba(20,55,100,.05)!important}
-#dashboard .quick-link b{display:block!important;color:#193b68!important;font-size:12px!important;line-height:1.35!important}
-#dashboard .quick-link small{display:block!important;margin-top:4px!important;color:#74869c!important;font-size:10px!important;line-height:1.35!important}
-#dashboard .layout{grid-template-columns:minmax(0,1.15fr) minmax(0,1.15fr) minmax(230px,.8fr)!important;gap:16px!important;align-items:start!important}
-#dashboard .panel{border:1px solid var(--egc-line)!important;border-radius:14px!important;background:#fff!important;box-shadow:0 5px 18px rgba(20,55,100,.055)!important}
-#dashboard .pt{padding:13px 15px!important;font-size:10px!important;letter-spacing:.8px!important}
-#dashboard .pad{padding:15px!important}
-#dashboard .rightcol .panel{margin-bottom:13px!important}
-#dashboard .task{padding:13px 15px!important;border-bottom:1px solid #edf1f7!important;font-size:11px!important}
-#dashboard .task:last-child{border-bottom:0!important}
-#dashboard .bottom{gap:16px!important;margin-top:16px!important}
-.app>p.hint{font-size:10px!important;color:#8a99ac!important}
-@media(max-width:1100px) and (min-width:761px){.app{margin-left:205px!important;padding:18px!important}nav#mainNav.tabs{width:190px!important}.app>.top{grid-template-columns:1fr 1fr!important}#dashboard .quick-access-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#dashboard .layout{grid-template-columns:1fr 1fr!important}#dashboard .rightcol{grid-column:1/-1!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:14px!important}}
-@media(max-width:760px){.app{margin:0!important;width:100%!important;padding:12px 12px calc(100px + env(safe-area-inset-bottom))!important}nav#mainNav.tabs{position:fixed!important;left:12px!important;right:12px!important;top:auto!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;width:auto!important;height:auto!important;max-height:64px!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:5px!important;padding:7px!important;border-radius:15px!important;overflow-x:auto!important;overflow-y:hidden!important;box-shadow:0 8px 24px rgba(5,35,80,.25)!important}nav#mainNav .tab{flex:0 0 auto!important;width:auto!important;min-width:58px!important;min-height:46px!important;flex-direction:column!important;justify-content:center!important;gap:2px!important;padding:5px 8px!important;font-size:8px!important}nav#mainNav .tab .tab-ico{font-size:16px!important;width:auto!important}#dashboard .quick-access-grid{grid-template-columns:1fr 1fr!important;padding:10px!important;gap:8px!important}#dashboard .quick-link{min-height:70px!important;padding:9px!important}#dashboard .layout{grid-template-columns:1fr!important}#dashboard .rightcol{display:grid!important;grid-template-columns:1fr!important}#dashboard .quick-access-head{padding:12px 14px!important;min-height:58px!important}.app>.top{grid-template-columns:1fr 1fr!important}}
-@media(max-width:420px){#dashboard .quick-access-grid{grid-template-columns:1fr!important}.app>.top{grid-template-columns:1fr!important}}
-
-</style>
-
-<style id="v58-16-banner-clean">
-/* V58.16 — bandeau épuré inspiré de la maquette 1 : aucun cercle ni libellé parasite */
-.top > .banner:nth-child(2){position:relative!important;overflow:hidden!important;box-sizing:border-box!important;
-  padding:20px 24px!important;min-height:112px!important;border-radius:18px!important;
-  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important}
-.top > .banner:nth-child(2)::before,.top > .banner:nth-child(2)::after{content:none!important;display:none!important}
-.top > .banner:nth-child(2) h1{position:relative!important;z-index:1!important;margin:0 0 7px!important;line-height:1.18!important;text-align:center!important}
-.top > .banner:nth-child(2) .subtitle{position:relative!important;z-index:1!important;margin:0!important;line-height:1.4!important;text-align:center!important}
-@media(max-width:760px){.top > .banner:nth-child(2){min-height:104px!important;padding:16px 14px!important}}
-</style>
-
-
-<style id="v58-16-advanced-ui">
-.audit-panel{margin-top:16px}.audit-panel .pt{background:linear-gradient(110deg,#082e70,#1769d2);color:#fff}
-.audit-panel .stat strong{font-size:clamp(15px,2vw,21px)}#auditRows td{font-size:12px;vertical-align:top}
-#auditRows tr:nth-child(even){background:#f5f8fd}
-@media(max-width:700px){.audit-panel .tablewrap{overflow-x:auto}.audit-panel table{min-width:680px}}
-</style>
 <script id="v58-16-audit-trail">
 (function(){
  'use strict';
@@ -5785,4 +5728,155 @@ nav#mainNav .tab:hover{background:rgba(255,255,255,.11)!important;color:#fff!imp
 })();
 </script>
 
+<script id="v58-24-menu-global-controller">
+(function(){
+  'use strict';
+  var initialized=false;
+  function init(){
+    if(initialized)return; initialized=true;
+    var btn=document.getElementById('burgerBtn');
+    var scrim=document.getElementById('menuScrim');
+    var nav=document.getElementById('mainNav');
+    if(!btn||!scrim||!nav)return;
+    btn.type='button';
+    btn.setAttribute('aria-controls','mainNav');
+    btn.setAttribute('aria-expanded','false');
+    btn.setAttribute('aria-label','Ouvrir le menu');
+    nav.setAttribute('aria-label','Navigation principale');
+    function isMobile(){return window.matchMedia('(max-width:760px)').matches || window.matchMedia('(pointer:coarse)').matches;}
+    function openMenu(){
+      document.body.classList.add('menu-open');
+      btn.setAttribute('aria-expanded','true');
+      btn.setAttribute('aria-label','Fermer le menu');
+      nav.style.setProperty('visibility','visible','important');
+      nav.style.setProperty('pointer-events','auto','important');
+      nav.style.setProperty('transform','translate3d(0,0,0)','important');
+      nav.style.setProperty('z-index','1402','important');
+      scrim.style.setProperty('display','block','important');
+      scrim.style.setProperty('visibility','visible','important');
+      scrim.style.setProperty('opacity','1','important');
+      scrim.style.setProperty('pointer-events','auto','important');
+      scrim.style.setProperty('z-index','1400','important');
+      btn.style.setProperty('z-index','1403','important');
+    }
+    function closeMenu(){
+      document.body.classList.remove('menu-open');
+      btn.setAttribute('aria-expanded','false');
+      btn.setAttribute('aria-label','Ouvrir le menu');
+      if(isMobile()){
+        nav.style.setProperty('transform','translate3d(-105%,0,0)','important');
+        nav.style.setProperty('visibility','hidden','important');
+        nav.style.setProperty('pointer-events','none','important');
+      } else {
+        nav.style.removeProperty('transform');
+        nav.style.removeProperty('visibility');
+        nav.style.removeProperty('pointer-events');
+      }
+      scrim.style.setProperty('opacity','0','important');
+      scrim.style.setProperty('visibility','hidden','important');
+      scrim.style.setProperty('pointer-events','none','important');
+    }
+    function toggle(){ if(btn.getAttribute('aria-expanded')==='true')closeMenu(); else openMenu(); }
+    // Capture-phase delegation survives other app handlers and mobile touch wrappers.
+    document.addEventListener('click',function(e){
+      var target=e.target && e.target.closest ? e.target.closest('#burgerBtn') : null;
+      if(target){e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();toggle();return;}
+      if(e.target===scrim || (e.target && e.target.closest && e.target.closest('#menuScrim')))closeMenu();
+      var item=e.target && e.target.closest ? e.target.closest('#mainNav .tab[data-view]') : null;
+      if(item)closeMenu();
+    },true);
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&btn.getAttribute('aria-expanded')==='true'){closeMenu();btn.focus();}});
+    window.addEventListener('resize',function(){if(!isMobile())closeMenu();});
+    window.addEventListener('orientationchange',function(){setTimeout(function(){if(!isMobile())closeMenu();},150);});
+    closeMenu();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+
+<style id="v58-24-menu-final-fix">
+@media (max-width:760px){
+ #burgerBtn.burger{display:grid!important;position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 10px)!important;left:12px!important;right:auto!important;z-index:1403!important;pointer-events:auto!important;touch-action:manipulation!important}
+ #menuScrim.menu-scrim{display:block!important;position:fixed!important;inset:0!important;z-index:1400!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+ body.menu-open #menuScrim.menu-scrim{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+ nav#mainNav.tabs{position:fixed!important;inset:0 auto 0 0!important;width:min(310px,84vw)!important;height:100vh!important;height:100dvh!important;max-height:100dvh!important;z-index:1402!important;display:flex!important;flex-direction:column!important;overflow-y:auto!important;overflow-x:hidden!important;transform:translate3d(-105%,0,0)!important;visibility:hidden!important;pointer-events:none!important;transition:transform .25s ease,visibility .25s ease!important;direction:ltr!important}
+ body.menu-open nav#mainNav.tabs{transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important}
+ body.menu-open{overflow:hidden!important}
+}
+</style>
+
 </body></html>
+
+<style id="v58-25-mobile-navigation-layout">
+@media (max-width:760px){
+  nav#mainNav.tabs:before{content:none!important;display:none!important}
+  nav#mainNav.tabs{
+    width:min(330px,86vw)!important;
+    padding:12px 12px calc(20px + env(safe-area-inset-bottom))!important;
+    gap:5px!important;
+    align-items:stretch!important;
+    justify-content:flex-start!important;
+    text-align:left!important;
+  }
+  nav#mainNav .mobile-nav-head{
+    position:relative!important;
+    display:flex!important;
+    flex:0 0 auto!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:10px!important;
+    min-height:104px!important;
+    margin:0 0 12px!important;
+    padding:12px 4px 16px!important;
+    border-bottom:2px solid #ffc629!important;
+    color:#fff!important;
+    background:transparent!important;
+  }
+  nav#mainNav .mobile-nav-brand{display:flex!important;align-items:center!important;gap:12px!important;min-width:0!important;text-align:left!important}
+  nav#mainNav .mobile-nav-logo{
+    display:grid!important;place-items:center!important;flex:0 0 58px!important;width:58px!important;height:58px!important;
+    border:2px solid #ffc629!important;border-radius:14px!important;background:#fff!important;color:#073477!important;
+    font-size:19px!important;font-weight:900!important;box-shadow:0 3px 10px rgba(0,0,0,.2)!important
+  }
+  nav#mainNav .mobile-nav-brand-text{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:3px!important;color:#fff!important;text-align:left!important}
+  nav#mainNav .mobile-nav-brand-text strong{font-size:16px!important;line-height:1.2!important;font-weight:850!important}
+  nav#mainNav .mobile-nav-brand-text small{font-size:12px!important;line-height:1.25!important;color:#e3edff!important}
+  nav#mainNav .mobile-nav-brand-text em{font-size:11px!important;font-style:normal!important;font-weight:800!important;color:#ffc629!important}
+  nav#mainNav .mobile-nav-close{
+    display:grid!important;place-items:center!important;flex:0 0 38px!important;width:38px!important;height:38px!important;
+    border:1px solid rgba(255,255,255,.35)!important;border-radius:10px!important;background:rgba(255,255,255,.12)!important;
+    color:#fff!important;font-size:29px!important;line-height:1!important;cursor:pointer!important;touch-action:manipulation!important
+  }
+  nav#mainNav.tabs > button.tab,
+  nav#mainNav.tabs > .tab,
+  nav#mainNav .tab{
+    display:flex!important;flex:0 0 auto!important;flex-direction:row!important;align-items:center!important;
+    justify-content:flex-start!important;align-self:stretch!important;width:100%!important;min-width:0!important;
+    min-height:52px!important;height:auto!important;margin:0!important;padding:10px 13px!important;
+    gap:13px!important;border:1px solid transparent!important;border-radius:11px!important;
+    text-align:left!important;white-space:normal!important;writing-mode:horizontal-tb!important;
+    color:#f5f8ff!important;background:transparent!important;font-size:14px!important;font-weight:750!important;
+  }
+  nav#mainNav .tab .tab-ico{
+    display:inline-flex!important;flex:0 0 28px!important;width:28px!important;min-width:28px!important;
+    align-items:center!important;justify-content:center!important;font-size:21px!important;text-align:center!important
+  }
+  nav#mainNav .tab > span:not(.tab-ico){display:block!important;flex:1 1 auto!important;min-width:0!important;text-align:left!important}
+  nav#mainNav .tab.active{background:linear-gradient(100deg,#0876ff,#0756d7)!important;border-color:rgba(255,255,255,.22)!important;color:#fff!important}
+  body.menu-open #burgerBtn{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+}
+@media (min-width:761px){.mobile-nav-head{display:none!important}}
+</style>
+<script id="v58-25-menu-close-control">
+document.addEventListener('click',function(e){
+  var close=e.target && e.target.closest ? e.target.closest('.mobile-nav-close') : null;
+  if(close){
+    e.preventDefault();
+    document.body.classList.remove('menu-open');
+    var nav=document.getElementById('mainNav'),scrim=document.getElementById('menuScrim'),btn=document.getElementById('burgerBtn');
+    if(nav){nav.style.setProperty('transform','translate3d(-105%,0,0)','important');nav.style.setProperty('visibility','hidden','important');nav.style.setProperty('pointer-events','none','important');}
+    if(scrim){scrim.style.setProperty('opacity','0','important');scrim.style.setProperty('visibility','hidden','important');scrim.style.setProperty('pointer-events','none','important');}
+    if(btn){btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Ouvrir le menu');btn.style.removeProperty('opacity');btn.style.removeProperty('visibility');btn.style.removeProperty('pointer-events');}
+  }
+},true);
+</script>
