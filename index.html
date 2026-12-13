@@ -4868,6 +4868,46 @@ nav#mainNav .tab:hover{background:rgba(255,255,255,.11)!important;color:#fff!imp
 @page{size:A4 portrait;margin:9mm}
 @media print{body{background:#fff!important}#slip .view-backbar,#slip .panel>.pt,#slip .pad.no-print,.tabs,.top,.quick-access,.mobile-bottom-nav,.burger,.menu-scrim{display:none!important}#slip.view.active{display:block!important}#slip .panel{border:0!important;box-shadow:none!important}#slip .pad{padding:0!important}#slip .slip-document{max-width:none!important;width:100%!important;border:0!important;border-radius:0!important;box-shadow:none!important}#slip .slip-head{padding:10px 14px}#slip .slip-employee,#slip .slip-remuneration{margin:9px 14px}#slip .slip-period-row{margin:10px 14px}#slip .slip-net{margin:10px 14px;padding:10px 14px}#slip .slip-signatures{margin:12px 14px}#slip .slip-footer{padding:8px 14px}#slip .slip-table tr{break-inside:avoid}#slip .slip-section-title{break-after:avoid}}
 </style>
+
+<style id="v58-49-egc-dashboard-polish">
+/* V58.49 — harmonisation du bandeau EGC et de l'espace administrateur */
+.brand-hero{min-height:142px;align-items:center}
+.brand-hero-identity{min-width:230px}
+.brand-copy b{letter-spacing:.015em}
+.admin-banner{display:grid;grid-template-columns:minmax(160px,1fr) minmax(150px,1.2fr) minmax(170px,1fr) auto;align-items:center;gap:10px;padding:14px 18px;border-radius:18px}
+.admin-banner> b{font-size:clamp(13px,1.1vw,16px);letter-spacing:.07em}
+.admin-banner>small{min-width:0;overflow-wrap:anywhere}
+.company-switch-label{grid-column:1;grid-row:2;margin:0;font-size:10px;font-weight:800;letter-spacing:.08em}
+#companySwitcher{grid-column:2;grid-row:2;min-width:0;width:100%;max-width:260px}
+.admin-banner>.small{grid-column:3;grid-row:2;justify-self:start}
+.admin-banner .cloud-toolbar{grid-column:4;grid-row:1/3;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px}
+.admin-banner .cloud-action{min-height:38px}
+.admin-banner .cloud-photo{width:22px;height:22px;object-fit:cover;border-radius:6px}
+#dashboard .quick-access{margin-top:14px}
+#dashboard .quick-access-grid{gap:12px}
+#dashboard .quick-link{min-height:76px;border-radius:14px}
+#dashboard .panel{border-radius:16px}
+#dashboard .pt{letter-spacing:.045em}
+@media(max-width:900px){
+ .brand-hero{min-height:112px}
+ .admin-banner{grid-template-columns:1fr 1fr;gap:9px;padding:12px}
+ .admin-banner> b{grid-column:1/-1}
+ .admin-banner>small{grid-column:1/-1}
+ .company-switch-label{grid-column:1;grid-row:auto}
+ #companySwitcher{grid-column:2;grid-row:auto;max-width:none}
+ .admin-banner>.small{grid-column:1;grid-row:auto}
+ .admin-banner .cloud-toolbar{grid-column:1/-1;grid-row:auto;justify-content:flex-start}
+}
+@media(max-width:520px){
+ .brand-hero{min-height:100px}
+ .brand-hero-identity{min-width:0}
+ .admin-banner{grid-template-columns:1fr}
+ .company-switch-label,#companySwitcher,.admin-banner>.small,.admin-banner .cloud-toolbar{grid-column:1;grid-row:auto}
+ #companySwitcher{width:100%}
+ .admin-banner .cloud-toolbar{align-items:stretch}
+ .admin-banner .cloud-action{flex:1}
+}
+</style>
 </head><body><div id="firebaseBootNotice">Vérification de votre session sécurisée…<br>Patientez pendant la connexion à Firebase. Si cet écran reste affiché, vérifiez votre connexion Internet.</div><div class="app">
 <button type="button" class="burger no-print" id="burgerBtn" aria-label="Menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button><div class="menu-scrim no-print" id="menuScrim"></div><header class="top">
 <div class="brand-hero">
@@ -5280,7 +5320,7 @@ save();populateEmployeeFilterOptions();renderEmployees();renderPayroll();refresh
 
 
 function renderCompanyProfile(){companyName.value=companyProfile.name||'';companyManager.value=companyProfile.manager||'';companyPhone.value=companyProfile.phone||'';companyAddress.value=companyProfile.address||'';companyEmail.value=companyProfile.email||'';companyRegistration.value=companyProfile.registration||'';companyActivities.value=companyProfile.activities||'Transport et logistique • Mécanique d’engins lourds et légers • Génie civil et construction métallique • Entretien et maintenance • Main-d’œuvre qualifiée • Gaz industriel et consommables';renderBrand();renderCompanyDirectory();}
-function renderBrand(){document.title=(companyProfile.name||'Entreprise')+' — Gestion RH & Paie';brandCompanyName.textContent=companyProfile.name||'Nom de l’entreprise';brandActivity.textContent=companyProfile.activities||'Transport • Logistique • Services industriels';brandContact.textContent=[companyProfile.phone,companyProfile.email].filter(Boolean).join(' • ')||'Profil entreprise à compléter';const effectiveLogo=logoData(companyProfile.logo)||window.EGC_DEFAULT_LOGO;brandMark.innerHTML=`<img src="${effectiveLogo}" alt="Logo EGC / entreprise" loading="lazy" decoding="async">`;companyLogoPreview.innerHTML=`<img src="${effectiveLogo}" alt="Aperçu du logo entreprise" loading="lazy" decoding="async">`;refreshCompanySwitcher();}
+function renderBrand(){document.title=(companyProfile.name||'EGC GUINÉE')+' — Gestion RH & Paie';brandCompanyName.textContent=companyProfile.name||'EGC GUINÉE';brandActivity.textContent=companyProfile.activities||'Transport • Logistique • Services industriels';brandContact.textContent=[companyProfile.phone,companyProfile.email].filter(Boolean).join(' • ')||'Profil entreprise à compléter';const effectiveLogo=logoData(companyProfile.logo)||window.EGC_DEFAULT_LOGO;brandMark.innerHTML=`<img src="${effectiveLogo}" alt="Logo EGC / entreprise" loading="lazy" decoding="async">`;companyLogoPreview.innerHTML=`<img src="${effectiveLogo}" alt="Aperçu du logo entreprise" loading="lazy" decoding="async">`;refreshCompanySwitcher();}
 document.getElementById('companyForm').onsubmit=e=>{e.preventDefault();companyProfile={...companyProfile,name:companyName.value.trim(),manager:companyManager.value.trim(),phone:companyPhone.value.trim(),address:companyAddress.value.trim(),email:companyEmail.value.trim(),registration:companyRegistration.value.trim(),activities:companyActivities.value.trim()};if(!save())return;renderBrand();renderCompanyDirectory();alert('Profil de l’entreprise enregistré.');};
 
 function deleteCompanyProfile(){if(!confirm('Supprimer les informations du profil entreprise ? Le logo et les coordonnées seront retirés de l’en-tête et des prochains bulletins.'))return;companyProfile={};activeCompany.name='Entreprise sans nom';save();companyForm.reset();companyLogoFile.value='';renderBrand();renderCompanyDirectory();alert('Profil entreprise supprimé.');}
