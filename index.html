@@ -5537,6 +5537,50 @@ function printRecap(){const p=curPeriod();const act=staff.filter(x=>x.status==='
 @media(prefers-reduced-motion:reduce){#dashboard .quick-link{transition:none!important}}
 </style>
 
+
+<style id="v58-45-header-layout-fix">
+/* V58.45 — correction du bandeau et de l'espace administrateur */
+@media (min-width: 761px){
+  .app>.top, header.top{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    align-items:stretch!important;gap:10px!important;width:100%!important;
+    margin:0 0 12px!important;padding:0!important;background:transparent!important;
+    box-shadow:none!important;border:0!important;
+  }
+  .app>.top>.brand-hero, header.top>.brand-hero{
+    display:grid!important;grid-column:1/-1!important;width:100%!important;
+    min-width:0!important;min-height:174px!important;box-sizing:border-box!important;
+    grid-template-columns:minmax(260px,.82fr) minmax(0,1.5fr)!important;
+    padding:24px 30px!important;border-radius:18px!important;
+  }
+  .app>.top>.admin-banner, header.top>.admin-banner{
+    display:flex!important;grid-column:1/-1!important;width:100%!important;
+    min-width:0!important;min-height:0!important;height:auto!important;
+    box-sizing:border-box!important;flex-direction:row!important;
+    flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;
+    gap:9px 13px!important;padding:11px 16px!important;margin:0!important;
+    border-radius:14px!important;background:linear-gradient(105deg,#fff 0%,#f2f7ff 100%)!important;
+    border:1px solid #d6e4f6!important;box-shadow:0 4px 14px rgba(10,49,105,.08)!important;
+    color:#123565!important;
+  }
+  .admin-banner>b{font-size:11px!important;letter-spacing:1.1px!important;white-space:nowrap!important;color:#0b3674!important}
+  .admin-banner>small{font-size:11px!important;color:#5d7089!important;white-space:nowrap!important}
+  .admin-banner .company-switch-label{font-size:9px!important;font-weight:900!important;letter-spacing:.6px!important;margin:0!important;white-space:nowrap!important}
+  .admin-banner #companySwitcher{width:auto!important;max-width:190px!important;min-width:130px!important;min-height:36px!important;padding:7px 10px!important}
+  .admin-banner>button{margin:0!important;min-height:36px!important;padding:7px 12px!important;white-space:nowrap!important}
+  .admin-banner .cloud-toolbar{display:flex!important;flex:1 1 440px!important;min-width:300px!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+  .admin-banner .cloud-toolbar>*{max-width:100%!important}
+  .admin-banner .cloud-action{min-height:35px!important;padding:7px 11px!important;white-space:nowrap!important}
+  .admin-banner .cloud-user-label{font-size:10px!important;overflow-wrap:anywhere!important}
+}
+@media (max-width:760px){
+  .app>.top,header.top{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+  .app>.top>.brand-hero,header.top>.brand-hero{width:100%!important;min-height:0!important}
+  .app>.top>.admin-banner,header.top>.admin-banner{width:100%!important;min-height:0!important;height:auto!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;padding:12px!important}
+  .admin-banner .cloud-toolbar{display:flex!important;flex-wrap:wrap!important;gap:7px!important;width:100%!important;min-width:0!important}
+}
+</style>
+
 </body></html>`;const f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);const d=f.contentWindow.document;d.open();d.write(html);d.close();setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print();}catch(_){alert('Impression impossible sur cet appareil.');}setTimeout(()=>f.remove(),60000);},300);}
 function loadGuineaPayRules(){
  if(!confirm('Charger les paramètres légaux de Guinée ?\n\nCNSS : 5 % salarié, 18 % employeur, plancher 550 000 GNF, plafond 2 500 000 GNF.\nRTS : barème mensuel 0 / 5 / 8 / 10 / 15 / 20 % (CGI 2022, art. 63).\n\nCela remplace vos réglages CNSS et RTS actuels et modifie les nets des périodes non clôturées. Vérifiez auprès de la CNSS et de la DGI avant usage officiel.'))return;
@@ -6143,6 +6187,50 @@ const _show=show;show=function(id,h){_show(id,h);if(id==='treasury')renderTreasu
  #dashboard .quick-link small{font-size:8px!important}
 }
 @media(prefers-reduced-motion:reduce){#dashboard .quick-link{transition:none!important}}
+</style>
+
+
+<style id="v58-45-header-layout-fix">
+/* V58.45 — correction du bandeau et de l'espace administrateur */
+@media (min-width: 761px){
+  .app>.top, header.top{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    align-items:stretch!important;gap:10px!important;width:100%!important;
+    margin:0 0 12px!important;padding:0!important;background:transparent!important;
+    box-shadow:none!important;border:0!important;
+  }
+  .app>.top>.brand-hero, header.top>.brand-hero{
+    display:grid!important;grid-column:1/-1!important;width:100%!important;
+    min-width:0!important;min-height:174px!important;box-sizing:border-box!important;
+    grid-template-columns:minmax(260px,.82fr) minmax(0,1.5fr)!important;
+    padding:24px 30px!important;border-radius:18px!important;
+  }
+  .app>.top>.admin-banner, header.top>.admin-banner{
+    display:flex!important;grid-column:1/-1!important;width:100%!important;
+    min-width:0!important;min-height:0!important;height:auto!important;
+    box-sizing:border-box!important;flex-direction:row!important;
+    flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;
+    gap:9px 13px!important;padding:11px 16px!important;margin:0!important;
+    border-radius:14px!important;background:linear-gradient(105deg,#fff 0%,#f2f7ff 100%)!important;
+    border:1px solid #d6e4f6!important;box-shadow:0 4px 14px rgba(10,49,105,.08)!important;
+    color:#123565!important;
+  }
+  .admin-banner>b{font-size:11px!important;letter-spacing:1.1px!important;white-space:nowrap!important;color:#0b3674!important}
+  .admin-banner>small{font-size:11px!important;color:#5d7089!important;white-space:nowrap!important}
+  .admin-banner .company-switch-label{font-size:9px!important;font-weight:900!important;letter-spacing:.6px!important;margin:0!important;white-space:nowrap!important}
+  .admin-banner #companySwitcher{width:auto!important;max-width:190px!important;min-width:130px!important;min-height:36px!important;padding:7px 10px!important}
+  .admin-banner>button{margin:0!important;min-height:36px!important;padding:7px 12px!important;white-space:nowrap!important}
+  .admin-banner .cloud-toolbar{display:flex!important;flex:1 1 440px!important;min-width:300px!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+  .admin-banner .cloud-toolbar>*{max-width:100%!important}
+  .admin-banner .cloud-action{min-height:35px!important;padding:7px 11px!important;white-space:nowrap!important}
+  .admin-banner .cloud-user-label{font-size:10px!important;overflow-wrap:anywhere!important}
+}
+@media (max-width:760px){
+  .app>.top,header.top{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+  .app>.top>.brand-hero,header.top>.brand-hero{width:100%!important;min-height:0!important}
+  .app>.top>.admin-banner,header.top>.admin-banner{width:100%!important;min-height:0!important;height:auto!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;padding:12px!important}
+  .admin-banner .cloud-toolbar{display:flex!important;flex-wrap:wrap!important;gap:7px!important;width:100%!important;min-width:0!important}
+}
 </style>
 
 </body></html>
@@ -6844,7 +6932,51 @@ function build(type,o){
  if(type==='carte'&&o.empId==='__all__')ctx.cards=all.filter(function(x){return x.status!=='Inactif';});
  var map={carte:docCarte,attestation:docAttestation,fiche:docFiche,conge:docConge,avance:docAvance,presence:docPresence};
  var body=(map[type]||docAttestation)(ctx);
- return '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>'+E((DOCS.filter(function(d){return d.id===type;})[0]||{}).name||'Document')+'</title><style>'+CSS+'</style></head><body>'+body+'</body></html>';
+ return '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>'+E((DOCS.filter(function(d){return d.id===type;})[0]||{}).name||'Document')+'</title><style>'+CSS+'</style></head><body>'+body+'
+<style id="v58-45-header-layout-fix">
+/* V58.45 — correction du bandeau et de l'espace administrateur */
+@media (min-width: 761px){
+  .app>.top, header.top{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    align-items:stretch!important;gap:10px!important;width:100%!important;
+    margin:0 0 12px!important;padding:0!important;background:transparent!important;
+    box-shadow:none!important;border:0!important;
+  }
+  .app>.top>.brand-hero, header.top>.brand-hero{
+    display:grid!important;grid-column:1/-1!important;width:100%!important;
+    min-width:0!important;min-height:174px!important;box-sizing:border-box!important;
+    grid-template-columns:minmax(260px,.82fr) minmax(0,1.5fr)!important;
+    padding:24px 30px!important;border-radius:18px!important;
+  }
+  .app>.top>.admin-banner, header.top>.admin-banner{
+    display:flex!important;grid-column:1/-1!important;width:100%!important;
+    min-width:0!important;min-height:0!important;height:auto!important;
+    box-sizing:border-box!important;flex-direction:row!important;
+    flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;
+    gap:9px 13px!important;padding:11px 16px!important;margin:0!important;
+    border-radius:14px!important;background:linear-gradient(105deg,#fff 0%,#f2f7ff 100%)!important;
+    border:1px solid #d6e4f6!important;box-shadow:0 4px 14px rgba(10,49,105,.08)!important;
+    color:#123565!important;
+  }
+  .admin-banner>b{font-size:11px!important;letter-spacing:1.1px!important;white-space:nowrap!important;color:#0b3674!important}
+  .admin-banner>small{font-size:11px!important;color:#5d7089!important;white-space:nowrap!important}
+  .admin-banner .company-switch-label{font-size:9px!important;font-weight:900!important;letter-spacing:.6px!important;margin:0!important;white-space:nowrap!important}
+  .admin-banner #companySwitcher{width:auto!important;max-width:190px!important;min-width:130px!important;min-height:36px!important;padding:7px 10px!important}
+  .admin-banner>button{margin:0!important;min-height:36px!important;padding:7px 12px!important;white-space:nowrap!important}
+  .admin-banner .cloud-toolbar{display:flex!important;flex:1 1 440px!important;min-width:300px!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+  .admin-banner .cloud-toolbar>*{max-width:100%!important}
+  .admin-banner .cloud-action{min-height:35px!important;padding:7px 11px!important;white-space:nowrap!important}
+  .admin-banner .cloud-user-label{font-size:10px!important;overflow-wrap:anywhere!important}
+}
+@media (max-width:760px){
+  .app>.top,header.top{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+  .app>.top>.brand-hero,header.top>.brand-hero{width:100%!important;min-height:0!important}
+  .app>.top>.admin-banner,header.top>.admin-banner{width:100%!important;min-height:0!important;height:auto!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;padding:12px!important}
+  .admin-banner .cloud-toolbar{display:flex!important;flex-wrap:wrap!important;gap:7px!important;width:100%!important;min-width:0!important}
+}
+</style>
+
+</body></html>';
 }
 
 /* ---------- interface ---------- */
